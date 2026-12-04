@@ -574,11 +574,95 @@
       table.ex-tabla td:last-child{padding-top:6px;}
       .ex-barra-sup .ex-buscar{max-width:none;}
     }
+    /* ---------- Historial de cambios de precios (.hp-*, v2026-11-30.1) ---------- */
+    .hp-caja{max-width:1180px;}
+    .hp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+    .hp-head h2{margin-bottom:4px;}
+    .modal-caja p.hp-intro{margin:0 0 12px;font-size:0.8rem;}
+    .hp-filtros{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;align-items:end;}
+    .hp-f label{font-size:0.75rem;margin-bottom:4px;}
+    .hp-f input,.hp-f select{width:100%;}
+    .hp-rapidos{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 2px;font-size:0.75rem;color:var(--text-dim);}
+    button.hp-chip{background:var(--panel-2);color:var(--text);border:1px solid var(--panel-border);padding:4px 11px;font-size:0.75rem;font-weight:600;border-radius:999px;}
+    button.hp-chip:hover{background:var(--amber-soft);border-color:var(--amber);}
+    button.hp-chip.activo{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-dim);}
+    .hp-lote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding:8px 10px;border-radius:8px;background:var(--info-soft);color:var(--teal);font-size:0.8rem;font-weight:600;}
+    .hp-kpis{margin:12px 0 4px;}
+    .hp-kpis .kpi{min-width:104px;}
+    .hp-tabla td{font-size:0.78rem;}
+    .hp-tabla tr.hp-grupo td{background:var(--info-soft);color:var(--teal);font-weight:600;font-size:0.76rem;border-bottom:1px solid var(--panel-border);}
+    .hp-tabla tr.hp-grupo td button{margin-left:8px;padding:2px 8px;font-size:0.72rem;}
+    .hp-tabla tr.hp-grupo-suelto td{background:var(--panel-2);color:var(--text-dim);}
+    .hp-tabla tr.hp-fila:hover td{background:#FFFBF7;}
+    .hp-tabla tr.hp-error td{background:#FFF8F7;}
+    .hp-fecha{white-space:nowrap;}
+    .hp-fecha small{display:block;color:var(--text-dim);font-size:0.72rem;}
+    .hp-sku{font-weight:600;color:var(--text);}
+    a.hp-mla{color:var(--amber-dim);text-decoration:none;font-size:0.74rem;}
+    a.hp-mla:hover{text-decoration:underline;}
+    .hp-tit{color:var(--text-dim);font-size:0.72rem;}
+    .hp-esc{font-size:0.74rem;min-width:130px;}
+    .hp-dim{color:var(--text-dim);font-size:0.72rem;}
+    .hp-detalle{font-size:0.72rem;color:var(--err);margin-top:3px;max-width:320px;}
+    .hp-aviso{font-size:0.72rem;color:var(--text-dim);margin-top:3px;max-width:320px;}
+    .hp-ok-parcial{font-size:0.72rem;color:var(--ok);font-weight:600;margin-top:3px;}
+    .hp-quien{white-space:nowrap;}
+    .hp-vacio{padding:28px 12px !important;text-align:center !important;color:var(--text-dim);}
+    .hp-pie{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;}
+    .hp-pie-acciones{display:flex;gap:6px;flex-wrap:wrap;}
+    .tag-log.SIN_CAMBIOS{background:var(--panel-border);color:var(--text-dim);}
+    .hp-tabla.hp-canal-tn .hp-col-esc{display:none !important;}
+    .precios-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+    /* ---------- Precios de Tienda Nube (.tn-*, v2026-12-03.1) ---------- */
+    .tn-acciones-sup{display:flex;gap:6px;flex-wrap:wrap;}
+    .tn-conexion{margin:10px 0 0;padding:9px 12px;border-radius:8px;font-size:0.8rem;background:var(--panel-2);color:var(--text-dim);border:1px solid var(--panel-border);}
+    .tn-conexion.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent;}
+    .tn-conexion.alerta{background:var(--amber-soft);color:#7A3A00;border-color:transparent;}
+    .tn-conexion.err{background:var(--err-soft);color:var(--err);border-color:transparent;}
+    .tn-conexion button{margin-left:4px;}
+    .grilla-entrada.tn-grilla{min-width:0;table-layout:fixed;}   /* 3 columnas: entra en mobile sin scroll lateral */
+    .grilla-entrada.tn-grilla th.th-esc{white-space:normal;}
+    .grilla-entrada.tn-grilla td:first-child,.grilla-entrada.tn-grilla td:nth-child(2){min-width:0;}
+    .tn-grilla th:nth-child(1){width:44%;}
+    .tn-grilla th:nth-child(2),.tn-grilla th:nth-child(3){width:24%;}
+    .tn-grilla th:nth-child(4){width:34px;}
+    .tn-grilla .tn-precio,.tn-grilla .tn-promo{text-align:right;}
+    .tn-chip{display:inline-block;font-size:0.68rem;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--panel-2);border:1px solid var(--panel-border);color:var(--text-dim);margin-left:4px;}
+    .tn-grande{font-size:0.7rem;color:var(--err);font-weight:600;}
+    @media (max-width:720px){
+      table.tn-tabla thead{display:none;}
+      table.tn-tabla tr{display:block;padding:10px 8px;border-bottom:1px solid var(--panel-border);}
+      table.tn-tabla td{display:block;border:none;padding:2px 0;text-align:left;}
+      table.tn-tabla td.num{text-align:left;}
+      table.tn-tabla td[data-l]::before{content:attr(data-l) ": ";color:var(--text-dim);font-size:0.7rem;font-weight:600;}
+      #tnResumen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    }
+    @media (max-width:860px){
+      .hp-filtros{grid-template-columns:1fr 1fr;}
+      .hp-f-buscar{grid-column:1/-1;}
+    }
+    @media (max-width:720px){
+      #modalHistorialPrecios{padding:0;}
+      #modalHistorialPrecios .hp-caja{max-height:100%;height:100%;border-radius:0;padding:14px;border:none;}
+      .hp-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+      #modalHistorialPrecios .hp-scroll{max-height:none;overflow:visible;}
+      table.hp-tabla td.hp-sin-dato{display:none;}
+      table.hp-tabla thead{display:none;}
+      table.hp-tabla tr{display:block;padding:10px 8px;border-bottom:1px solid var(--panel-border);}
+      table.hp-tabla tr.hp-grupo{padding:0;}
+      table.hp-tabla tr.hp-grupo td{display:block;padding:8px;}
+      table.hp-tabla td{display:block;border:none;padding:2px 0;text-align:left;}
+      table.hp-tabla td.num{text-align:left;}
+      table.hp-tabla td[data-l]::before{content:attr(data-l) ": ";color:var(--text-dim);font-size:0.7rem;font-weight:600;}
+      table.hp-tabla td.hp-fecha small{display:inline;margin-left:6px;}
+      .hp-detalle,.hp-aviso{max-width:none;}
+    }
   </style>
 
   <nav class="tabs-nav">
     <button class="tab-btn activa" id="tabPromos">🏷️ Promociones</button>
     <button class="tab-btn" id="tabPrecios">💲 Actualizar precios</button>
+    <button class="tab-btn" id="tabTiendaNube">🛍️ Precios Tienda Nube</button>
     <button class="tab-btn" id="tabTickets">🎫 Tickets</button>
     <button class="tab-btn" id="tabNotif">🔔 Notificaciones <span class="notif-badge oculto" id="notifBadge">0</span></button>
   </nav>
@@ -680,7 +764,11 @@
     </div>
 
     <div class="panel" style="border-color:var(--amber-dim);">
-      <label style="margin:0;color:var(--amber);font-weight:600;">💲 Actualización masiva de precios de lista y mayorista</label>
+      <div class="precios-head">
+        <label style="margin:0;color:var(--amber);font-weight:600;">💲 Actualización masiva de precios de lista y mayorista</label>
+        <!-- v2026-11-30.1: historial de todo lo aplicado (lo guarda ml-precios-bulk v16) -->
+        <button class="chico secondary" id="btnHistorialPrecios" type="button" title="Qué precios se cambiaron, cuándo y quién: buscá por SKU, MLA o título">🕘 Historial de cambios</button>
+      </div>
       <p style="font-size:0.8rem;color:var(--text-dim);margin:6px 0 4px;">SKU + precio de lista + el <b>precio final de cada escalón mayorista</b> (pegá las columnas de Excel en la primera celda). ⚠️ <b>Fila sin precios de escalones = se le quitan los escalones</b> (lo cambiás abajo de la tabla).</p>
       <details class="ayuda-plegable"><summary>Cómo se carga (detalle)</summary>
       <p style="font-size:0.8rem;color:var(--text-dim);margin:6px 0 10px;">
@@ -742,6 +830,56 @@
       </div>
       <div class="caja-scroll">
         <table class="tabla-precios" id="tablaPrecios"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       VISTA: Precios de Tienda Nube (v2026-12-03.1). Backend: función tn-precios.
+       Precio propio de Tienda Nube, separado de Mercado Libre; precio promocional opcional.
+       ============================================================ -->
+  <div id="vistaTN" class="oculto">
+    <div class="panel" style="border-color:var(--amber-dim);">
+      <div class="precios-head">
+        <label style="margin:0;color:var(--amber);font-weight:600;">🛍️ Precios de Tienda Nube</label>
+        <span class="tn-acciones-sup">
+          <button class="chico secondary" id="btnTnCatalogo" type="button" title="Baja a CSV el SKU, precio y precio promocional de todas las variantes de la tienda">⬇️ Precios actuales (CSV)</button>
+          <button class="chico secondary" id="btnTnHistorial" type="button" title="Qué precios de Tienda Nube se cambiaron, cuándo y quién">🕘 Historial de cambios</button>
+        </span>
+      </div>
+      <div id="tnConexion" class="tn-conexion">Revisando la conexión con Tienda Nube…</div>
+      <p class="tk-ayuda" style="margin:8px 0 4px;">Precio <b>propio</b> de la tienda online: no se copia de Mercado Libre y se carga aparte. Pegá desde Excel <b>SKU · Precio · Precio promocional</b> en la primera celda. Se aplica a <b>todas las variantes</b> de la tienda con ese SKU.</p>
+      <details class="ayuda-plegable"><summary>Cómo se carga (detalle)</summary>
+        <p style="font-size:0.8rem;color:var(--text-dim);margin:6px 0 10px;">
+          <b>Precio</b>: el precio normal de la variante. Vacío = no se cambia. <b>Precio promocional</b> (opcional): el precio tachado que ve el comprador. Vacío = no se toca; un número = se pone o se cambia (tiene que ser menor al precio); <b>"quitar"</b> = se saca el que tenga.
+          Formato AR: <code>12.500</code> o <code>12500</code> (decimales con coma, ej. <code>12500,50</code>). Primero previsualizás (no toca nada) y recién después aplicás.
+          Tip: "⬇️ Precios actuales (CSV)" baja la lista completa de la tienda; editala en Excel y pegá las tres primeras columnas acá.
+        </p>
+      </details>
+      <div class="caja-scroll baja" style="max-width:720px;">
+        <table class="grilla-entrada tn-grilla" id="tnGrilla">
+          <thead><tr><th>SKU</th><th class="th-esc">Precio</th><th class="th-esc" title="Precio promocional (precio tachado), opcional">Promocional</th><th></th></tr></thead>
+          <tbody id="tnGrillaBody"></tbody>
+        </table>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+        <button class="chico" id="btnTnPreview" type="button">🔍 Previsualizar</button>
+        <button class="chico secondary" id="btnTnAgregarFila" type="button">+ Fila</button>
+        <button class="chico secondary" id="btnTnLimpiar" type="button">Limpiar</button>
+        <span id="tnContador" class="contador-filas"></span>
+        <span id="tnEstadoCarga" class="estado" style="margin:0;"></span>
+      </div>
+    </div>
+
+    <div id="tnPanelResultado" class="panel oculto">
+      <div class="resumen-precios" id="tnResumen"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;">
+        <button class="chico" id="btnTnAplicar" type="button" disabled>✅ Aplicar en Tienda Nube</button>
+        <button class="chico secondary" id="btnTnExportar" type="button">⬇️ Exportar CSV</button>
+        <span id="tnEstadoAplicar" class="estado" style="margin:0;"></span>
+      </div>
+      <div class="caja-scroll">
+        <table class="tabla-precios tn-tabla" id="tnTabla"></table>
       </div>
     </div>
   </div>
@@ -979,6 +1117,67 @@
 </div>
 
 <!-- ============================================================
+     MODAL: confirmar precios de Tienda Nube (v2026-12-03.1)
+     ============================================================ -->
+<div id="modalTNAplicar" class="modal-fondo oculto" role="dialog" aria-modal="true" aria-labelledby="tnConfirmarTitulo">
+  <div class="modal-caja" style="max-width:520px;">
+    <h2 id="tnConfirmarTitulo">🛍️ Aplicar precios en Tienda Nube</h2>
+    <p id="tnConfirmarResumen"></p>
+    <label for="tnConfirmarInput">Para confirmar, escribí <b>APLICAR TN</b></label>
+    <input type="text" id="tnConfirmarInput" autocomplete="off" style="width:100%;">
+    <div class="modal-cerrar" style="justify-content:space-between;">
+      <button class="secondary" id="btnTnCancelar" type="button">Cancelar</button>
+      <button id="btnTnConfirmar" type="button" disabled>✅ Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL: Historial de cambios de precios (v2026-11-30.1)
+     Backend: ml-precios-bulk v16, acción "historial" (tabla ml_precios_historial).
+     ============================================================ -->
+<div id="modalHistorialPrecios" class="modal-fondo oculto" role="dialog" aria-modal="true" aria-labelledby="hpTitulo">
+  <div class="modal-caja hp-caja">
+    <div class="hp-head">
+      <h2 id="hpTitulo">🕘 Historial de cambios de precios</h2>
+      <button class="secondary chico" id="btnHpCerrarX" type="button" aria-label="Cerrar el historial">✕</button>
+    </div>
+    <p class="hp-intro" id="hpIntro">Todo lo que se aplicó desde "Actualizar precios" y desde la cola automática: qué publicación, cuándo, quién, la lista antes → después, los escalones y qué pasó con las promos. Registra desde el 03/12/2026.</p>
+    <div class="hp-filtros">
+      <div class="hp-f hp-f-buscar"><label for="hpBuscar">Buscar</label><input type="search" id="hpBuscar" maxlength="120" placeholder="SKU, MLA o parte del título (ej. opp a4)" autocomplete="off"></div>
+      <div class="hp-f"><label for="hpDesde">Desde</label><input type="date" id="hpDesde"></div>
+      <div class="hp-f"><label for="hpHasta">Hasta</label><input type="date" id="hpHasta"></div>
+      <div class="hp-f"><label for="hpUsuario">Quién</label><select id="hpUsuario"><option value="">Todos</option></select></div>
+    </div>
+    <div class="hp-rapidos" id="hpRapidos">
+      <span>Rango:</span>
+      <button type="button" class="hp-chip" data-hp-dias="1">Hoy</button>
+      <button type="button" class="hp-chip" data-hp-dias="7">7 días</button>
+      <button type="button" class="hp-chip" data-hp-dias="30">30 días</button>
+      <button type="button" class="hp-chip" data-hp-dias="90">90 días</button>
+    </div>
+    <div id="hpLoteChip" class="hp-lote oculto"></div>
+    <div class="resumen-precios hp-kpis" id="hpKpis"></div>
+    <div id="hpEstado" class="estado" role="status" aria-live="polite"></div>
+    <div class="caja-scroll modal hp-scroll">
+      <table class="tabla-precios hp-tabla" id="hpTabla">
+        <thead><tr><th>Fecha</th><th>Publicación</th><th class="num">Precio de lista</th><th class="hp-col-esc">Escalones mayoristas</th><th id="hpColPromos">Promos</th><th>Resultado</th><th>Quién</th></tr></thead>
+        <tbody id="hpBody"></tbody>
+      </table>
+    </div>
+    <div class="hp-pie">
+      <span id="hpContador" class="contador-filas"></span>
+      <span class="hp-pie-acciones">
+        <button class="chico secondary oculto" id="btnHpMas" type="button">Cargar más</button>
+        <button class="chico secondary" id="btnHpCsv" type="button" title="Baja todo lo filtrado (no solo lo que se ve en pantalla)">⬇️ Exportar CSV</button>
+        <button class="chico secondary" id="btnHpRecargar" type="button">🔄 Actualizar</button>
+      </span>
+    </div>
+    <div class="modal-cerrar"><button class="secondary" id="btnHpCerrar" type="button">Cerrar</button></div>
+  </div>
+</div>
+
+<!-- ============================================================
      MODAL: revisar y confirmar SKU a excluir (v2026-11-24.1)
      ============================================================ -->
 <div id="modalExcluir" class="modal-fondo oculto">
@@ -1062,6 +1261,10 @@
     <p><b>2) Quitar y actualizar, sin volver a colocarlas.</b> Las saca de sus promos y cambia el precio. Quedan sin promo.</p>
     <p><b>3) Actualizar sin tocar las promos (como hasta ahora).</b> Cambia solo el precio: la promo mantiene su precio fijo, así que el % real cambia (si subís la lista, el descuento crece). Si alguna pasa su tope, se retira sola y queda en 🔔 Notificaciones. El cartel te muestra entre qué % quedarían.</p>
     <p>En las tres opciones <b>no se tocan</b> las Ofertas del día / Relámpago (las ofrece ML y no se podrían volver a subir), los cupones y los tipos que la app no conoce. Si no se pueden leer las promos de una publicación, o ML no deja sacarla de alguna, <b>no se le cambia el precio</b> (la fila queda en error y se puede volver a aplicar); lo que ya se había sacado vuelve solo con el precio de antes. Las filas que solo cambian escalones, o con el mismo precio de lista, no tocan las promos. Mientras dura la re-subida, los otros procesos de promos esperan en la cola (corre uno a la vez).</p>
+    <h3>🕘 Historial de cambios de precios (desde el 03/12)</h3>
+    <p>Con el botón <b>"🕘 Historial de cambios"</b> (arriba a la derecha del panel de actualización masiva) ves <b>qué precios se cambiaron, cuándo y quién</b>. Cada vez que tocás <b>Aplicar en ML</b>, el servidor guarda una fila por publicación apenas termina con ella: fecha y hora, quién la aplicó, SKU, MLA y título, <b>precio de lista antes → después</b> (y el % de cambio), <b>escalones mayoristas antes → después</b>, qué pasó con sus <b>promos</b> (de cuáles salió y si vuelve sola al mismo %) y el <b>resultado</b>: Aplicado, Con error (con el motivo) o Sin cambios. También quedan los cambios que hace la <b>cola automática de precios</b> del servidor ("🤖 Cola automática"). Lo que se cambia a mano en el panel de Mercado Libre no aparece.</p>
+    <p><b>Cómo buscar:</b> escribí un SKU, un MLA o palabras del título (tienen que aparecer todas, sin importar mayúsculas: "opp a4" encuentra "Papel OPP A4"). Elegí el rango de fechas (o tocá Hoy / 7 / 30 / 90 días) y, si querés, quién lo hizo. Las tarjetas <b>Aplicados / Con error / Sin cambios</b> filtran al tocarlas; cada número tiene su "?". La tabla viene agrupada por <b>actualización</b> (cada vez que se usó Aplicar en ML, aunque vaya en varias tandas): "Ver solo esta" muestra únicamente esa. Al terminar de aplicar, el botón <b>"🕘 Ver en el historial"</b> te lleva directo a lo que acabás de hacer. <b>Exportar CSV</b> baja todo lo filtrado (hasta 10.000 filas), no solo lo que se ve.</p>
+    <p><b>Para tener en cuenta:</b> el historial arranca el <b>03/12/2026</b>; lo anterior no quedó guardado. Si el servidor no pudiera guardar alguna fila, el precio se aplica igual y la app te avisa al terminar ("N cambios no quedaron en el historial"): en ese caso bajá el CSV de la pantalla de resultados para tener el registro. El historial no se puede editar ni borrar desde la app.</p>
     <h3>Escalones mayoristas (precio por cantidad)</h3>
     <p>En Mercado Libre, el "precio por cantidad" es un precio por unidad más bajo cuando alguien compra <b>desde N unidades</b>, y <b>solo lo ven los compradores empresa</b> (cuentas con factura A). La app lo maneja con <b>escalones</b> (por ejemplo "desde 5 u." y "desde 10 u."). ML permite <b>hasta 5 escalones</b> por publicación, con unidades que crecen y un precio que baja en cada escalón.</p>
     <p><b>Quién define qué:</b> <b>Gerencia</b> define, con "✏️ Editar escalones", las <b>unidades</b> de cada escalón (las mismas para todos los SKU) y el <b>% de la promo general</b> (la campaña propia que está activa todos los meses sobre todas las publicaciones; hoy 10 %). Se guarda en la base y lo usa todo el equipo. El <b>precio de cada escalón lo escribís vos, SKU por SKU</b>, en la tabla: hay una columna "Desde N u." por cada escalón, donde va el precio final por unidad.</p>
@@ -1073,6 +1276,12 @@
     <h3>Catálogo de publicaciones: cómo encuentra cada SKU</h3>
     <p>Para saber a qué publicaciones aplicar un precio, la app usa un <b>catálogo</b> guardado en la base con el SKU de cada publicación (y de cada variación). Ese catálogo <b>se actualiza solo todas las mañanas</b>, entre las 5 y las 8: recorre todas las publicaciones activas y pausadas de Mercado Libre, suma las nuevas y saca las cerradas o las que cambiaron de SKU. Si necesitás que tome algo recién publicado, tocá <b>"🔄 Actualizar catálogo ahora"</b> en esta pestaña (tarda alrededor de un minuto).</p>
     <p>Si al previsualizar un SKU <b>no está en el catálogo</b>, la app lo <b>busca en vivo en Mercado Libre</b> y, si lo encuentra, lo usa y lo guarda para la próxima; el mensaje del preview te avisa cuáles se encontraron así. El mensaje del preview muestra también el número de publicación (MLA) con link, para abrirla directo. Si ni así aparece, el SKU no coincide <b>exacto</b> con el de la publicación: revisá mayúsculas, espacios y puntos contra lo cargado en ML. Un mismo SKU puede estar en varias publicaciones (por ejemplo, la misma plancha publicada varias veces): el precio se aplica a <b>todas</b>. Las publicaciones sin SKU cargado en ML no se pueden actualizar desde acá; el indicador "Sin SKU" te dice cuántas son y el botón <b>"🔎 Publicaciones sin SKU"</b> las lista con título, estado, precio y link (leídos en el momento de ML). <b>Si no las encontrás en el panel de Publicaciones de ML, son links de pago / links de envío</b> (cobros creados por fuera del carrito): no llevan SKU y no hace falta cargárselo. Si alguna está activa y ya no se usa, conviene pausarla.</p>
+    <h3>Pestaña "🛍️ Precios Tienda Nube" (desde el 03/12)</h3>
+    <p>Sirve para cambiar los precios de la <b>tienda online</b> (Tienda Nube). Es un precio <b>propio</b>: no se copia de Mercado Libre y se maneja siempre por separado (actualizar ML no toca Tienda Nube ni al revés). Cargás o pegás desde Excel <b>SKU · Precio · Precio promocional</b>. Los SKU son los mismos que en ML. Si un SKU está en varias variantes de la tienda, se cambian todas.</p>
+    <p><b>Precio promocional</b> (precio tachado que ve el comprador): es opcional. Vacío = no se toca; un número = se pone o se cambia (tiene que ser menor al precio); <b>"quitar"</b> = se saca el que tenga. Si una variante tiene precio promocional y le bajás el precio por debajo de ese promocional, la app no la aplica y te pide cargarle uno menor o quitarlo.</p>
+    <p><b>Cómo se usa:</b> 1) <b>Previsualizar</b>: lee el catálogo completo de la tienda en ese momento y te muestra cada variante con el precio antes → después, el % de cambio y el precio promocional. No toca nada. Las tarjetas de arriba (A actualizar, Sin cambios, No están en TN, Con problema, Cambio ≥ 40 %, Con precio promocional) filtran la tabla; cada una tiene su "?". 2) <b>Aplicar en Tienda Nube</b>: confirmás escribiendo "APLICAR TN". Se aplica de a 12 variantes; antes de cambiar cada una se vuelve a leer en vivo y se controla de nuevo, y después se verifica con lo que devolvió la tienda. Los cambios se ven en la tienda <b>al instante</b>. 3) Al terminar, "🕘 Ver en el historial" muestra lo que acabás de hacer.</p>
+    <p><b>"⬇️ Precios actuales (CSV)"</b> baja el SKU, precio, precio promocional y si está publicado, de todas las variantes de la tienda. Sirve para armar la lista en Excel y pegarla de vuelta (las tres primeras columnas van tal cual). <b>"🕘 Historial de cambios"</b> es la misma pantalla que la de Mercado Libre, pero solo con lo de Tienda Nube.</p>
+    <p><b>Conexión y permisos:</b> la app usa la misma conexión con Tienda Nube que trae los pedidos a Rotación (el permiso queda guardado en el servidor, nunca en el navegador). Arriba de la pestaña se ve si está conectada y si puede cambiar precios. Si dice que <b>falta permiso</b>: en el Portal de Partners de Tienda Nube, en la app de Gráfica Límite, hay que sumar el permiso de <b>Productos (leer y escribir)</b>, volver a instalar la app en la tienda para aceptar el permiso nuevo y tocar "🔄 Revisar conexión".</p>
     <h3>Pestaña "🎫 Tickets"</h3>
     <p>Es el buzón para reportar <b>errores, mejoras o consultas</b> de esta app. Completás tipo, prioridad, asunto y detalle, y lo enviás. Si dejás tildado "Adjuntar contexto técnico", el ticket se guarda con la app, la versión, el navegador, la pestaña en la que estabas y los últimos errores que aparecieron en la consola, así se puede reproducir el problema sin preguntarte nada. Todos los tickets de <b>todas las apps del negocio</b> (promociones, stock, dashboard, etc.) se guardan en un <b>único lugar</b> del backend (tabla <code>tickets</code> de Supabase), cada uno marcado con la app de origen. Abajo está el <b>embudo</b>: por defecto ves los abiertos de esta app, ordenados por prioridad y después por antigüedad; con "Alcance" podés ver los de todas las apps, y las tarjetas de arriba filtran por estado. Al abrir un ticket ves su <b>historial completo</b> (quién lo creó, cada cambio de estado o prioridad, comentarios y cierre): ese historial lo escribe la base de datos sola y no se puede editar ni borrar. Solo los usuarios con permiso de gestión pueden cambiar estado, prioridad y cerrar tickets (al resolver o rechazar hay que escribir la resolución); el resto puede crear y comentar. "Exportar lote para Claude" arma un markdown con todos los abiertos para resolverlos en tanda en una conversación.</p>
     <p><b>Capturas:</b> podés adjuntar hasta 3 capturas de pantalla por ticket (5 MB cada una), eligiendo el archivo o pegándola con Ctrl+V dentro del detalle. Se guardan en un espacio privado: solo las ven los usuarios habilitados de la app, al abrir el ticket (📎 en la lista indica que tiene capturas). En Gráfica Límite, la cuenta de <b>Gerencia</b> es la que gestiona (cambia estado, prioridad y escribe la resolución); Stock crea, comenta y sigue el estado y la respuesta de sus tickets.</p>
@@ -1333,7 +1542,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-11-26.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-03.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -3936,6 +4145,7 @@
   var VISTAS = {
     promos:  { vista: "vistaPromos",  tab: "tabPromos" },
     precios: { vista: "vistaPrecios", tab: "tabPrecios" },
+    tn:      { vista: "vistaTN",      tab: "tabTiendaNube" }, // v2026-12-03.1
     tickets: { vista: "vistaTickets", tab: "tabTickets" },
     notif:   { vista: "vistaNotif",   tab: "tabNotif" },     // v2026-10-26.2
   };
@@ -3950,6 +4160,7 @@
     if (cual === "tickets") ticketsAlEntrar();
     if (cual === "notif") notifAlEntrar();
     if (cual === "precios") { catalogoAlEntrar(); escalonesAlEntrar(); }
+    if (cual === "tn") tnAlEntrar();
   }
   Object.keys(VISTAS).forEach(function (k) {
     document.getElementById(VISTAS[k].tab).addEventListener("click", function () { mostrarVista(k); });
@@ -5535,16 +5746,29 @@
     var ok = filasPreviewPrecios.filter(function (f) { return f.estado === "OK"; })
       .map(function (f) {
         // v2026-10-05.1: se mandan los precios cargados; el servidor los vuelve a controlar contra la lista real.
-        return { item_id: f.item_id, sku: f.sku, precio: f.precio_nuevo,
+        return { item_id: f.item_id, sku: f.sku, titulo: f.title || null, precio: f.precio_nuevo, // v2026-11-30.1: título para el historial
                  escalones_montos: (f.escalones_nuevos && !f.quitar_escalones) ? f.escalones_nuevos.map(function (e) { return { min_unidades: e.min_unidades, monto: e.monto }; }) : null,
                  quitar_escalones: !!f.quitar_escalones, escalones_actuales: f.escalones_actuales };
       });
     var est = document.getElementById("estadoAplicarPrecios");
     if (ok.length === 0) return;
-    // v2026-11-26.1: qué hacer con las promos (si no hubo cartel, lo de siempre) + lote para el proceso de re-subida.
+    // v2026-11-26.1: qué hacer con las promos (si no hubo cartel, lo de siempre).
+    // v2026-11-30.1: el lote va SIEMPRE: agrupa la actualización en el historial (y en "resubir" identifica el proceso de re-subida).
     var promosModo = hayPromosEnCartel(analisisPromos) && promosModoElegido ? promosModoElegido : "mantener";
-    var lote = promosModo === "resubir" ? nuevoLote() : null;
+    var lote = nuevoLote();
     var procesoResubir = null;
+    var histFallas = 0, histInformado = false;   // v2026-11-30.1: filas que el servidor no pudo guardar en el historial
+    // v2026-11-30.1: al terminar (o cortarse), link al historial de esta actualización y aviso si algo no quedó registrado.
+    function agregarPieHistorial() {
+      var pie = document.createElement("span");
+      pie.className = "pie-historial";
+      pie.innerHTML = (histFallas ? ' <b style="color:var(--err);">⚠️ ' + histFallas + " " + plural(histFallas, "cambio no quedó", "cambios no quedaron") +
+        " en el historial (el precio sí se aplicó; revisá el CSV de esta pantalla).</b>" : "") +
+        (histInformado ? ' <button type="button" class="chico secondary" data-ver-historial>🕘 Ver en el historial</button>' : "");
+      est.appendChild(pie);
+      var b = pie.querySelector("[data-ver-historial]");
+      if (b) b.addEventListener("click", function () { hpAbrir({ lote: lote, canal: "ml" }); });
+    }
 
     var tandas = chunk(ok, BATCH_SIZE), ti = 0, proc = 0;
     var logAcum = [], aplicados = 0, errores = 0;
@@ -5566,24 +5790,24 @@
         document.getElementById("btnPreviewPrecios").disabled = false;
         renderResumenPrecios();
         renderTablaPrecios();
-        if (lote) {
+        if (promosModo === "resubir") {
           // v2026-11-26.1: se avisa al servidor que terminó la tanda (si falla, el proceso cierra solo a los 10 min).
           est.textContent = base + " Avisando al servidor que terminó la actualización…";
           postPreciosConReintento({ accion: "cerrar_lote", lote: lote })
             .then(function (res) { if (res.data && res.data.proceso_id) procesoResubir = res.data.proceso_id; })
             .catch(function () { /* el proceso igual cierra solo */ })
-            .then(function () { mostrarFinResubir(est, base, sacadas, procesoResubir); cargarEstadoProcesos(false); });
+            .then(function () { mostrarFinResubir(est, base, sacadas, procesoResubir); agregarPieHistorial(); cargarEstadoProcesos(false); });
           return;
         }
         est.textContent = base + (promosModo === "quitar" && sacadas ? " " + sacadas + " " + plural(sacadas, "publicación salió", "publicaciones salieron") + " de sus promos (quedan sin promo, como elegiste)." : "") + " (Para volver a operar, previsualizá de nuevo.)";
+        agregarPieHistorial();
         return;
       }
       var tanda = tandas[ti];
       // Reintentar es seguro: poner el mismo precio / los mismos escalones dos veces deja el mismo resultado
       // (y el servidor no reescribe un precio que ya es igual). v2026-11-26.1: con promos, una publicación ya sacada
       // no se vuelve a sacar (el servidor lee sus promos en vivo) y la re-subida queda una sola vez en el proceso del lote.
-      var bodyTanda = { accion: "aplicar", items: tanda, promos_modo: promosModo };
-      if (lote) bodyTanda.lote = lote;
+      var bodyTanda = { accion: "aplicar", items: tanda, promos_modo: promosModo, lote: lote };
       postPreciosConReintento(bodyTanda, function (n, espera) {
         est.textContent = "Aplicando " + proc + "/" + ok.length + " — falló la conexión, reintento " + n + "/" + ESPERAS_REINTENTO_TANDA_MS.length + " en " + Math.round(espera / 1000) + "s...";
       })
@@ -5592,6 +5816,7 @@
           aplicados += res.data.aplicados || 0;
           errores += res.data.errores || 0;
           if (res.data.resubir_proceso_id) procesoResubir = res.data.resubir_proceso_id; // v2026-11-26.1
+          if (res.data.historial) { histInformado = true; histFallas += Number(res.data.historial.fallas) || 0; } // v2026-11-30.1 (servidor v16)
           proc += tanda.length; ti++;
           var restApl = (Date.now() - t0Aplicar) / 1000 / ti * (tandas.length - ti);
           est.textContent = "Aplicando " + proc + "/" + ok.length + " (resta " + fmtSeg(restApl) + ")...";
@@ -5612,6 +5837,795 @@
     }
     sig();
   }
+
+  /* ============================================================
+     MÓDULO: Historial de cambios de precios (v2026-11-30.1)
+     Backend: ml-precios-bulk v16, acción "historial" (tabla ml_precios_historial). El servidor guarda cada publicación
+     que pasa por "Aplicar en ML" (navegador o cola automática); esta pantalla solo lee y filtra.
+     PARA CRECER: un filtro nuevo = un input en .hp-filtros + leerlo en hpFiltros() + el parámetro en filtrosHistorial()
+     del servidor. Un alias nuevo de usuario = una línea en HP_ALIAS_USUARIOS.
+     ============================================================ */
+  var HP_POR_PAGINA = 200;              // filas por pedido (el servidor acepta hasta 500)
+  var HP_PAGINA_CSV = 500;
+  var HP_MAX_CSV = 10000;               // tope de filas al exportar
+  var HP_DIAS_DEFAULT = 30;
+  var HP_TIMEOUT_MS = 30000;
+  var HP_ESPERA_TIPEO_MS = 450;
+  var HP_TZ = "America/Argentina/Buenos_Aires";
+  var HP_ALIAS_USUARIOS = {
+    "gerenciagraficalimite@gmail.com": "Gerencia",
+    "stock.graficalimite@gmail.com": "Stock",
+    "cola-precios@graficalimite.bot": "🤖 Cola automática",
+  };
+  var HP_ESTADOS = { APLICADO: "Aplicado", ERROR: "Con error", SIN_CAMBIOS: "Sin cambios" };
+  var HP_SIN_DATO = '<span class="hp-dim">—</span>';
+  // Canales: la misma pantalla muestra Mercado Libre o Tienda Nube (columna "canal" de ml_precios_historial).
+  var HP_CANALES = {
+    ml: { titulo: "🕘 Historial de cambios de precios · Mercado Libre", colPromos: "Promos", desde: "03/12/2026",
+          intro: "Todo lo que se aplicó desde \"Actualizar precios\" y desde la cola automática: qué publicación, cuándo, quién, la lista antes → después, los escalones y qué pasó con las promos. Registra desde el " },
+    tn: { titulo: "🕘 Historial de cambios de precios · Tienda Nube", colPromos: "Precio promocional", desde: "03/12/2026",
+          intro: "Todo lo que se aplicó desde la pestaña \"Precios Tienda Nube\": qué producto, cuándo, quién, el precio antes → después y el precio promocional. Registra desde el " },
+  };
+  var HP_MODOS_PROMO = { resubir: "Se sacó y vuelve sola al mismo %", quitar: "Se sacó y quedó sin promo", mantener: "No se tocaron" };
+
+  var hp = { filas: [], lotes: {}, total: 0, datos: null, estado: null, lote: null, canal: "ml", cargando: false, pedido: 0, timerBuscar: null };
+  var elHp = document.getElementById("modalHistorialPrecios");
+
+  // ---------- utilidades ----------
+  function hpHoyAR() { return new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); }
+  function hpSumarDias(dia, n) { return new Date(Date.parse(dia + "T12:00:00Z") + n * 86400e3).toISOString().slice(0, 10); }
+  function hpDiaCorto(dia) { var p = String(dia || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : dia; }
+  function hpFecha(iso) { try { return new Date(iso).toLocaleDateString("es-AR", { timeZone: HP_TZ, day: "2-digit", month: "2-digit", year: "numeric" }); } catch (e) { return iso || "—"; } }
+  function hpHora(iso) { try { return new Date(iso).toLocaleTimeString("es-AR", { timeZone: HP_TZ, hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; } }
+  function hpQuien(email) { return email ? (HP_ALIAS_USUARIOS[email] || email) : "—"; }
+  function hpNum(n) { return n == null ? 0 : Number(n).toLocaleString("es-AR"); }
+  function hpPct(p) {
+    if (p == null || !isFinite(Number(p))) return "";
+    var n = Math.round(Number(p) * 10) / 10;
+    return '<span class="' + (n > 0 ? "delta-sube" : n < 0 ? "delta-baja" : "") + '">' + (n > 0 ? "+" : "") + String(n).replace(".", ",") + "%</span>";
+  }
+  function hpEscalones(l) {
+    if (!Array.isArray(l)) return null;
+    if (!l.length) return "sin escalones";
+    return l.map(function (e) { return "desde " + e.min_unidades + " u. " + fmtPrecio(e.monto); }).join(" · ");
+  }
+  function hpLinkML(itemId) {
+    if (!/^MLA\d+$/.test(String(itemId))) return '<span class="hp-dim">' + escapeHtml(itemId) + "</span>"; // Tienda Nube: id de producto/variante
+    return '<a href="https://articulo.mercadolibre.com.ar/' + escapeHtml(String(itemId).replace(/^MLA/, "MLA-")) + '" target="_blank" rel="noopener" class="hp-mla">' + escapeHtml(itemId) + " ↗</a>";
+  }
+
+  // ---------- filtros ----------
+  function hpFiltros() {
+    return {
+      desde: document.getElementById("hpDesde").value || null,
+      hasta: document.getElementById("hpHasta").value || null,
+      q: document.getElementById("hpBuscar").value.replace(/\s+/g, " ").trim() || null,
+      usuario: document.getElementById("hpUsuario").value || null,
+      estado: hp.estado,
+      lote: hp.lote,
+      canal: hp.canal,
+    };
+  }
+  function hpValidar(f) {
+    if (!f.desde || !f.hasta) return "Elegí las dos fechas (desde y hasta).";
+    if (f.desde > f.hasta) return "La fecha \"desde\" no puede ser posterior a \"hasta\".";
+    if (f.q && f.q.length > 120) return "La búsqueda puede tener hasta 120 caracteres.";
+    return null;
+  }
+  function hpPonerRango(dias) {
+    var hoy = hpHoyAR();
+    document.getElementById("hpHasta").value = hoy;
+    document.getElementById("hpDesde").value = hpSumarDias(hoy, -(dias - 1));
+    hpMarcarRapido();
+  }
+  function hpMarcarRapido() {
+    var desde = document.getElementById("hpDesde").value, hasta = document.getElementById("hpHasta").value, hoy = hpHoyAR();
+    document.querySelectorAll("#hpRapidos [data-hp-dias]").forEach(function (b) {
+      var d = Number(b.getAttribute("data-hp-dias"));
+      b.classList.toggle("activo", hasta === hoy && desde === hpSumarDias(hoy, -(d - 1)));
+    });
+  }
+  function hpSetEstado(txt, tipo, conReintento) {
+    var el = document.getElementById("hpEstado");
+    el.className = "estado" + (tipo ? " " + tipo : "");
+    el.innerHTML = escapeHtml(txt || "") + (conReintento ? ' <button type="button" class="chico secondary" id="btnHpReintentar">Reintentar</button>' : "");
+    var b = document.getElementById("btnHpReintentar");
+    if (b) b.addEventListener("click", function () { hpBuscar(true); });
+  }
+
+  // POST a ml-precios-bulk con un reintento ante errores pasajeros (red, timeout, 5xx).
+  function hpPedir(body) {
+    function uno() {
+      return fetchConTimeout(URL_PRECIOS, {
+        method: "POST",
+        headers: { Authorization: AUTH, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }, HP_TIMEOUT_MS).then(function (res) {
+        if (res.data && res.data.ok) return res.data;
+        var e = new Error((res.data && res.data.error) || ("error del servidor (" + res.status + ")"));
+        e.pasajero = !res.data || res.status >= 500 || res.status === 429;
+        throw e;
+      });
+    }
+    return uno().catch(function (err) {
+      if (!esErrorPasajero(err)) throw err;
+      return new Promise(function (r) { setTimeout(r, 2000); }).then(uno);
+    });
+  }
+
+  // ---------- abrir / buscar ----------
+  function hpAbrir(opciones) {
+    opciones = opciones || {};
+    var canal = HP_CANALES[opciones.canal] ? opciones.canal : "ml";
+    if (canal !== hp.canal) { // otro canal: se arranca sin filtros de estado, actualización ni usuario
+      hp.canal = canal; hp.estado = null; hp.lote = null;
+      document.getElementById("hpUsuario").value = "";
+    }
+    var cfg = HP_CANALES[canal];
+    document.getElementById("hpTitulo").textContent = cfg.titulo;
+    document.getElementById("hpIntro").textContent = cfg.intro + cfg.desde + ".";
+    document.getElementById("hpColPromos").textContent = cfg.colPromos;
+    document.getElementById("hpTabla").classList.toggle("hp-canal-tn", canal === "tn");
+    if (!document.getElementById("hpDesde").value || !document.getElementById("hpHasta").value) hpPonerRango(HP_DIAS_DEFAULT);
+    if (opciones.lote) { hp.lote = opciones.lote; hp.estado = null; }
+    elHp.classList.remove("oculto");
+    hpBuscar(true);
+    setTimeout(function () { try { document.getElementById("hpBuscar").focus({ preventScroll: true }); } catch (e) { /* nada */ } }, 50);
+  }
+  function hpCerrar() { elHp.classList.add("oculto"); }
+
+  function hpBuscar(desdeCero) {
+    var f = hpFiltros();
+    var err = hpValidar(f);
+    if (err) { hpSetEstado(err, "err"); return; }
+    if (hp.timerBuscar) { clearTimeout(hp.timerBuscar); hp.timerBuscar = null; }
+    var offset = desdeCero ? 0 : hp.filas.length;
+    var nro = ++hp.pedido;                     // si llega una respuesta vieja (filtros cambiados), se descarta
+    hp.cargando = true;
+    if (desdeCero) { hp.filas = []; hp.lotes = {}; hp.total = 0; hp.datos = null; hpRender(); }
+    hpSetEstado(desdeCero ? "Buscando…" : "Cargando más…");
+    hpActualizarBotones();
+    hpPedir({ accion: "historial", canal: f.canal, desde: f.desde, hasta: f.hasta, q: f.q, usuario: f.usuario, estado: f.estado, lote: f.lote, limite: HP_POR_PAGINA, offset: offset })
+      .then(function (d) {
+        if (nro !== hp.pedido) return;
+        hp.cargando = false;
+        hp.datos = d;
+        hp.total = Number(d.total) || 0;
+        hp.filas = hp.filas.concat(Array.isArray(d.filas) ? d.filas : []);
+        (Array.isArray(d.lotes) ? d.lotes : []).forEach(function (l) { if (l && l.lote) hp.lotes[l.lote] = l; });
+        hpLlenarUsuarios(Array.isArray(d.usuarios) ? d.usuarios : []);
+        hpSetEstado("");
+        hpRender();
+      })
+      .catch(function (e) {
+        if (nro !== hp.pedido) return;
+        hp.cargando = false;
+        var msg = String((e && e.message) || e);
+        if (/accion debe ser/.test(msg)) msg = "El servidor todavía no tiene el historial (falta publicar ml-precios-bulk v16).";
+        hpSetEstado("No se pudo leer el historial: " + msg, "err", true);
+        hpRender();
+      });
+  }
+  function hpBuscarDespues() {
+    if (hp.timerBuscar) clearTimeout(hp.timerBuscar);
+    hp.timerBuscar = setTimeout(function () { hp.timerBuscar = null; hpBuscar(true); }, HP_ESPERA_TIPEO_MS);
+  }
+  function hpLlenarUsuarios(lista) {
+    var sel = document.getElementById("hpUsuario");
+    var actual = sel.value;
+    var vals = lista.slice();
+    if (actual && vals.indexOf(actual) === -1) vals.push(actual);
+    sel.innerHTML = '<option value="">Todos</option>' + vals.map(function (u) {
+      return '<option value="' + escapeHtml(u) + '"' + (u === actual ? " selected" : "") + ">" + escapeHtml(hpQuien(u)) + "</option>";
+    }).join("");
+  }
+
+  // ---------- render ----------
+  function hpActualizarBotones() {
+    var hayMas = hp.filas.length < hp.total;
+    var bMas = document.getElementById("btnHpMas");
+    bMas.classList.toggle("oculto", !hayMas);
+    bMas.disabled = hp.cargando;
+    bMas.textContent = "Cargar " + Math.min(HP_POR_PAGINA, Math.max(0, hp.total - hp.filas.length)).toLocaleString("es-AR") + " más";
+    document.getElementById("btnHpCsv").disabled = hp.cargando || hp.total === 0;
+    document.getElementById("btnHpRecargar").disabled = hp.cargando;
+  }
+  function hpKpi(filtro, help, label, valor) {
+    var clic = filtro !== undefined;
+    var activo = clic && hp.estado === filtro;
+    return '<div class="kpi' + (clic ? " clickable" : "") + (activo ? " filtro-activo" : "") + '"' + (clic ? ' data-hp-filtro="' + (filtro || "") + '" role="button" tabindex="0"' : "") + ">" +
+      kpiHelp(help) + " " + escapeHtml(label) + " <b>" + valor + "</b></div>";
+  }
+  function hpRenderKpis() {
+    var d = hp.datos, c = (d && d.conteos) || {};
+    var el = document.getElementById("hpKpis");
+    if (!d) { el.innerHTML = ""; return; }
+    var total = (Number(c.APLICADO) || 0) + (Number(c.ERROR) || 0) + (Number(c.SIN_CAMBIOS) || 0);
+    el.innerHTML =
+      hpKpi(null, "Todas las publicaciones que pasaron por \"Aplicar en ML\" en el rango y con la búsqueda elegidos (aplicadas, con error y sin cambios). Sale del historial que guarda el servidor en cada aplicación. Clic para ver todas.", "Registros", hpNum(total)) +
+      hpKpi("APLICADO", "Publicaciones a las que Mercado Libre les aceptó el cambio (precio de lista y/o escalones mayoristas). Se cuenta una vez por cada aplicación: si a la misma publicación le cambiaste el precio dos veces, suma 2. Clic para filtrar.", "Aplicados", hpNum(c.APLICADO)) +
+      hpKpi("ERROR", "Publicaciones en las que algo no se pudo aplicar (ML rechazó el precio, no se pudo leer o sacar de una promo, escalones inválidos…). En la columna Resultado está el motivo. Si el precio de lista sí se cambió y falló otra cosa, lo dice ahí. Clic para filtrar.", "Con error", hpNum(c.ERROR)) +
+      hpKpi("SIN_CAMBIOS", "Publicaciones que ya tenían el precio de lista pedido y no tenían otra cosa para cambiar: no se tocaron. Clic para filtrar.", "Sin cambios", hpNum(c.SIN_CAMBIOS)) +
+      hpKpi(undefined, "Publicaciones (MLA) distintas entre los registros filtrados. Una publicación con dos cambios cuenta una sola vez.", "Publicaciones", hpNum(d.publicaciones)) +
+      hpKpi(undefined, "SKU distintos entre los registros filtrados. Un SKU puede estar en varias publicaciones.", "SKU", hpNum(d.skus)) +
+      hpKpi(undefined, "Veces que se usó \"Aplicar en ML\" (cada vez es una actualización, aunque el navegador la mande en varias tandas). Los cambios de la cola automática no se cuentan acá.", "Actualizaciones", hpNum(d.actualizaciones));
+    el.querySelectorAll("[data-hp-filtro]").forEach(function (k) {
+      var activar = function (e) {
+        if (e && e.target && e.target.closest && e.target.closest(".kpi-help")) return; // el "?" abre su globo, no filtra
+        var f = k.getAttribute("data-hp-filtro") || null;
+        hp.estado = (f === null || hp.estado === f) ? null : f;
+        hpBuscar(true);
+      };
+      k.addEventListener("click", activar);
+      k.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activar(e); } });
+    });
+  }
+  function hpRenderLoteChip() {
+    var el = document.getElementById("hpLoteChip");
+    if (!hp.lote) { el.classList.add("oculto"); el.innerHTML = ""; return; }
+    var l = hp.lotes[hp.lote];
+    el.innerHTML = "Mostrando solo la actualización" + (l ? " del " + escapeHtml(hpFecha(l.desde) + " " + hpHora(l.desde)) + " (" + escapeHtml(hpQuien(l.usuario)) + ")" : "") +
+      ' <button type="button" class="chico secondary" id="btnHpQuitarLote">✕ Ver todas</button>';
+    el.classList.remove("oculto");
+    document.getElementById("btnHpQuitarLote").addEventListener("click", function () { hp.lote = null; hpBuscar(true); });
+  }
+  function hpGrupo(f) {
+    if (f.lote) {
+      var l = hp.lotes[f.lote];
+      var partes = [];
+      if (l) {
+        partes.push(hpNum(l.total) + " " + plural(Number(l.total), "publicación", "publicaciones"));
+        if (Number(l.aplicados)) partes.push(hpNum(l.aplicados) + " " + plural(Number(l.aplicados), "aplicada", "aplicadas"));
+        if (Number(l.errores)) partes.push(hpNum(l.errores) + " con error");
+        if (Number(l.sin_cambios)) partes.push(hpNum(l.sin_cambios) + " sin cambios");
+      }
+      return '<tr class="hp-grupo"><td colspan="7"><span>🗂️ Actualización del ' + escapeHtml(hpFecha(l ? l.desde : f.creado_at) + " " + hpHora(l ? l.desde : f.creado_at)) +
+        " · " + escapeHtml(hpQuien(l ? l.usuario : f.usuario)) + (partes.length ? " · " + escapeHtml(partes.join(", ")) : "") + "</span>" +
+        (hp.lote ? "" : ' <button type="button" class="chico secondary" data-hp-lote="' + escapeHtml(f.lote) + '">Ver solo esta</button>') + "</td></tr>";
+    }
+    return '<tr class="hp-grupo hp-grupo-suelto"><td colspan="7">' + (f.origen === "cola" ? "🤖 Cola automática de precios (servidor)" : "Cambios sin actualización asociada") + "</td></tr>";
+  }
+  function hpCeldaLista(f) {
+    var antes = f.lista_antes, despues = f.lista_despues, pedida = f.lista_pedida;
+    if (f.lista_aplicada) return fmtPrecio(antes) + " → <b>" + fmtPrecio(despues) + "</b><div>" + hpPct(f.pct) + "</div>";
+    if (f.estado === "SIN_CAMBIOS" || (pedida != null && antes != null && Number(pedida) === Number(antes))) return fmtPrecio(antes) + '<div class="hp-dim">ya tenía ese precio</div>';
+    if (pedida != null) return '<span class="hp-dim">pedido</span> ' + fmtPrecio(pedida) + '<div class="hp-dim">' + (antes != null ? "sigue en " + fmtPrecio(antes) : "no se cambió") + "</div>";
+    return '<span class="hp-dim">no se pidió cambiar</span>' + (antes != null ? "<div>" + fmtPrecio(antes) + "</div>" : "");
+  }
+  function hpCeldaEscalones(f) {
+    var a = hpEscalones(f.escalones_antes), d = hpEscalones(f.escalones_despues);
+    if (d === null) return a ? '<span class="hp-dim">no se tocaron</span>' : HP_SIN_DATO;
+    if (Array.isArray(f.escalones_despues) && !f.escalones_despues.length) return "<b>Se quitaron</b>" + (a && a !== "sin escalones" ? '<div class="hp-dim">tenía: ' + escapeHtml(a) + "</div>" : "");
+    return (a ? '<div class="hp-dim">antes: ' + escapeHtml(a) + "</div>" : "") + "<div>" + (a ? "ahora: " : "") + escapeHtml(d) + "</div>";
+  }
+  function hpCeldaPromos(f) {
+    if (f.canal === "tn") { // Tienda Nube: precio promocional antes → después (0 = se quitó)
+      if (f.promo_despues == null) return f.promo_antes ? '<span class="hp-dim">no se tocó (' + fmtPrecio(f.promo_antes) + ")</span>" : HP_SIN_DATO;
+      if (Number(f.promo_despues) === 0) return "<b>Se quitó</b>" + (f.promo_antes ? '<div class="hp-dim">tenía ' + fmtPrecio(f.promo_antes) + "</div>" : "");
+      return (f.promo_antes ? fmtPrecio(f.promo_antes) + " → " : "") + "<b>" + fmtPrecio(f.promo_despues) + "</b>";
+    }
+    var modo = f.promos_modo ? HP_MODOS_PROMO[f.promos_modo] || f.promos_modo : null;
+    var sac = Array.isArray(f.promos_sacadas) && f.promos_sacadas.length ? f.promos_sacadas : null;
+    if (!modo && !sac) return HP_SIN_DATO;
+    return (sac ? escapeHtml(sac.join(", ")) : "") + (modo ? '<div class="hp-dim">' + escapeHtml(modo) + (f.resubir_proceso_id ? " (proceso #" + escapeHtml(f.resubir_proceso_id) + ")" : "") + "</div>" : "");
+  }
+  function hpCeldaResultado(f) {
+    var clase = f.estado === "APLICADO" ? "APLICADO" : f.estado === "ERROR" ? "ERROR" : "SIN_CAMBIOS";
+    var html = '<span class="tag-log ' + clase + '">' + escapeHtml(HP_ESTADOS[f.estado] || f.estado) + "</span>";
+    if (f.estado === "ERROR" && f.lista_aplicada) html += '<div class="hp-ok-parcial">El precio de lista SÍ se cambió</div>';
+    if (f.detalle && f.estado !== "SIN_CAMBIOS") html += '<div class="' + (f.estado === "ERROR" ? "hp-detalle" : "hp-aviso") + '">' + escapeHtml(f.detalle) + "</div>";
+    if (f.avisos) html += '<div class="hp-aviso">⚠️ ' + escapeHtml(f.avisos) + "</div>";
+    return html;
+  }
+  // Celda con etiqueta para mobile; sin dato (—) se oculta en mobile para que la tarjeta quede corta.
+  function hpTd(clase, etiqueta, html) {
+    var vacia = html === HP_SIN_DATO;
+    return '<td class="' + clase + (vacia ? " hp-sin-dato" : "") + '" data-l="' + etiqueta + '">' + html + "</td>";
+  }
+  function hpRenderTabla() {
+    var body = document.getElementById("hpBody");
+    if (!hp.filas.length) {
+      var txt = hp.cargando ? "Buscando…" : (hp.datos ? "No hay cambios de precios con estos filtros." +
+        " El historial registra desde el " + HP_CANALES[hp.canal].desde + ": lo anterior no quedó guardado." : "");
+      body.innerHTML = txt ? '<tr><td colspan="7" class="hp-vacio">' + escapeHtml(txt) + "</td></tr>" : "";
+      return;
+    }
+    var html = "", grupoPrevio = null;
+    hp.filas.forEach(function (f) {
+      var grupo = f.lote ? "l:" + f.lote : "s:" + f.origen;
+      if (grupo !== grupoPrevio) { html += hpGrupo(f); grupoPrevio = grupo; }
+      html += '<tr class="hp-fila hp-' + escapeHtml(String(f.estado || "").toLowerCase()) + '">' +
+        '<td class="hp-fecha" data-l="Fecha">' + escapeHtml(hpFecha(f.creado_at)) + "<small>" + escapeHtml(hpHora(f.creado_at)) + " h</small></td>" +
+        '<td data-l="Publicación"><div class="hp-sku">' + escapeHtml(f.sku || "(sin SKU)") + "</div>" + hpLinkML(f.item_id) +
+          (f.titulo ? '<div class="hp-tit">' + escapeHtml(String(f.titulo).slice(0, 80)) + "</div>" : "") + "</td>" +
+        '<td class="num" data-l="Lista">' + hpCeldaLista(f) + "</td>" +
+        hpTd("hp-esc hp-col-esc", "Escalones", hpCeldaEscalones(f)) +
+        hpTd("hp-esc", "Promos", hpCeldaPromos(f)) +
+        '<td data-l="Resultado">' + hpCeldaResultado(f) + "</td>" +
+        '<td class="hp-quien" data-l="Quién">' + escapeHtml(hpQuien(f.usuario)) + "</td></tr>";
+    });
+    body.innerHTML = html;
+  }
+  function hpRender() {
+    hpRenderKpis();
+    hpRenderLoteChip();
+    hpRenderTabla();
+    var f = hpFiltros();
+    document.getElementById("hpContador").textContent = hp.datos
+      ? "Mostrando " + hp.filas.length.toLocaleString("es-AR") + " de " + hp.total.toLocaleString("es-AR") + " · del " + hpDiaCorto(f.desde) + " al " + hpDiaCorto(f.hasta)
+      : "";
+    hpActualizarBotones();
+  }
+
+  // ---------- exportar CSV (todo lo filtrado, no solo lo cargado en pantalla) ----------
+  function hpExportarCsv() {
+    var f = hpFiltros();
+    if (hpValidar(f)) return;
+    var btn = document.getElementById("btnHpCsv");
+    btn.disabled = true;
+    var todas = [];
+    function pagina(offset) {
+      hpSetEstado("Preparando el CSV… " + todas.length.toLocaleString("es-AR") + " de " + Math.min(hp.total, HP_MAX_CSV).toLocaleString("es-AR"));
+      return hpPedir({ accion: "historial", canal: f.canal, desde: f.desde, hasta: f.hasta, q: f.q, usuario: f.usuario, estado: f.estado, lote: f.lote, limite: HP_PAGINA_CSV, offset: offset })
+        .then(function (d) {
+          var filas = Array.isArray(d.filas) ? d.filas : [];
+          todas = todas.concat(filas);
+          if (filas.length === HP_PAGINA_CSV && todas.length < Math.min(Number(d.total) || 0, HP_MAX_CSV)) return pagina(offset + HP_PAGINA_CSV);
+          return Number(d.total) || 0;
+        });
+    }
+    pagina(0).then(function (total) {
+      var cab = ["fecha", "hora", "canal", "quien", "origen", "actualizacion", "sku", "item_id", "titulo", "resultado", "lista_pedida", "lista_antes", "lista_despues",
+        "lista_cambiada", "variacion_pct", "precio_promocional_antes", "precio_promocional_despues", "escalones_antes", "escalones_despues", "promos_que_hacer", "promos_sacadas", "proceso_resubida", "detalle", "avisos"];
+      var lineas = [cab.join(",")];
+      todas.forEach(function (r) {
+        var v = [hpFecha(r.creado_at), hpHora(r.creado_at), r.canal === "tn" ? "Tienda Nube" : "Mercado Libre", hpQuien(r.usuario), r.origen, r.lote || "", r.sku, r.item_id, r.titulo, HP_ESTADOS[r.estado] || r.estado,
+          r.lista_pedida, r.lista_antes, r.lista_despues, r.lista_aplicada ? "si" : "no", r.pct, r.promo_antes, r.promo_despues, hpEscalones(r.escalones_antes) || "", hpEscalones(r.escalones_despues) || "",
+          r.promos_modo ? (HP_MODOS_PROMO[r.promos_modo] || r.promos_modo) : "", (r.promos_sacadas || []).join(" | "), r.resubir_proceso_id || "", r.detalle || "", r.avisos || ""];
+        lineas.push(v.map(function (x) { var s = x == null ? "" : String(x); return '"' + s.replace(/"/g, '""') + '"'; }).join(","));
+      });
+      var blob = new Blob(["﻿" + lineas.join("\n")], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "historial_precios_" + f.canal + "_" + f.desde + "_a_" + f.hasta + ".csv";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      hpSetEstado(total > HP_MAX_CSV
+        ? "CSV con las primeras " + HP_MAX_CSV.toLocaleString("es-AR") + " filas de " + total.toLocaleString("es-AR") + ": achicá el rango para bajar el resto."
+        : "CSV descargado: " + todas.length.toLocaleString("es-AR") + " filas.", total > HP_MAX_CSV ? "err" : "ok");
+    }).catch(function (e) {
+      hpSetEstado("No se pudo armar el CSV: " + ((e && e.message) || e), "err");
+    }).then(function () { hpActualizarBotones(); });
+  }
+
+  // ---------- eventos ----------
+  document.getElementById("btnHistorialPrecios").addEventListener("click", function () { hpAbrir({ canal: "ml" }); });
+  document.getElementById("btnHpCerrar").addEventListener("click", hpCerrar);
+  document.getElementById("btnHpCerrarX").addEventListener("click", hpCerrar);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || elHp.classList.contains("oculto")) return;
+    if (!elModalPregunta.classList.contains("oculto") || !elModalAviso.classList.contains("oculto")) return; // primero se cierra el aviso
+    hpCerrar();
+  });
+  document.getElementById("hpBuscar").addEventListener("input", hpBuscarDespues);
+  document.getElementById("hpBuscar").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); hpBuscar(true); } });
+  ["hpDesde", "hpHasta"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", function () { hpMarcarRapido(); hpBuscar(true); });
+  });
+  document.getElementById("hpUsuario").addEventListener("change", function () { hpBuscar(true); });
+  document.querySelectorAll("#hpRapidos [data-hp-dias]").forEach(function (b) {
+    b.addEventListener("click", function () { hpPonerRango(Number(b.getAttribute("data-hp-dias"))); hpBuscar(true); });
+  });
+  document.getElementById("btnHpMas").addEventListener("click", function () { hpBuscar(false); });
+  document.getElementById("btnHpRecargar").addEventListener("click", function () { hpBuscar(true); });
+  document.getElementById("btnHpCsv").addEventListener("click", hpExportarCsv);
+  document.getElementById("hpBody").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-hp-lote]") : null;
+    if (!b) return;
+    hp.lote = b.getAttribute("data-hp-lote");
+    hp.estado = null;
+    hpBuscar(true);
+  });
+
+  /* ============================================================
+     MÓDULO: Precios de Tienda Nube (v2026-12-03.1)
+     Backend: Edge Function tn-precios (estado / catalogo / preview / aplicar). El historial lo lee ml-precios-bulk
+     (acción "historial", canal "tn") con la misma pantalla que Mercado Libre.
+     Decisiones de Gerencia (03/12): precio PROPIO de Tienda Nube, cargado aparte y siempre separado de ML. El precio
+     promocional (precio tachado) es opcional: hoy no se usa, pero se puede cargar, cambiar o quitar.
+     PARA CRECER: otra columna (ej. stock) = una clase en TN_COLUMNAS + leerla en tnLeerGrilla() + el campo en tn-precios.
+     ============================================================ */
+  var URL_TN = FN_BASE + "/tn-precios";
+  var TN_FILAS_INICIALES = 6;
+  var TN_TANDA = 12;                       // = máximo por tanda de tn-precios
+  var TN_MAX_SKUS = 2000;                  // = máximo por preview de tn-precios
+  var TN_TIMEOUT_PREVIEW_MS = 90000;       // el preview lee el catálogo entero de Tienda Nube (3 páginas hoy)
+  var TN_TIMEOUT_TANDA_MS = 90000;
+  var TN_ESPERAS_REINTENTO_MS = [3000, 8000, 15000];
+  var TN_TEXTO_CONFIRMAR = "APLICAR TN";
+  var TN_COLUMNAS = ["tn-sku", "tn-precio", "tn-promo"];   // orden de las columnas (y del pegado desde Excel)
+  var TN_RE_QUITAR = /^(quitar|sacar|sin|-|0([.,]0+)?)$/i;  // en "Precio promocional": quitar el que tenga
+  var TN_ESTADOS = {
+    OK: { txt: "A actualizar", clase: "APLICADO" }, APLICADO: { txt: "Aplicado", clase: "APLICADO" },
+    SIN_CAMBIOS: { txt: "Sin cambios", clase: "SIN_CAMBIOS" }, SKU_NO_ENCONTRADO: { txt: "No está en TN", clase: "ERROR" },
+    INVALIDO: { txt: "Con problema", clase: "ERROR" }, ERROR: { txt: "Con error", clase: "ERROR" },
+  };
+
+  var tn = { conexion: null, consultado: false, preview: [], resultado: null, filtro: null, trabajando: false, ultimoLote: null };
+
+  // ---------- utilidades ----------
+  // Con centavos se muestran siempre los dos decimales ($1.050,50, no $1.050,5).
+  function tnPrecio(n) {
+    if (n == null || !isFinite(Number(n))) return "—";
+    return Number.isInteger(Number(n)) ? fmtPrecio(n) : "$" + Number(n).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function tnPedir(body, timeoutMs, alReintentar) {
+    var intento = 0;
+    function uno() {
+      return fetchConTimeout(URL_TN, { method: "POST", headers: { Authorization: AUTH, "Content-Type": "application/json" }, body: JSON.stringify(body) }, timeoutMs || 30000)
+        .then(function (res) {
+          if (res.data && res.data.ok) return res.data;
+          var e = new Error((res.data && res.data.error) || ("error del servidor (" + res.status + ")"));
+          e.pasajero = !res.data || res.status >= 500 || res.status === 429;
+          e.faltaPermiso = !!(res.data && res.data.falta_permiso);
+          throw e;
+        })
+        .catch(function (err) {
+          if (!esErrorPasajero(err) || intento >= TN_ESPERAS_REINTENTO_MS.length) throw err;
+          var espera = TN_ESPERAS_REINTENTO_MS[intento++];
+          if (alReintentar) alReintentar(intento, espera);
+          return new Promise(function (r) { setTimeout(r, espera); }).then(uno);
+        });
+    }
+    return uno();
+  }
+  function tnSetEstado(id, txt, tipo) {
+    var el = document.getElementById(id);
+    el.textContent = txt || "";
+    el.className = "estado" + (tipo ? " " + tipo : "");
+  }
+
+  // ---------- conexión ----------
+  function tnAlEntrar() { if (!tn.consultado) tnCargarConexion(); }
+  function tnCargarConexion() {
+    tn.consultado = true;
+    var el = document.getElementById("tnConexion");
+    el.className = "tn-conexion"; el.innerHTML = "Revisando la conexión con Tienda Nube…";
+    tnPedir({ accion: "estado" }, 20000)
+      .then(function (d) { tn.conexion = d; tnRenderConexion(); })
+      .catch(function (e) {
+        tn.consultado = false; tn.conexion = null;
+        var msg = /accion|404|no encontrada|Failed to fetch/i.test(e.message) ? "Falta publicar la función tn-precios en el servidor." : e.message;
+        el.className = "tn-conexion err";
+        el.innerHTML = "⚠️ No se pudo revisar la conexión con Tienda Nube: " + escapeHtml(msg) + ' <button type="button" class="chico secondary" id="btnTnReintentarConexion">Reintentar</button>';
+        document.getElementById("btnTnReintentarConexion").addEventListener("click", tnCargarConexion);
+        tnActualizarBotones();
+      });
+  }
+  function tnRenderConexion() {
+    var c = tn.conexion, el = document.getElementById("tnConexion");
+    if (!c || !c.conectada) {
+      el.className = "tn-conexion err";
+      el.innerHTML = "⚠️ <b>Tienda Nube no está conectada.</b> Hay que instalar la app de Gráfica Límite en la tienda (ver \"Funcionamiento de la app\").";
+    } else if (!c.puede_escribir) {
+      el.className = "tn-conexion alerta";
+      el.innerHTML = "⚠️ <b>La tienda está conectada, pero la app no tiene permiso para " + (c.puede_leer ? "cambiar" : "leer ni cambiar") + " productos.</b> " +
+        "Hoy solo lee pedidos (para Rotación). Para habilitarlo: en el Portal de Partners de Tienda Nube, en la app de Gráfica Límite, sumá el permiso de <b>Productos (leer y escribir)</b>; " +
+        "después volvé a instalar la app en la tienda para aceptar el permiso nuevo y tocá " +
+        '<button type="button" class="chico secondary" id="btnTnRevisar">🔄 Revisar conexión</button>';
+      document.getElementById("btnTnRevisar").addEventListener("click", tnCargarConexion);
+    } else {
+      el.className = "tn-conexion ok";
+      el.innerHTML = "✅ Conectada a Tienda Nube (tienda " + escapeHtml(c.store_id) + "): la app puede leer y cambiar precios.";
+    }
+    tnActualizarBotones();
+  }
+  function tnPuedeLeer() { return !!(tn.conexion && tn.conexion.conectada && tn.conexion.puede_leer); }
+  function tnPuedeEscribir() { return !!(tn.conexion && tn.conexion.conectada && tn.conexion.puede_escribir); }
+  function tnActualizarBotones() {
+    document.getElementById("btnTnPreview").disabled = tn.trabajando || !tnPuedeLeer();
+    document.getElementById("btnTnCatalogo").disabled = tn.trabajando || !tnPuedeLeer();
+    var hayOk = !tn.resultado && tn.preview.some(function (f) { return f.estado === "OK"; });
+    document.getElementById("btnTnAplicar").disabled = tn.trabajando || !hayOk || !tnPuedeEscribir();
+  }
+
+  // ---------- grilla de carga ----------
+  function tnCrearFila(v) {
+    v = v || {};
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td><input class="tn-sku" type="text" placeholder="SKU" spellcheck="false" aria-label="SKU"></td>' +
+      '<td><input class="tn-precio" type="text" inputmode="decimal" placeholder="Precio" aria-label="Precio"></td>' +
+      '<td><input class="tn-promo" type="text" inputmode="decimal" placeholder="opcional" aria-label="Precio promocional"></td>' +
+      '<td class="acc"><button type="button" class="btn-x" title="Quitar fila" aria-label="Quitar fila">✕</button></td>';
+    tr.querySelector(".tn-sku").value = v.sku || "";
+    tr.querySelector(".tn-precio").value = v.precio || "";
+    tr.querySelector(".tn-promo").value = v.promo || "";
+    tr.querySelector(".btn-x").addEventListener("click", function () {
+      var body = document.getElementById("tnGrillaBody");
+      if (body.rows.length > 1) tr.remove(); else tr.querySelectorAll("input").forEach(function (i) { i.value = ""; });
+      tnContador();
+    });
+    Array.prototype.forEach.call(tr.querySelectorAll("input"), function (inp, col) {
+      inp.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        (tr.nextElementSibling || tnAgregarFila()).querySelector(".tn-sku").focus();
+      });
+      inp.addEventListener("paste", function (e) { tnPegar(e, tr, col); });
+      inp.addEventListener("input", tnContador);
+    });
+    return tr;
+  }
+  function tnAgregarFila(v) { var tr = tnCrearFila(v); document.getElementById("tnGrillaBody").appendChild(tr); tnContador(); return tr; }
+  function tnContador() {
+    var n = 0;
+    Array.prototype.forEach.call(document.getElementById("tnGrillaBody").rows, function (tr) { if (tr.querySelector(".tn-sku").value.trim()) n++; });
+    document.getElementById("tnContador").textContent = n ? n + " SKU cargado" + (n === 1 ? "" : "s") : "";
+  }
+  // Pega un bloque de Excel (SKU · Precio · Precio promocional) desde la celda donde estás, hacia abajo.
+  function tnPegar(e, trInicio, colInicio) {
+    var txt = (e.clipboardData || window.clipboardData).getData("text");
+    if (!txt || (txt.indexOf("\t") === -1 && txt.indexOf("\n") === -1)) return;
+    e.preventDefault();
+    var body = document.getElementById("tnGrillaBody");
+    var lineas = txt.replace(/\r/g, "").split("\n");
+    if (lineas.length && lineas[lineas.length - 1] === "") lineas.pop();
+    var idx = Array.prototype.indexOf.call(body.rows, trInicio), sobran = 0;
+    lineas.forEach(function (linea, i) {
+      var vals = linea.split("\t");
+      if (!vals.some(function (c) { return (c || "").trim() !== ""; })) return;
+      var fila = body.rows[idx + i] || tnAgregarFila();
+      vals.forEach(function (valor, j) {
+        var clase = TN_COLUMNAS[colInicio + j], val = (valor || "").trim();
+        if (!clase) { if (val !== "") sobran = Math.max(sobran, colInicio + j + 1 - TN_COLUMNAS.length); return; }
+        if (val !== "") fila.querySelector("." + clase).value = val;
+      });
+    });
+    tnContador();
+    if (sobran) tnSetEstado("tnEstadoCarga", "Ojo: lo pegado trae " + sobran + " columna(s) de más (la tabla tiene SKU, Precio y Precio promocional): no se cargaron.", "err");
+  }
+  // Lee la grilla. precio: null = no se toca. promo: null = no se toca · 0 = quitar · > 0 = poner.
+  function tnLeerGrilla() {
+    var out = [];
+    Array.prototype.forEach.call(document.getElementById("tnGrillaBody").rows, function (tr) {
+      var sku = tr.querySelector(".tn-sku").value.replace(/\s+/g, " ").trim();
+      var pr = tr.querySelector(".tn-precio").value.trim(), po = tr.querySelector(".tn-promo").value.trim();
+      if (!sku && !pr && !po) return;
+      var precio = pr === "" ? null : parsearPrecioAR(pr);
+      var promo = po === "" ? null : (TN_RE_QUITAR.test(po) ? 0 : parsearPrecioAR(po));
+      var error = null;
+      if (!sku) error = "falta SKU";
+      else if (precio !== null && !(isFinite(precio) && precio > 0)) error = "precio inválido";
+      else if (promo !== null && !(isFinite(promo) && promo >= 0)) error = "precio promocional inválido (para quitarlo escribí \"quitar\")";
+      else if (precio === null && promo === null) error = "no hay nada para cambiar (sin precio ni precio promocional)";
+      else if (precio !== null && promo > 0 && !(promo < precio)) error = "el precio promocional tiene que ser menor al precio";
+      out.push({ sku: sku, precio: precio === null ? null : Math.round(precio * 100) / 100, promo: promo === null ? null : Math.round(promo * 100) / 100, error: error });
+    });
+    return out;
+  }
+
+  // ---------- preview ----------
+  function tnPrevisualizar() {
+    var filas = tnLeerGrilla();
+    if (!filas.length) { tnSetEstado("tnEstadoCarga", "Cargá al menos un SKU y su precio.", "err"); return; }
+    var malas = filas.filter(function (f) { return f.error; });
+    if (malas.length) { tnSetEstado("tnEstadoCarga", malas.length + " fila(s) con problemas: " + malas.slice(0, 3).map(function (f) { return (f.sku || "(sin SKU)") + ": " + f.error; }).join(" · ") + ". Corregilas o borralas.", "err"); return; }
+    if (filas.length > TN_MAX_SKUS) { tnSetEstado("tnEstadoCarga", "Máximo " + TN_MAX_SKUS + " SKU por vez.", "err"); return; }
+    tn.trabajando = true; tn.resultado = null; tn.filtro = null; tn.preview = [];
+    tnActualizarBotones();
+    tnSetEstado("tnEstadoCarga", "Leyendo el catálogo de Tienda Nube y armando la vista previa…");
+    tnPedir({ accion: "preview", skus: filas.map(function (f) { return { sku: f.sku, precio: f.precio, promo: f.promo }; }) }, TN_TIMEOUT_PREVIEW_MS,
+      function (n, espera) { tnSetEstado("tnEstadoCarga", "Falló la conexión, reintento " + n + " en " + Math.round(espera / 1000) + " s…"); })
+      .then(function (d) {
+        tn.preview = d.filas || [];
+        var r = d.resumen || {};
+        tnSetEstado("tnEstadoCarga", "Vista previa lista: " + (r.a_actualizar || 0) + " variante(s) a actualizar. No se cambió nada todavía.", "ok");
+        document.getElementById("tnPanelResultado").classList.remove("oculto");
+        tnRender();
+      })
+      .catch(function (e) {
+        tnSetEstado("tnEstadoCarga", "No se pudo armar la vista previa: " + e.message, "err");
+        if (e.faltaPermiso) tnCargarConexion();
+      })
+      .then(function () { tn.trabajando = false; tnActualizarBotones(); });
+  }
+
+  // ---------- render del preview / resultado ----------
+  var TN_FILTROS = {
+    OK: function (f) { return f.estado === "OK" || f.estado === "APLICADO"; },
+    SIN_CAMBIOS: function (f) { return f.estado === "SIN_CAMBIOS"; },
+    NO_ENCONTRADO: function (f) { return f.estado === "SKU_NO_ENCONTRADO"; },
+    PROBLEMA: function (f) { return f.estado === "INVALIDO" || f.estado === "ERROR"; },
+    GRANDE: function (f) { return !!f.warning_grande && (f.estado === "OK" || f.estado === "APLICADO"); },
+    PROMO: function (f) { return f.promo_nueva != null && (f.estado === "OK" || f.estado === "APLICADO"); },
+  };
+  function tnFilas() { return tn.resultado || tn.preview; }
+  function tnKpi(clave, help, label, valor) {
+    var activo = tn.filtro === clave;
+    return '<div class="kpi clickable' + (activo ? " filtro-activo" : "") + '" data-tn-filtro="' + clave + '" role="button" tabindex="0">' + kpiHelp(help) + " " + escapeHtml(label) + " <b>" + valor + "</b></div>";
+  }
+  function tnRenderKpis() {
+    var filas = tnFilas(), res = !!tn.resultado;
+    var n = function (k) { return filas.filter(TN_FILTROS[k]).length; };
+    var html =
+      tnKpi("OK", res ? "Variantes a las que Tienda Nube les aceptó el cambio (precio y/o precio promocional), confirmado con lo que devolvió la tienda. Clic para filtrar."
+        : "Variantes de Tienda Nube a las que se les va a cambiar el precio y/o el precio promocional. Sale de comparar lo que cargaste con el catálogo de la tienda leído recién. Un SKU que está en varias variantes cuenta una vez por variante. Clic para filtrar.",
+        res ? "Aplicadas" : "A actualizar", n("OK")) +
+      tnKpi("SIN_CAMBIOS", "Variantes que ya tienen ese precio (y ese precio promocional): no se tocan. Clic para filtrar.", "Sin cambios", n("SIN_CAMBIOS")) +
+      tnKpi("NO_ENCONTRADO", "SKU que no tiene ninguna variante de Tienda Nube. Se busca exacto y, si no aparece, sin importar mayúsculas ni espacios de más. Revisá cómo está escrito en la tienda. Clic para filtrar.", "No están en TN", n("NO_ENCONTRADO")) +
+      tnKpi("PROBLEMA", res ? "Variantes que no se pudieron cambiar: Tienda Nube lo rechazó, la variante ya no existe o el precio promocional quedaba por encima del precio. El motivo está en la fila. Clic para filtrar."
+        : "Filas que no se van a aplicar: precio inválido o un precio promocional que queda igual o por encima del precio. El motivo está en la fila. Clic para filtrar.", "Con problema", n("PROBLEMA")) +
+      tnKpi("GRANDE", "Variantes cuyo precio cambia 40 % o más (para o arriba o para abajo). Suele ser un error de tipeo: revisalas antes de aplicar. Clic para filtrar.", "Cambio ≥ 40 %", n("GRANDE")) +
+      tnKpi("PROMO", "Variantes a las que se les pone, cambia o quita el precio promocional (precio tachado). Clic para filtrar.", "Con precio promocional", n("PROMO"));
+    var el = document.getElementById("tnResumen");
+    el.innerHTML = html;
+    el.querySelectorAll("[data-tn-filtro]").forEach(function (k) {
+      var activar = function (e) {
+        if (e && e.target && e.target.closest && e.target.closest(".kpi-help")) return;
+        var f = k.getAttribute("data-tn-filtro");
+        tn.filtro = tn.filtro === f ? null : f;
+        tnRender();
+      };
+      k.addEventListener("click", activar);
+      k.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activar(e); } });
+    });
+  }
+  function tnCeldaPrecio(f) {
+    if (f.estado === "SKU_NO_ENCONTRADO") return '<span class="hp-dim">—</span>';
+    var antes = f.precio_antes, despues = f.precio_despues != null ? f.precio_despues : f.precio_nuevo;
+    if (despues == null || despues === antes) return tnPrecio(antes) + (f.estado === "OK" || f.estado === "APLICADO" ? '<div class="hp-dim">sin cambio</div>' : "");
+    return tnPrecio(antes) + " → <b>" + tnPrecio(despues) + "</b><div>" + hpPct(f.pct) + (f.warning_grande ? ' <span class="tn-grande">⚠️ cambio grande</span>' : "") + "</div>";
+  }
+  function tnCeldaPromo(f) {
+    if (f.estado === "SKU_NO_ENCONTRADO") return '<span class="hp-dim">—</span>';
+    var nueva = f.promo_nueva;
+    if (nueva == null) return f.promo_antes ? tnPrecio(f.promo_antes) + '<div class="hp-dim">no se toca</div>' : '<span class="hp-dim">—</span>';
+    if (nueva === 0) return "<b>Se quita</b>" + (f.promo_antes ? '<div class="hp-dim">tenía ' + tnPrecio(f.promo_antes) + "</div>" : "");
+    return (f.promo_antes ? tnPrecio(f.promo_antes) + " → " : "") + "<b>" + tnPrecio(nueva) + "</b>";
+  }
+  function tnRenderTabla() {
+    var filas = tnFilas().filter(tn.filtro ? TN_FILTROS[tn.filtro] : function () { return true; });
+    var tabla = document.getElementById("tnTabla");
+    if (!filas.length) { tabla.innerHTML = '<tbody><tr><td class="hp-vacio">' + (tnFilas().length ? "Ninguna fila con ese filtro." : "") + "</td></tr></tbody>"; return; }
+    tabla.innerHTML = "<thead><tr><th>SKU</th><th>Producto en Tienda Nube</th><th class=\"num\">Precio</th><th>Precio promocional</th><th>Estado</th></tr></thead><tbody>" +
+      filas.map(function (f) {
+        var est = TN_ESTADOS[f.estado] || { txt: f.estado, clase: "ERROR" };
+        return '<tr class="' + (f.warning_grande && f.estado === "OK" ? "fila-warning" : "") + '">' +
+          '<td data-l="SKU"><b>' + escapeHtml(f.sku || "") + "</b></td>" +
+          '<td data-l="Producto">' + (f.titulo ? escapeHtml(f.titulo) : '<span class="hp-dim">—</span>') + (f.publicado === false ? ' <span class="tn-chip">no publicado</span>' : "") + (f.varias ? ' <span class="tn-chip">SKU en ' + f.varias + " variantes</span>" : "") + "</td>" +
+          '<td class="num" data-l="Precio">' + tnCeldaPrecio(f) + "</td>" +
+          '<td data-l="Promocional">' + tnCeldaPromo(f) + "</td>" +
+          '<td data-l="Estado"><span class="tag-log ' + est.clase + '">' + escapeHtml(est.txt) + "</span>" +
+            (f.detalle ? '<div class="' + (est.clase === "ERROR" ? "hp-detalle" : "hp-aviso") + '">' + escapeHtml(f.detalle) + "</div>" : "") +
+            (f.avisos ? '<div class="hp-aviso">⚠️ ' + escapeHtml(f.avisos) + "</div>" : "") + "</td></tr>";
+      }).join("") + "</tbody>";
+  }
+  function tnRender() { tnRenderKpis(); tnRenderTabla(); tnActualizarBotones(); }
+
+  // ---------- aplicar ----------
+  function tnAbrirConfirmar() {
+    var ok = tn.preview.filter(function (f) { return f.estado === "OK"; });
+    if (!ok.length) return;
+    var grandes = ok.filter(function (f) { return f.warning_grande; }).length;
+    var promos = ok.filter(function (f) { return f.promo_nueva != null; }).length;
+    document.getElementById("tnConfirmarResumen").innerHTML = "Vas a cambiar <b>" + ok.length + " variante(s)</b> en Tienda Nube" +
+      (promos ? " (" + promos + " con cambio de precio promocional)" : "") + ". Los precios cambian en la tienda <b>al instante</b>." +
+      (grandes ? '<br><span style="color:var(--err);font-weight:600;">⚠️ ' + grandes + " cambian 40 % o más: revisalas.</span>" : "");
+    document.getElementById("tnConfirmarInput").value = "";
+    document.getElementById("btnTnConfirmar").disabled = true;
+    document.getElementById("modalTNAplicar").classList.remove("oculto");
+    document.getElementById("tnConfirmarInput").focus();
+  }
+  function tnAplicar() {
+    document.getElementById("modalTNAplicar").classList.add("oculto");
+    var ok = tn.preview.filter(function (f) { return f.estado === "OK"; });
+    if (!ok.length) return;
+    var lote = nuevoLote();
+    tn.ultimoLote = lote;
+    var items = ok.map(function (f) { return { product_id: f.product_id, variant_id: f.variant_id, sku: f.sku, titulo: f.titulo, precio: f.precio_nuevo != null ? f.precio_nuevo : null, promo: f.promo_nueva }; });
+    var tandas = chunk(items, TN_TANDA), ti = 0, hechos = 0, aplicados = 0, errores = 0, histFallas = 0, histInformado = false;
+    var porVariante = {};
+    tn.trabajando = true; tnActualizarBotones();
+    tnSetEstado("tnEstadoAplicar", "Aplicando 0/" + items.length + "…");
+    function terminar(corte) {
+      // El resultado reemplaza las filas OK del preview (las demás quedan como estaban).
+      tn.resultado = tn.preview.map(function (f) {
+        var l = f.estado === "OK" ? porVariante[f.variant_id] : null;
+        if (!l) return f.estado === "OK" && corte ? Object.assign({}, f, { estado: "ERROR", detalle: "no se llegó a aplicar (se cortó)" }) : f;
+        return Object.assign({}, f, { estado: l.estado, detalle: l.detalle || null, precio_antes: l.precio_antes != null ? l.precio_antes : f.precio_antes, precio_despues: l.precio_despues, pct: l.pct != null ? l.pct : f.pct, promo_antes: l.promo_antes !== undefined ? l.promo_antes : f.promo_antes });
+      });
+      tn.trabajando = false; tn.filtro = null;
+      tnRender();
+      var el = document.getElementById("tnEstadoAplicar");
+      el.className = "estado " + (errores || corte ? "err" : "ok");
+      el.innerHTML = escapeHtml((corte ? "Se cortó: " + corte + " " : "Listo — ") + aplicados + " aplicada(s), " + errores + " con error.") +
+        (histFallas ? ' <b style="color:var(--err);">⚠️ ' + histFallas + " cambio(s) no quedaron en el historial (el precio sí se aplicó; bajá el CSV de esta pantalla).</b>" : "") +
+        (histInformado ? ' <button type="button" class="chico secondary" id="btnTnVerHistorial">🕘 Ver en el historial</button>' : "") +
+        " (Para volver a operar, previsualizá de nuevo.)";
+      var b = document.getElementById("btnTnVerHistorial");
+      if (b) b.addEventListener("click", function () { hpAbrir({ canal: "tn", lote: lote }); });
+    }
+    function sig() {
+      if (ti >= tandas.length) return terminar(null);
+      var tanda = tandas[ti];
+      tnPedir({ accion: "aplicar", lote: lote, items: tanda }, TN_TIMEOUT_TANDA_MS, function (n, espera) {
+        tnSetEstado("tnEstadoAplicar", "Aplicando " + hechos + "/" + items.length + " — falló la conexión, reintento " + n + " en " + Math.round(espera / 1000) + " s…");
+      }).then(function (d) {
+        (d.log || []).forEach(function (l) { if (l.variant_id) porVariante[l.variant_id] = l; });
+        aplicados += d.aplicados || 0; errores += d.errores || 0;
+        if (d.historial) { histInformado = true; histFallas += Number(d.historial.fallas) || 0; }
+        hechos += tanda.length; ti++;
+        tnSetEstado("tnEstadoAplicar", "Aplicando " + hechos + "/" + items.length + "…");
+        sig();
+      }).catch(function (e) {
+        terminar(e.message + " (" + hechos + "/" + items.length + " hechos).");
+        if (e.faltaPermiso) tnCargarConexion();
+      });
+    }
+    sig();
+  }
+
+  // ---------- CSV ----------
+  function tnCsv(nombreArchivo, cab, filas) {
+    var lineas = [cab.join(",")].concat(filas.map(function (v) { return v.map(function (x) { var s = x == null ? "" : String(x); return '"' + s.replace(/"/g, '""') + '"'; }).join(","); }));
+    var blob = new Blob(["﻿" + lineas.join("\n")], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = nombreArchivo;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function tnExportarResultado() {
+    var filas = tnFilas();
+    if (!filas.length) { mostrarAviso("No hay nada para exportar todavía."); return; }
+    tnCsv("tiendanube_" + (tn.resultado ? "resultado" : "vista_previa") + "_" + new Date().toISOString().slice(0, 10) + ".csv",
+      ["sku", "producto", "estado", "precio_antes", "precio_nuevo", "variacion_pct", "promo_antes", "promo_nueva", "publicado", "detalle", "avisos", "product_id", "variant_id"],
+      filas.map(function (f) {
+        return [f.sku, f.titulo, (TN_ESTADOS[f.estado] || {}).txt || f.estado, f.precio_antes, f.precio_despues != null ? f.precio_despues : f.precio_nuevo, f.pct,
+          f.promo_antes, f.promo_nueva === 0 ? "quitar" : f.promo_nueva, f.publicado === false ? "no" : (f.publicado ? "si" : ""), f.detalle, f.avisos, f.product_id, f.variant_id];
+      }));
+  }
+  function tnBajarCatalogo() {
+    var btn = document.getElementById("btnTnCatalogo");
+    btn.disabled = true;
+    tnSetEstado("tnEstadoCarga", "Leyendo los precios actuales de Tienda Nube…");
+    tnPedir({ accion: "catalogo" }, TN_TIMEOUT_PREVIEW_MS).then(function (d) {
+      var filas = (d.filas || []).slice().sort(function (a, b) { return String(a.sku).localeCompare(String(b.sku)); });
+      tnCsv("tiendanube_precios_actuales_" + new Date().toISOString().slice(0, 10) + ".csv",
+        ["sku", "precio", "precio_promocional", "producto", "publicado", "product_id", "variant_id"],
+        filas.map(function (f) { return [f.sku, f.precio, f.promo, f.nombre, f.publicado ? "si" : "no", f.product_id, f.variant_id]; }));
+      tnSetEstado("tnEstadoCarga", "CSV descargado: " + d.variantes + " variantes de " + d.productos + " productos" + (d.sin_sku ? " (" + d.sin_sku + " sin SKU)" : "") + ". Las 3 primeras columnas se pueden pegar tal cual en la tabla.", "ok");
+    }).catch(function (e) {
+      tnSetEstado("tnEstadoCarga", "No se pudo bajar el catálogo: " + e.message, "err");
+      if (e.faltaPermiso) tnCargarConexion();
+    }).then(function () { tnActualizarBotones(); });
+  }
+
+  // ---------- eventos ----------
+  (function tnIniciar() {
+    for (var i = 0; i < TN_FILAS_INICIALES; i++) tnAgregarFila();
+    document.getElementById("btnTnAgregarFila").addEventListener("click", function () { tnAgregarFila().querySelector(".tn-sku").focus(); });
+    document.getElementById("btnTnLimpiar").addEventListener("click", function () {
+      var body = document.getElementById("tnGrillaBody");
+      body.innerHTML = "";
+      for (var i = 0; i < TN_FILAS_INICIALES; i++) tnAgregarFila();
+      tn.preview = []; tn.resultado = null; tn.filtro = null;
+      document.getElementById("tnPanelResultado").classList.add("oculto");
+      tnSetEstado("tnEstadoCarga", ""); tnSetEstado("tnEstadoAplicar", "");
+      tnActualizarBotones();
+    });
+    document.getElementById("btnTnPreview").addEventListener("click", tnPrevisualizar);
+    document.getElementById("btnTnAplicar").addEventListener("click", tnAbrirConfirmar);
+    document.getElementById("btnTnExportar").addEventListener("click", tnExportarResultado);
+    document.getElementById("btnTnCatalogo").addEventListener("click", tnBajarCatalogo);
+    document.getElementById("btnTnHistorial").addEventListener("click", function () { hpAbrir({ canal: "tn" }); });
+    document.getElementById("tnConfirmarInput").addEventListener("input", function (e) {
+      document.getElementById("btnTnConfirmar").disabled = e.target.value.trim().toUpperCase() !== TN_TEXTO_CONFIRMAR;
+    });
+    document.getElementById("btnTnCancelar").addEventListener("click", function () { document.getElementById("modalTNAplicar").classList.add("oculto"); });
+    document.getElementById("btnTnConfirmar").addEventListener("click", tnAplicar);
+    tnActualizarBotones();
+  })();
 
   /* ============================================================
      MÓDULO: Tickets (transversal a todas las apps)
