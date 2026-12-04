@@ -629,7 +629,10 @@
     .tn-grilla .tn-precio,.tn-grilla .tn-promo{text-align:right;}
     .tn-chip{display:inline-block;font-size:0.68rem;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--panel-2);border:1px solid var(--panel-border);color:var(--text-dim);margin-left:4px;}
     .tn-grande{font-size:0.7rem;color:var(--err);font-weight:600;}
+    .tn-quita{color:var(--err);font-weight:700;}   /* v2026-12-04.1: "Se quita" el precio promocional, en rojo */
+    select.sel-esc.tn-sel-quitar{border-color:var(--err);color:var(--err);font-weight:600;}
     @media (max-width:720px){
+      .grilla-entrada.tn-grilla th{font-size:0.66rem;padding-left:4px;padding-right:4px;}   /* "Promocional" entra entero a 390 px */
       table.tn-tabla thead{display:none;}
       table.tn-tabla tr{display:block;padding:10px 8px;border-bottom:1px solid var(--panel-border);}
       table.tn-tabla td{display:block;border:none;padding:2px 0;text-align:left;}
@@ -851,7 +854,7 @@
       <p class="tk-ayuda" style="margin:8px 0 4px;">Precio <b>propio</b> de la tienda online: no se copia de Mercado Libre y se carga aparte. Pegá desde Excel <b>SKU · Precio · Precio promocional</b> en la primera celda. Se aplica a <b>todas las variantes</b> de la tienda con ese SKU.</p>
       <details class="ayuda-plegable"><summary>Cómo se carga (detalle)</summary>
         <p style="font-size:0.8rem;color:var(--text-dim);margin:6px 0 10px;">
-          <b>Precio</b>: el precio normal de la variante. Vacío = no se cambia. <b>Precio promocional</b> (opcional): el precio tachado que ve el comprador. Vacío = no se toca; un número = se pone o se cambia (tiene que ser menor al precio); <b>"quitar"</b> = se saca el que tenga.
+          <b>Precio</b>: el precio normal de la variante. Vacío = no se cambia. <b>Precio promocional</b> (opcional): el precio tachado que ve el comprador. Un número = se pone o se cambia (tiene que ser menor al precio); <b>"quitar"</b> = se saca el que tenga. <b>Vacío</b> = lo que diga "Promocional vacío", abajo de la tabla: por defecto <b>se quita</b> el que tenga; con "No tocarlo" queda como está.
           Formato AR: <code>12.500</code> o <code>12500</code> (decimales con coma, ej. <code>12500,50</code>). Primero previsualizás (no toca nada) y recién después aplicás.
           Tip: "⬇️ Precios actuales (CSV)" baja la lista completa de la tienda; editala en Excel y pegá las tres primeras columnas acá.
         </p>
@@ -866,6 +869,8 @@
         <button class="chico" id="btnTnPreview" type="button">🔍 Previsualizar</button>
         <button class="chico secondary" id="btnTnAgregarFila" type="button">+ Fila</button>
         <button class="chico secondary" id="btnTnLimpiar" type="button">Limpiar</button>
+        <span class="grilla-opciones"><label for="selTnPromoVacia">Promocional vacío:</label>
+          <select id="selTnPromoVacia" class="sel-esc tn-sel-quitar" title="Qué hacer con el precio promocional de los SKU que tienen vacía la columna Promocional"><option value="quitar" selected>Quitar el que tenga</option><option value="no">No tocarlo</option></select></span>
         <span id="tnContador" class="contador-filas"></span>
         <span id="tnEstadoCarga" class="estado" style="margin:0;"></span>
       </div>
@@ -1278,8 +1283,8 @@
     <p>Si al previsualizar un SKU <b>no está en el catálogo</b>, la app lo <b>busca en vivo en Mercado Libre</b> y, si lo encuentra, lo usa y lo guarda para la próxima; el mensaje del preview te avisa cuáles se encontraron así. El mensaje del preview muestra también el número de publicación (MLA) con link, para abrirla directo. Si ni así aparece, el SKU no coincide <b>exacto</b> con el de la publicación: revisá mayúsculas, espacios y puntos contra lo cargado en ML. Un mismo SKU puede estar en varias publicaciones (por ejemplo, la misma plancha publicada varias veces): el precio se aplica a <b>todas</b>. Las publicaciones sin SKU cargado en ML no se pueden actualizar desde acá; el indicador "Sin SKU" te dice cuántas son y el botón <b>"🔎 Publicaciones sin SKU"</b> las lista con título, estado, precio y link (leídos en el momento de ML). <b>Si no las encontrás en el panel de Publicaciones de ML, son links de pago / links de envío</b> (cobros creados por fuera del carrito): no llevan SKU y no hace falta cargárselo. Si alguna está activa y ya no se usa, conviene pausarla.</p>
     <h3>Pestaña "🛍️ Precios Tienda Nube" (desde el 03/12)</h3>
     <p>Sirve para cambiar los precios de la <b>tienda online</b> (Tienda Nube). Es un precio <b>propio</b>: no se copia de Mercado Libre y se maneja siempre por separado (actualizar ML no toca Tienda Nube ni al revés). Cargás o pegás desde Excel <b>SKU · Precio · Precio promocional</b>. Los SKU son los mismos que en ML. Si un SKU está en varias variantes de la tienda, se cambian todas.</p>
-    <p><b>Precio promocional</b> (precio tachado que ve el comprador): es opcional. Vacío = no se toca; un número = se pone o se cambia (tiene que ser menor al precio); <b>"quitar"</b> = se saca el que tenga. Si una variante tiene precio promocional y le bajás el precio por debajo de ese promocional, la app no la aplica y te pide cargarle uno menor o quitarlo.</p>
-    <p><b>Cómo se usa:</b> 1) <b>Previsualizar</b>: lee el catálogo completo de la tienda en ese momento y te muestra cada variante con el precio antes → después, el % de cambio y el precio promocional. No toca nada. Las tarjetas de arriba (A actualizar, Sin cambios, No están en TN, Con problema, Cambio ≥ 40 %, Con precio promocional) filtran la tabla; cada una tiene su "?". 2) <b>Aplicar en Tienda Nube</b>: confirmás escribiendo "APLICAR TN". Se aplica de a 12 variantes; antes de cambiar cada una se vuelve a leer en vivo y se controla de nuevo, y después se verifica con lo que devolvió la tienda. Los cambios se ven en la tienda <b>al instante</b>. 3) Al terminar, "🕘 Ver en el historial" muestra lo que acabás de hacer.</p>
+    <p><b>Precio promocional</b> (precio tachado que ve el comprador): es opcional. Un número = se pone o se cambia (tiene que ser menor al precio); <b>"quitar"</b> = se saca el que tenga. <b>Si la columna queda vacía, por defecto se quita</b> el precio promocional que tenga la variante (pedido de Gerencia, 04/12; igual que los escalones mayoristas de ML). En el preview se ve en rojo <b>"Se quita"</b>. Para cambiar solo el precio <b>conservando</b> los promocionales, elegí <b>"No tocarlo"</b> en "Promocional vacío", abajo de la tabla. Con "No tocarlo", si una variante tiene precio promocional y le bajás el precio por debajo de ese promocional, la app no la aplica y te pide cargarle uno menor o quitarlo.</p>
+    <p><b>Cómo se usa:</b> 1) <b>Previsualizar</b>: lee el catálogo completo de la tienda en ese momento y te muestra cada variante con el precio antes → después, el % de cambio y el precio promocional. No toca nada. Las tarjetas de arriba (A actualizar, Sin cambios, No están en TN, Con problema, Cambio ≥ 40 %, Cambia el promocional) filtran la tabla; cada una tiene su "?". 2) <b>Aplicar en Tienda Nube</b>: confirmás escribiendo "APLICAR TN". Se aplica de a 12 variantes; antes de cambiar cada una se vuelve a leer en vivo y se controla de nuevo, y después se verifica con lo que devolvió la tienda. Los cambios se ven en la tienda <b>al instante</b>. 3) Al terminar, "🕘 Ver en el historial" muestra lo que acabás de hacer.</p>
     <p><b>"⬇️ Precios actuales (CSV)"</b> baja el SKU, precio, precio promocional y si está publicado, de todas las variantes de la tienda. Sirve para armar la lista en Excel y pegarla de vuelta (las tres primeras columnas van tal cual). <b>"🕘 Historial de cambios"</b> es la misma pantalla que la de Mercado Libre, pero solo con lo de Tienda Nube.</p>
     <p><b>Conexión y permisos:</b> la app usa la misma conexión con Tienda Nube que trae los pedidos a Rotación (el permiso queda guardado en el servidor, nunca en el navegador). Arriba de la pestaña se ve si está conectada y si puede cambiar precios. Si dice que <b>falta permiso</b>: en el Portal de Partners de Tienda Nube, en la app de Gráfica Límite, hay que sumar el permiso de <b>Productos (leer y escribir)</b>, volver a instalar la app en la tienda para aceptar el permiso nuevo y tocar "🔄 Revisar conexión".</p>
     <h3>Pestaña "🎫 Tickets"</h3>
@@ -1542,7 +1547,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-12-03.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-04.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -6234,6 +6239,8 @@
      (acción "historial", canal "tn") con la misma pantalla que Mercado Libre.
      Decisiones de Gerencia (03/12): precio PROPIO de Tienda Nube, cargado aparte y siempre separado de ML. El precio
      promocional (precio tachado) es opcional: hoy no se usa, pero se puede cargar, cambiar o quitar.
+     v2026-12-04.1 (Gerencia, 04/12): columna Promocional VACÍA = se quita el que tenga (selector "Promocional vacío",
+     por defecto "Quitar el que tenga"; "No tocarlo" = como antes). Solo front: al backend le llega promo 0.
      PARA CRECER: otra columna (ej. stock) = una clase en TN_COLUMNAS + leerla en tnLeerGrilla() + el campo en tn-precios.
      ============================================================ */
   var URL_TN = FN_BASE + "/tn-precios";
@@ -6385,20 +6392,25 @@
     tnContador();
     if (sobran) tnSetEstado("tnEstadoCarga", "Ojo: lo pegado trae " + sobran + " columna(s) de más (la tabla tiene SKU, Precio y Precio promocional): no se cargaron.", "err");
   }
+  // v2026-12-04.1: "Promocional vacío" (pedido de Gerencia, 04/12): por defecto SE QUITA el que tenga (como los escalones de ML).
+  var TN_PROMO_VACIA_POR_DEFECTO = "quitar";   // "quitar" | "no" (= no tocarlo)
+  function tnPromoVacia() { var s = document.getElementById("selTnPromoVacia"); return s ? s.value : TN_PROMO_VACIA_POR_DEFECTO; }
+  function tnMarcarSelPromo() { var s = document.getElementById("selTnPromoVacia"); s.classList.toggle("tn-sel-quitar", s.value === "quitar"); }
   // Lee la grilla. precio: null = no se toca. promo: null = no se toca · 0 = quitar · > 0 = poner.
+  // Promocional vacío -> 0 (quitar) o null (no tocar), según el selector "Promocional vacío".
   function tnLeerGrilla() {
-    var out = [];
+    var out = [], vaciaQuita = tnPromoVacia() === "quitar";
     Array.prototype.forEach.call(document.getElementById("tnGrillaBody").rows, function (tr) {
       var sku = tr.querySelector(".tn-sku").value.replace(/\s+/g, " ").trim();
       var pr = tr.querySelector(".tn-precio").value.trim(), po = tr.querySelector(".tn-promo").value.trim();
       if (!sku && !pr && !po) return;
       var precio = pr === "" ? null : parsearPrecioAR(pr);
-      var promo = po === "" ? null : (TN_RE_QUITAR.test(po) ? 0 : parsearPrecioAR(po));
+      var promo = po === "" ? (vaciaQuita ? 0 : null) : (TN_RE_QUITAR.test(po) ? 0 : parsearPrecioAR(po));
       var error = null;
       if (!sku) error = "falta SKU";
       else if (precio !== null && !(isFinite(precio) && precio > 0)) error = "precio inválido";
       else if (promo !== null && !(isFinite(promo) && promo >= 0)) error = "precio promocional inválido (para quitarlo escribí \"quitar\")";
-      else if (precio === null && promo === null) error = "no hay nada para cambiar (sin precio ni precio promocional)";
+      else if (pr === "" && po === "") error = "no hay nada para cambiar: cargá el precio, o escribí \"quitar\" en Promocional";
       else if (precio !== null && promo > 0 && !(promo < precio)) error = "el precio promocional tiene que ser menor al precio";
       out.push({ sku: sku, precio: precio === null ? null : Math.round(precio * 100) / 100, promo: promo === null ? null : Math.round(promo * 100) / 100, error: error });
     });
@@ -6457,7 +6469,7 @@
       tnKpi("PROBLEMA", res ? "Variantes que no se pudieron cambiar: Tienda Nube lo rechazó, la variante ya no existe o el precio promocional quedaba por encima del precio. El motivo está en la fila. Clic para filtrar."
         : "Filas que no se van a aplicar: precio inválido o un precio promocional que queda igual o por encima del precio. El motivo está en la fila. Clic para filtrar.", "Con problema", n("PROBLEMA")) +
       tnKpi("GRANDE", "Variantes cuyo precio cambia 40 % o más (para o arriba o para abajo). Suele ser un error de tipeo: revisalas antes de aplicar. Clic para filtrar.", "Cambio ≥ 40 %", n("GRANDE")) +
-      tnKpi("PROMO", "Variantes a las que se les pone, cambia o quita el precio promocional (precio tachado). Clic para filtrar.", "Con precio promocional", n("PROMO"));
+      tnKpi("PROMO", "Variantes a las que se les pone, cambia o quita el precio promocional (precio tachado). Incluye las que tenían uno y lo pierden porque la columna Promocional quedó vacía con \"Promocional vacío: Quitar el que tenga\". Clic para filtrar.", "Cambia el promocional", n("PROMO"));
     var el = document.getElementById("tnResumen");
     el.innerHTML = html;
     el.querySelectorAll("[data-tn-filtro]").forEach(function (k) {
@@ -6481,7 +6493,7 @@
     if (f.estado === "SKU_NO_ENCONTRADO") return '<span class="hp-dim">—</span>';
     var nueva = f.promo_nueva;
     if (nueva == null) return f.promo_antes ? tnPrecio(f.promo_antes) + '<div class="hp-dim">no se toca</div>' : '<span class="hp-dim">—</span>';
-    if (nueva === 0) return "<b>Se quita</b>" + (f.promo_antes ? '<div class="hp-dim">tenía ' + tnPrecio(f.promo_antes) + "</div>" : "");
+    if (nueva === 0) return '<b class="tn-quita">' + (f.estado === "APLICADO" ? "Se quitó" : "Se quita") + "</b>" + (f.promo_antes ? '<div class="hp-dim">tenía ' + tnPrecio(f.promo_antes) + "</div>" : "");
     return (f.promo_antes ? tnPrecio(f.promo_antes) + " → " : "") + "<b>" + tnPrecio(nueva) + "</b>";
   }
   function tnRenderTabla() {
@@ -6508,9 +6520,11 @@
     var ok = tn.preview.filter(function (f) { return f.estado === "OK"; });
     if (!ok.length) return;
     var grandes = ok.filter(function (f) { return f.warning_grande; }).length;
-    var promos = ok.filter(function (f) { return f.promo_nueva != null; }).length;
+    var promos = ok.filter(function (f) { return f.promo_nueva != null && f.promo_nueva !== 0; }).length;
+    var quitan = ok.filter(function (f) { return f.promo_nueva === 0; }).length;
     document.getElementById("tnConfirmarResumen").innerHTML = "Vas a cambiar <b>" + ok.length + " variante(s)</b> en Tienda Nube" +
-      (promos ? " (" + promos + " con cambio de precio promocional)" : "") + ". Los precios cambian en la tienda <b>al instante</b>." +
+      (promos ? " (" + promos + " con precio promocional nuevo)" : "") + ". Los precios cambian en la tienda <b>al instante</b>." +
+      (quitan ? '<br><span class="tn-quita">✕ A ' + quitan + " se les quita el precio promocional.</span>" : "") +
       (grandes ? '<br><span style="color:var(--err);font-weight:600;">⚠️ ' + grandes + " cambian 40 % o más: revisalas.</span>" : "");
     document.getElementById("tnConfirmarInput").value = "";
     document.getElementById("btnTnConfirmar").disabled = true;
@@ -6612,6 +6626,17 @@
       tn.preview = []; tn.resultado = null; tn.filtro = null;
       document.getElementById("tnPanelResultado").classList.add("oculto");
       tnSetEstado("tnEstadoCarga", ""); tnSetEstado("tnEstadoAplicar", "");
+      document.getElementById("selTnPromoVacia").value = TN_PROMO_VACIA_POR_DEFECTO; tnMarcarSelPromo();
+      tnActualizarBotones();
+    });
+    // Cambiar "Promocional vacío" cambia lo que se aplica: la vista previa anterior deja de valer.
+    document.getElementById("selTnPromoVacia").addEventListener("change", function () {
+      tnMarcarSelPromo();
+      if (tn.trabajando || !tn.preview.length || tn.resultado) return;
+      tn.preview = []; tn.filtro = null;
+      document.getElementById("tnPanelResultado").classList.add("oculto");
+      tnSetEstado("tnEstadoAplicar", "");
+      tnSetEstado("tnEstadoCarga", "Cambiaste \"Promocional vacío\": previsualizá de nuevo.", "err");
       tnActualizarBotones();
     });
     document.getElementById("btnTnPreview").addEventListener("click", tnPrevisualizar);
