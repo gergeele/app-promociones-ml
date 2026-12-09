@@ -731,10 +731,171 @@
     }
   </style>
 
+  <style>
+    /* ============================================================
+       STOCK ML / STOCK TIENDA NUBE (.st-*, v2026-12-04.4)
+       Planilla: búsqueda por SKU, orden por cualquier columna, columnas a elección, edición de stock.
+       Mobile (≤ 720 px): cada fila pasa a ser una tarjeta; el orden se elige desde "⇅ Orden".
+       ============================================================ */
+    #app.app-ancho{max-width:1400px;}
+    .st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
+    .st-head h2{margin:0;font-size:1.05rem;color:var(--amber);}
+    .st-head .st-sub{font-size:0.78rem;color:var(--text-dim);margin-top:2px;}
+    .st-acciones-sup{display:flex;gap:6px;flex-wrap:wrap;}
+    .st-info{margin:10px 0 0;padding:8px 12px;border-radius:8px;font-size:0.8rem;background:var(--panel-2);color:var(--text-dim);border:1px solid var(--panel-border);display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+    .st-info.ok{background:var(--ok-soft);color:#1F6E33;border-color:transparent;}
+    .st-info.alerta{background:var(--amber-soft);color:#7A3A00;border-color:transparent;}
+    .st-info.err{background:var(--err-soft);color:var(--err);border-color:transparent;}
+    .st-info button{margin-left:auto;}
+    .st-dato{display:inline-flex;align-items:center;gap:5px;font-size:0.75rem;color:var(--text-dim);}
+    .st-punto{width:8px;height:8px;border-radius:50%;background:var(--panel-border);display:inline-block;flex-shrink:0;}
+    .st-punto.vivo{background:var(--ok);}
+    .st-punto.base{background:var(--amber);}
+    /* Barra de búsqueda y filtros */
+    .st-filtros{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin-top:12px;}
+    .st-f label{font-size:0.74rem;margin-bottom:4px;}
+    .st-f input[type="search"],.st-f select{width:100%;}
+    .st-f-checks{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:0.76rem;color:var(--text-dim);margin-top:6px;}
+    .st-f-checks label{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:0.76rem;cursor:pointer;}
+    .st-f-checks input{margin:0;}
+    /* KPIs */
+    .st-kpis{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px;}
+    .st-kpis .kpi{background:var(--panel-2);border:1px solid var(--panel-border);border-radius:8px;padding:7px 11px;font-size:0.76rem;color:var(--text-dim);min-width:112px;}
+    .st-kpis .kpi b{font-size:1.1rem;display:block;color:var(--text);font-variant-numeric:tabular-nums;}
+    .st-kpis .kpi b small{font-size:0.72rem;color:var(--text-dim);font-weight:600;}
+    .st-kpis .kpi.clickable{cursor:pointer;user-select:none;transition:border-color .12s;}
+    .st-kpis .kpi.clickable:hover{border-color:var(--amber);}
+    .st-kpis .kpi.filtro-activo{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber);}
+    .st-kpis .kpi.pend b{color:var(--amber-dim);}
+    /* Barra de edición masiva */
+    .st-masivo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:9px 10px;border:1px dashed var(--amber-dim);border-radius:10px;background:#FFFBF7;margin:10px 0 0;font-size:0.78rem;}
+    .st-masivo .st-sel-txt{font-weight:700;color:var(--text);}
+    .st-masivo input[type="text"]{width:86px;padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums;}
+    .st-masivo .st-sep{width:1px;height:22px;background:var(--panel-border);}
+    .st-propagar{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:0.8rem;color:var(--text);margin:10px 0 0;padding:8px 10px;border-radius:8px;background:var(--info-soft);}
+    .st-propagar label{display:block;margin:0;color:var(--teal);font-weight:600;font-size:0.8rem;cursor:pointer;}
+    .st-propagar label input{margin:0 6px 0 0;vertical-align:-2px;}
+    .st-propagar small{color:var(--text-dim);font-size:0.74rem;}
+    /* Herramientas de la planilla */
+    .st-herr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0 8px;}
+    .st-herr-izq,.st-herr-der{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+    .st-orden-txt{font-size:0.74rem;color:var(--text-dim);}
+    .st-desplegable{position:relative;}
+    .st-panel{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:260px;background:#FFFFFF;border:1px solid var(--amber-dim);border-radius:10px;padding:12px;box-shadow:0 10px 28px rgba(0,0,0,0.14);font-size:0.8rem;}
+    .st-panel h4{margin:0 0 8px;font-size:0.82rem;color:var(--text);}
+    .st-panel .st-col-op{display:flex;align-items:center;gap:8px;padding:3px 0;margin:0;font-size:0.8rem;color:var(--text);cursor:pointer;}
+    .st-panel .st-col-op input{margin:0;}
+    .st-panel .st-col-op.fija{color:var(--text-dim);cursor:default;}
+    .st-orden-fila{display:grid;grid-template-columns:22px minmax(0,1fr) 112px 28px;gap:6px;align-items:center;margin-bottom:6px;}
+    .st-orden-fila b{color:var(--amber-dim);font-size:0.78rem;text-align:center;}
+    .st-orden-fila select{width:100%;padding:6px 7px;font-size:0.78rem;}
+    .st-orden-fila button{padding:4px 0;font-size:0.8rem;}
+    .st-panel-pie{display:flex;justify-content:space-between;gap:6px;margin-top:8px;}
+    /* Planilla */
+    .st-scroll{max-height:min(66vh,720px);}
+    table.st-tabla{width:100%;border-collapse:separate;border-spacing:0;font-size:0.8rem;}
+    table.st-tabla th,table.st-tabla td{padding:6px 8px;border-bottom:1px solid var(--panel-border);text-align:left;vertical-align:middle;}
+    table.st-tabla th{color:var(--text-dim);font-weight:600;white-space:nowrap;user-select:none;}
+    table.st-tabla th.ordenable{cursor:pointer;}
+    table.st-tabla th.ordenable:hover{color:var(--amber);}
+    table.st-tabla th.ordenada{color:var(--amber-dim);}
+    table.st-tabla th .st-flecha{font-size:0.68rem;margin-left:3px;}
+    table.st-tabla th .st-flecha sup{font-size:0.6rem;}
+    table.st-tabla td.num,table.st-tabla th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+    table.st-tabla td.st-c-sel,table.st-tabla th.st-c-sel{width:32px;text-align:center;padding-left:6px;padding-right:2px;}
+    table.st-tabla tbody tr:hover td{background:#FFFBF7;}
+    table.st-tabla tr.st-pend td{background:#FFF6EC;}
+    table.st-tabla tr.st-selec td{background:var(--info-soft);}
+    table.st-tabla tr.st-noedit td{color:var(--text-dim);}
+    table.st-tabla tr.st-flash td{animation:stFlash 1.6s ease;}
+    @keyframes stFlash{0%{background:var(--ok-soft);}100%{background:transparent;}}
+    .st-sku{font-weight:600;color:var(--text);word-break:break-word;}
+    .st-tit{max-width:340px;color:var(--text);}
+    .st-tit small{display:block;color:var(--text-dim);font-size:0.72rem;}
+    a.st-mla{color:var(--amber-dim);text-decoration:none;font-size:0.76rem;white-space:nowrap;}
+    a.st-mla:hover{text-decoration:underline;}
+    .st-chip{display:inline-block;font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:var(--panel-2);border:1px solid var(--panel-border);color:var(--text-dim);}
+    .st-chip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent;}
+    .st-chip.alerta{background:var(--amber-soft);color:var(--amber-dim);border-color:transparent;}
+    .st-chip.err{background:var(--err-soft);color:var(--err);border-color:transparent;}
+    .st-chip.full{background:#E8E3FF;color:#4B3BA8;border-color:transparent;}
+    .st-chip.info{background:var(--info-soft);color:var(--teal);border-color:transparent;}
+    .st-stock{font-weight:700;color:var(--text);}
+    .st-stock.cero{color:var(--err);}
+    .st-inf{font-size:1.05rem;line-height:1;}
+    input.st-nuevo{width:92px;padding:5px 7px;border-radius:5px;border:1px solid var(--panel-border);background:var(--panel-2);text-align:right;font-variant-numeric:tabular-nums;font-size:0.82rem;font-weight:600;}
+    input.st-nuevo:focus{outline:none;border-color:var(--amber);background:#FFFFFF;}
+    input.st-nuevo.cargado{border-color:var(--amber);background:#FFFFFF;color:var(--amber-dim);}
+    input.st-nuevo.invalido{border-color:var(--err);background:var(--err-soft);}
+    input.st-nuevo:disabled{background:transparent;border-color:transparent;color:var(--text-dim);font-weight:400;}
+    .st-celda-nuevo{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+    button.st-quitar{background:transparent;border:none;color:var(--text-dim);padding:2px 5px;font-size:0.8rem;line-height:1;border-radius:4px;}
+    button.st-quitar:hover{background:var(--err-soft);color:var(--err);}
+    .st-origen{font-size:0.66rem;color:var(--amber-dim);font-weight:600;}
+    .st-sube{color:var(--ok);font-weight:700;}
+    .st-baja{color:var(--err);font-weight:700;}
+    .st-res{font-size:0.72rem;max-width:220px;}
+    .st-res small{display:block;color:var(--text-dim);font-weight:400;}
+    .st-vacio{padding:34px 12px !important;text-align:center !important;color:var(--text-dim);}
+    .st-pie{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;}
+    .st-paginas{display:flex;gap:6px;align-items:center;font-size:0.76rem;color:var(--text-dim);}
+    .st-paginas select{padding:5px 6px;font-size:0.76rem;}
+    .st-aplicar-barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--panel-border);}
+    .st-aplicar-barra .st-pend-txt{font-size:0.8rem;color:var(--text-dim);}
+    .st-aplicar-barra .st-pend-txt b{color:var(--amber-dim);}
+    .st-solo-ver{font-size:0.78rem;color:var(--text-dim);background:var(--panel-2);border-radius:8px;padding:8px 10px;margin-top:10px;}
+    /* Modal revisar / aplicar */
+    .st-modal{max-width:1120px;}
+    .st-modal .st-kpis{margin-top:4px;}
+    .st-progreso{margin:10px 0;}
+    .st-progreso .barra-proceso{margin-top:6px;}
+    .st-modal-pie{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;}
+    .st-modal-pie .st-botones{display:flex;gap:8px;flex-wrap:wrap;}
+    .st-aviso{font-size:0.72rem;color:#7A3A00;margin-top:2px;max-width:340px;}
+    .st-detalle{font-size:0.72rem;color:var(--err);margin-top:2px;max-width:340px;}
+    .st-flecha-stock{color:var(--text-dim);margin:0 3px;}
+    @media (max-width:980px){
+      .st-filtros{grid-template-columns:1fr 1fr;}
+      .st-f-buscar{grid-column:1/-1;}
+    }
+    @media (max-width:720px){
+      .st-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+      .st-kpis .kpi{min-width:0;}
+      .st-panel{position:fixed;left:12px;right:12px;top:auto;bottom:12px;min-width:0;max-height:70vh;overflow:auto;z-index:150;}
+      .st-scroll{max-height:none;overflow:visible;border:none;}
+      table.st-tabla thead{display:none;}
+      table.st-tabla tr{display:block;position:relative;padding:10px 10px 10px 42px;border:1px solid var(--panel-border);border-radius:10px;margin-bottom:8px;background:var(--panel);}
+      table.st-tabla td{display:block;border:none;padding:2px 0;text-align:left !important;}
+      table.st-tabla td.st-c-sel{position:absolute;left:10px;top:12px;width:auto;padding:0;}
+      table.st-tabla td[data-l]::before{content:attr(data-l) ": ";color:var(--text-dim);font-size:0.7rem;font-weight:600;}
+      table.st-tabla td.st-c-sku::before,table.st-tabla td.st-c-titulo::before,table.st-tabla td.st-c-producto::before{content:none;}
+      table.st-tabla td.st-c-nuevo{margin-top:6px;}
+      table.st-tabla td.st-td-vacia{display:none;}
+      table.st-tabla tr.st-pend{border-color:var(--amber);background:#FFF6EC;}
+      table.st-tabla tr.st-selec{background:var(--info-soft);}
+      table.st-tabla tr.st-pend td,table.st-tabla tr.st-selec td{background:transparent;}
+      table.st-tabla tbody tr:hover td{background:transparent;}
+      .st-tit{max-width:none;}
+      input.st-nuevo{width:120px;padding:8px 9px;font-size:0.95rem;}
+      .st-masivo input[type="text"]{width:72px;}
+      .st-masivo .st-sep{display:none;}
+      #modalStockRevisar,#modalStockHistorial{padding:0;}
+      #modalStockRevisar .modal-caja,#modalStockHistorial .modal-caja{max-height:100%;height:100%;border-radius:0;padding:14px;border:none;}
+      #modalStockRevisar .caja-scroll,#modalStockHistorial .caja-scroll{max-height:none;overflow:visible;border:none;}
+      table.st-rev-tabla thead,table.sh-tabla thead{display:none;}
+      table.st-rev-tabla tr,table.sh-tabla tr{display:block;padding:10px 8px;border-bottom:1px solid var(--panel-border);}
+      table.st-rev-tabla td,table.sh-tabla td{display:block;border:none;padding:2px 0;text-align:left;}
+      table.st-rev-tabla td.num,table.sh-tabla td.num{text-align:left;}
+      table.st-rev-tabla td[data-l]::before,table.sh-tabla td[data-l]::before{content:attr(data-l) ": ";color:var(--text-dim);font-size:0.7rem;font-weight:600;}
+    }
+  </style>
+
   <nav class="tabs-nav">
     <button class="tab-btn activa" id="tabPromos">🏷️ Promociones</button>
     <button class="tab-btn" id="tabPrecios">💲 Actualizar precios</button>
     <button class="tab-btn" id="tabTiendaNube">🛍️ Precios Tienda Nube</button>
+    <button class="tab-btn" id="tabStockML">📦 Stock ML</button>
+    <button class="tab-btn" id="tabStockTN">📦 Stock Tienda Nube</button>
     <button class="tab-btn" id="tabTickets">🎫 Tickets</button>
     <button class="tab-btn" id="tabNotif">🔔 Notificaciones <span class="notif-badge oculto" id="notifBadge">0</span></button>
   </nav>
@@ -963,6 +1124,12 @@
       </div>
     </div>
   </div>
+
+  <!-- ============================================================
+       VISTAS: Stock ML / Stock Tienda Nube (v2026-12-04.4). El contenido lo arma el módulo "Stock" (stSkeleton).
+       ============================================================ -->
+  <div id="vistaStockML" class="oculto"></div>
+  <div id="vistaStockTN" class="oculto"></div>
 
   <!-- ============================================================
        VISTA: Tickets — módulo transversal (mismo backend en todas las apps)
@@ -1355,6 +1522,79 @@
 <!-- ============================================================
      MODAL: Funcionamiento de la app
      ============================================================ -->
+<!-- ============================================================
+     MODAL: Revisar y aplicar cambios de stock (v2026-12-04.4) — lo usan "📦 Stock ML" y "📦 Stock Tienda Nube".
+     Backend: ml-stock / tn-stock (acciones preview y aplicar).
+     ============================================================ -->
+<div id="modalStockRevisar" class="modal-fondo oculto" role="dialog" aria-modal="true" aria-labelledby="srTitulo">
+  <div class="modal-caja st-modal">
+    <div class="hp-head">
+      <h2 id="srTitulo">Revisar cambios de stock</h2>
+      <button class="secondary chico" id="btnSrCerrarX" type="button" aria-label="Cerrar la revisión">✕</button>
+    </div>
+    <p class="hp-intro" id="srIntro"></p>
+    <div class="st-kpis" id="srKpis"></div>
+    <div id="srProgreso" class="st-progreso oculto">
+      <div id="srProgresoTxt" class="contador-filas"></div>
+      <div class="barra-proceso"><div class="barra-relleno viva" id="srBarra" style="width:0%"></div></div>
+    </div>
+    <div id="srEstado" class="estado" role="status" aria-live="polite"></div>
+    <div class="caja-scroll modal"><table class="tabla-precios st-rev-tabla" id="srTabla"></table></div>
+    <div class="st-modal-pie">
+      <span id="srContador" class="contador-filas"></span>
+      <span class="st-botones">
+        <button class="chico secondary" id="btnSrCsv" type="button">⬇️ CSV</button>
+        <button class="secondary" id="btnSrCancelar" type="button">Cancelar</button>
+        <button id="btnSrAplicar" type="button" disabled>✅ Confirmar y aplicar</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL: Historial de stock (v2026-12-04.4) — canal ML o Tienda Nube según desde dónde se abre.
+     Backend: ml-stock / tn-stock, acción "historial" (tabla stock_historial, migración 13).
+     ============================================================ -->
+<div id="modalStockHistorial" class="modal-fondo oculto" role="dialog" aria-modal="true" aria-labelledby="shTitulo">
+  <div class="modal-caja hp-caja">
+    <div class="hp-head">
+      <h2 id="shTitulo">🕘 Historial de stock</h2>
+      <button class="secondary chico" id="btnShCerrarX" type="button" aria-label="Cerrar el historial">✕</button>
+    </div>
+    <p class="hp-intro" id="shIntro"></p>
+    <div class="hp-filtros">
+      <div class="hp-f hp-f-buscar"><label for="shBuscar">Buscar</label><input type="search" id="shBuscar" maxlength="120" placeholder="SKU, publicación o parte del título" autocomplete="off"></div>
+      <div class="hp-f"><label for="shDesde">Desde</label><input type="date" id="shDesde"></div>
+      <div class="hp-f"><label for="shHasta">Hasta</label><input type="date" id="shHasta"></div>
+      <div class="hp-f"><label for="shUsuario">Quién</label><select id="shUsuario"><option value="">Todos</option></select></div>
+    </div>
+    <div class="hp-rapidos" id="shRapidos">
+      <span>Rango:</span>
+      <button type="button" class="hp-chip" data-sh-dias="1">Hoy</button>
+      <button type="button" class="hp-chip" data-sh-dias="7">7 días</button>
+      <button type="button" class="hp-chip" data-sh-dias="30">30 días</button>
+      <button type="button" class="hp-chip" data-sh-dias="90">90 días</button>
+    </div>
+    <div class="st-kpis" id="shKpis"></div>
+    <div id="shEstado" class="estado" role="status" aria-live="polite"></div>
+    <div class="caja-scroll modal">
+      <table class="tabla-precios sh-tabla" id="shTabla">
+        <thead><tr><th>Fecha</th><th>Publicación</th><th class="num">Antes → pedido → quedó</th><th>Resultado</th><th>Quién</th></tr></thead>
+        <tbody id="shBody"></tbody>
+      </table>
+    </div>
+    <div class="hp-pie">
+      <span id="shContador" class="contador-filas"></span>
+      <span class="hp-pie-acciones">
+        <button class="chico secondary oculto" id="btnShMas" type="button">Cargar más</button>
+        <button class="chico secondary" id="btnShCsv" type="button" title="Baja lo que está cargado en pantalla">⬇️ Exportar CSV</button>
+        <button class="chico secondary" id="btnShRecargar" type="button">🔄 Actualizar</button>
+      </span>
+    </div>
+    <div class="modal-cerrar"><button class="secondary" id="btnShCerrar" type="button">Cerrar</button></div>
+  </div>
+</div>
+
 <div id="modalFuncionamiento" class="modal-fondo oculto">
   <div class="modal-caja">
     <h2>Funcionamiento de la app</h2>
@@ -1435,6 +1675,17 @@
     <p><b>Cómo se usa:</b> 1) <b>Previsualizar</b>: lee el catálogo completo de la tienda en ese momento y te muestra cada variante con el precio antes → después, el % de cambio y el precio promocional. No toca nada. Las tarjetas de arriba (A actualizar, Sin cambios, No están en TN, Con problema, Cambio ≥ 40 %, Cambia el promocional) filtran la tabla; cada una tiene su "?". 2) <b>Aplicar en Tienda Nube</b>: confirmás escribiendo "APLICAR TN". Se aplica de a 12 variantes; antes de cambiar cada una se vuelve a leer en vivo y se controla de nuevo, y después se verifica con lo que devolvió la tienda. Los cambios se ven en la tienda <b>al instante</b>. 3) Al terminar, "🕘 Ver en el historial" muestra lo que acabás de hacer.</p>
     <p><b>"⬇️ Precios actuales (CSV)"</b> baja el SKU, precio, precio promocional y si está publicado, de todas las variantes de la tienda. Sirve para armar la lista en Excel y pegarla de vuelta (las tres primeras columnas van tal cual). <b>"🕘 Historial de cambios"</b> es la misma pantalla que la de Mercado Libre, pero solo con lo de Tienda Nube.</p>
     <p><b>Conexión y permisos:</b> la app usa la misma conexión con Tienda Nube que trae los pedidos a Rotación (el permiso queda guardado en el servidor, nunca en el navegador). Arriba de la pestaña se ve si está conectada y si puede cambiar precios. Si dice que <b>falta permiso</b>: en el Portal de Partners de Tienda Nube, en la app de Gráfica Límite, hay que sumar el permiso de <b>Productos (leer y escribir)</b>, volver a instalar la app en la tienda para aceptar el permiso nuevo y tocar "🔄 Revisar conexión".</p>
+    <h3>📦 Pestañas "Stock ML" y "Stock Tienda Nube" (desde el 04/12)</h3>
+    <p>Sirven para ver y cambiar el <b>stock</b> en formato planilla. Son dos pestañas separadas: cambiar el stock en Mercado Libre <b>no toca</b> la tienda online ni al revés.</p>
+    <p><b>De dónde salen los datos:</b> en <b>Stock ML</b>, la planilla arranca con el catálogo de publicaciones con SKU (el mismo que usa "Actualizar precios", se sincroniza solo todas las mañanas) y, cuando buscás, <b>lee en vivo</b> de Mercado Libre el stock de lo que ves (si son hasta 300 publicaciones; si son más, tocás "🔄 Leer en vivo"). El puntito verde = leído en vivo hace menos de 2 minutos; naranja = dato de la base. En <b>Stock Tienda Nube</b> se lee en vivo todo el catálogo de la tienda al abrir la pestaña (o con "🔄 Recargar").</p>
+    <p><b>Buscar:</b> escribí el SKU (o una parte) en "Buscar SKU"; podés poner varios separados por coma. "SKU exacto" busca el SKU completo. "Buscar también en…" suma el título, el MLA y la variación. Los filtros de Estado, Logística / Tipo de stock y Mostrar achican la lista. Las tarjetas de arriba también filtran al tocarlas; cada número tiene su "?".</p>
+    <p><b>Ordenar y columnas:</b> clic en el título de una columna ordena por ella (primero de menor a mayor, otro clic de mayor a menor, otro clic la saca). Con <b>Shift + clic</b> sumás otro nivel (ej. SKU y después Stock actual). Desde el celular, o para armar varios niveles, usá <b>"⇅ Orden"</b>. Con <b>"☰ Columnas"</b> elegís qué columnas ver (Comparte stock, Precio y Dato vienen ocultas). Tu orden y tus columnas quedan guardados en este navegador.</p>
+    <p><b>Cambiar el stock:</b> escribís el número en <b>"Stock nuevo"</b> (Enter o ↓ pasa a la fila de abajo; podés pegar una columna de Excel y se reparte hacia abajo). Con <b>"cargarlo en todas las publicaciones del mismo SKU"</b> prendido (viene prendido), el número se copia a <b>todas</b> las publicaciones y variaciones de ese SKU. Si en alguna <b>no</b> lo querés, tocá la <b>✕</b> de esa fila. Apagado, solo cambia la fila donde escribís. También podés seleccionar filas (casilla de la izquierda) y usar la barra: <b>Poner</b> un número, <b>Sumar</b> (o restar con signo -) al stock actual, <b>Agotar (0)</b>, <b>Reponer (9.999)</b> y, en Tienda Nube, <b>∞ Infinito</b>. Nada se aplica todavía: las filas cargadas quedan en naranja.</p>
+    <p><b>Revisar y confirmar:</b> con <b>"🔍 Revisar cambios"</b> la app lee <b>en vivo</b> cada fila y te muestra stock actual → nuevo, qué no se puede cambiar y los avisos. Recién con <b>"✅ Confirmar y aplicar"</b> se cambia (en tandas de 10 en ML y 12 en la tienda). Después de cada cambio la app <b>vuelve a leer</b> el stock y lo compara: <b>Aplicado</b> = verificado; <b>Sin confirmar</b> = lo aceptaron pero todavía se ve el anterior (revisalo en unos minutos); <b>Con error</b> = no se pudo, el motivo está en la fila y el número queda cargado para reintentar. A partir de 50 cambios se pide una confirmación extra.</p>
+    <p><b>Lo que Mercado Libre no deja (y la app te avisa):</b> las publicaciones en <b>Full</b> no se pueden cambiar (el stock lo maneja ML; se repone mandando mercadería a Full): aparecen con el casillero gris y no se tocan aunque cargues el SKU. Las finalizadas o en revisión tampoco. Si una publicación activa queda con <b>stock 0, ML la pausa</b> sola, y si estaba pausada por falta de stock y le cargás stock, <b>ML la reactiva</b>; una pausada a mano sigue pausada. Algunas publicaciones <b>comparten el stock</b> en ML (mismo producto, por ejemplo la de catálogo y la tradicional; se ven con 🔗): si cambiás una, ML cambia la otra. Por eso, si cargás números distintos en dos que comparten stock, la revisión las marca con problema.</p>
+    <p><b>Tienda Nube:</b> el stock puede ser un número o <b>∞</b> (infinito: la tienda no controla stock y siempre se puede comprar). Escribí "∞" o "inf" en la celda. Con stock 0 la variante se muestra sin stock.</p>
+    <p><b>Quién puede:</b> todos los usuarios de la app <b>ven</b> el stock y el historial. <b>Cambiarlo</b> pueden Gerencia y el usuario del sector <b>Stock</b> (permiso "editar_stock"; lo controla el servidor, no esta página). El usuario Stock entra directo a "📦 Stock ML" y no ve las pestañas de promociones y precios.</p>
+    <p><b>"🕘 Historial de stock":</b> cada cambio aplicado queda guardado con fecha, quién, SKU, publicación, stock <b>antes → pedido → lo que quedó</b>, resultado y avisos. Se busca por SKU, MLA o título, por fechas y por quién; se baja a CSV. No se puede editar ni borrar desde la app. Arranca el 04/12/2026. <b>"⬇️ CSV de la vista"</b> baja la planilla filtrada con las columnas que estás viendo.</p>
     <h3>Pestaña "🎫 Tickets"</h3>
     <p>Es el buzón para reportar <b>errores, mejoras o consultas</b> de esta app. Completás tipo, prioridad, asunto y detalle, y lo enviás. Si dejás tildado "Adjuntar contexto técnico", el ticket se guarda con la app, la versión, el navegador, la pestaña en la que estabas y los últimos errores que aparecieron en la consola, así se puede reproducir el problema sin preguntarte nada. Todos los tickets de <b>todas las apps del negocio</b> (promociones, stock, dashboard, etc.) se guardan en un <b>único lugar</b> del backend (tabla <code>tickets</code> de Supabase), cada uno marcado con la app de origen. Abajo está el <b>embudo</b>: por defecto ves los abiertos de esta app, ordenados por prioridad y después por antigüedad; con "Alcance" podés ver los de todas las apps, y las tarjetas de arriba filtran por estado. Al abrir un ticket ves su <b>historial completo</b> (quién lo creó, cada cambio de estado o prioridad, comentarios y cierre): ese historial lo escribe la base de datos sola y no se puede editar ni borrar. Solo los usuarios con permiso de gestión pueden cambiar estado, prioridad y cerrar tickets (al resolver o rechazar hay que escribir la resolución); el resto puede crear y comentar. "Exportar lote para Claude" arma un markdown con todos los abiertos para resolverlos en tanda en una conversación.</p>
     <p><b>Capturas:</b> podés adjuntar hasta 3 capturas de pantalla por ticket (5 MB cada una), eligiendo el archivo o pegándola con Ctrl+V dentro del detalle. Se guardan en un espacio privado: solo las ven los usuarios habilitados de la app, al abrir el ticket (📎 en la lista indica que tiene capturas). En Gráfica Límite, la cuenta de <b>Gerencia</b> es la que gestiona (cambia estado, prioridad y escribe la resolución); Stock crea, comenta y sigue el estado y la respuesta de sus tickets.</p>
@@ -1695,7 +1946,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-12-04.3";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-04.4";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -2063,6 +2314,7 @@
     var pRegen = cargarRegeneracion();
     notifIniciar(); // v2026-10-26.2: contador de notificaciones + tope de descuentos (no bloquea el arranque)
     excluidosIniciar(); // v2026-11-24.1: lista de SKU excluidos de promociones (no bloquea el arranque)
+    stockIniciar(); // v2026-12-04.4: pestañas de stock (usuario sin rol de Gerencia -> entra directo a Stock ML)
 
     Promise.all([pDiag, pAlias, pRegen])
       .then(function (par) {
@@ -4322,6 +4574,8 @@
     promos:  { vista: "vistaPromos",  tab: "tabPromos" },
     precios: { vista: "vistaPrecios", tab: "tabPrecios" },
     tn:      { vista: "vistaTN",      tab: "tabTiendaNube" }, // v2026-12-03.1
+    stockml: { vista: "vistaStockML", tab: "tabStockML" },    // v2026-12-04.4
+    stocktn: { vista: "vistaStockTN", tab: "tabStockTN" },    // v2026-12-04.4
     tickets: { vista: "vistaTickets", tab: "tabTickets" },
     notif:   { vista: "vistaNotif",   tab: "tabNotif" },     // v2026-10-26.2
   };
@@ -4337,6 +4591,9 @@
     if (cual === "notif") notifAlEntrar();
     if (cual === "precios") { catalogoAlEntrar(); escalonesAlEntrar(); }
     if (cual === "tn") tnAlEntrar();
+    els.app.classList.toggle("app-ancho", cual === "stockml" || cual === "stocktn"); // v2026-12-04.4: la planilla de stock usa todo el ancho
+    if (cual === "stockml") stockAlEntrar("ml");
+    if (cual === "stocktn") stockAlEntrar("tn");
   }
   Object.keys(VISTAS).forEach(function (k) {
     document.getElementById(VISTAS[k].tab).addEventListener("click", function () { mostrarVista(k); });
@@ -7403,6 +7660,1411 @@
       est.className = "estado ok";
     });
   });
+
+  /* ============================================================
+     MÓDULO: 📦 Stock ML y 📦 Stock Tienda Nube (v2026-12-04.4)
+     Pedido de Gerencia (04/12): un apartado para el stock de Mercado Libre y otro para el de Tienda Nube, en formato
+     planilla: buscar por SKU, ordenar por cualquier columna (de menor a mayor o al revés, uno o varios niveles), elegir
+     qué columnas ver, y cambiar el stock. En ML, un stock escrito en una fila se carga en TODAS las publicaciones del
+     mismo SKU (se puede apagar, y cada una se puede sacar con ✕). Siempre "revisar y confirmar" antes de aplicar.
+     Quién: ven todos los usuarios activos; cambian Gerencia y el usuario Stock (permiso editar_stock, lo controla el servidor).
+     Backend: Edge Functions ml-stock y tn-stock (estado / catalogo / vivo / preview / aplicar / historial).
+     Estructura: CONFIG → columnas (registro) → estado → utilidades → servidor → carga → filtros/orden → render →
+                 edición → revisar/aplicar → historial → arranque.
+     PARA CRECER: una columna nueva = una entrada en STOCK_COLUMNAS; otro canal = otra clave en STOCK_URL/STOCK_COLUMNAS
+                  + su función de carga; el resto (planilla, orden, columnas, revisar, historial) se reutiliza.
+     ============================================================ */
+
+  // ---------- CONFIG ----------
+  var STOCK_URL = { ml: FN_BASE + "/ml-stock", tn: FN_BASE + "/tn-stock" };
+  var STOCK_CFG = {
+    reponer: 9999,                    // "Reponer": el stock "infinito" que usa la casa en ML y en la tienda
+    porPagina: 100,
+    opcionesPagina: [50, 100, 200, 500],
+    vivoAuto: 300,                    // ML: si lo filtrado tiene hasta N publicaciones, se lee en vivo solo
+    vivoTanda: 500,                   // publicaciones por lectura en vivo (≤ 600 del servidor)
+    vivoFrescoMs: 2 * 60 * 1000,      // una lectura en vivo vale 2 minutos
+    esperaTipeoMs: 650,
+    previewTanda: { ml: 800, tn: 2000 },   // = máximos del servidor
+    tanda: { ml: 10, tn: 12 },              // = máximos del servidor por "aplicar"
+    contextoMax: 1500,                      // ML: publicaciones extra para detectar stock compartido
+    stockMax: { ml: 99999, tn: 999999 },
+    confirmarDesde: 50,                     // a partir de N cambios se pide una confirmación extra
+    timeout: { estado: 30000, catalogo: 90000, vivo: 90000, preview: 150000, tanda: 150000, historial: 30000 },
+    esperasReintento: [3000, 8000, 15000],
+    histPorPagina: 200,
+  };
+  var STOCK_LS = TICKETS_APP_ID + ":stock:";   // preferencias de la planilla (solo este navegador)
+  var STOCK_NOMBRE = { ml: "Mercado Libre", tn: "Tienda Nube" };
+  var STOCK_ESTADOS_ML = { active: ["Activa", "ok"], paused: ["Pausada", "alerta"], closed: ["Finalizada", "err"], under_review: ["En revisión", "err"], inactive: ["Inactiva", "err"] };
+  var STOCK_RES = {   // estados de un cambio (revisión, resultado e historial)
+    OK: ["A cambiar", "info"], SIN_CAMBIOS: ["Sin cambios", ""], NO_EDITABLE: ["No se puede cambiar", "full"], INVALIDO: ["Con problema", "err"],
+    NO_ENCONTRADA: ["No existe", "err"], ERROR: ["Con error", "err"], APLICADO: ["Aplicado", "ok"], SIN_CONFIRMAR: ["Sin confirmar", "alerta"],
+  };
+
+  // ---------- COLUMNAS (registro: para sumar una columna, agregala acá) ----------
+  // k: clave · t: título · num: alineada a la derecha · fija: siempre visible · oculta: oculta por defecto
+  // v(r): valor para ordenar (null va siempre al final) · h(r, canal): HTML de la celda · c(r): valor para el CSV
+  function stLinkMla(id) {
+    return '<a class="st-mla" href="https://articulo.mercadolibre.com.ar/' + escapeHtml(String(id).replace(/^MLA/, "MLA-")) + '" target="_blank" rel="noopener" title="Abrir en Mercado Libre">' + escapeHtml(id) + " ↗</a>";
+  }
+  function stFmtNum(n) { return n == null || !isFinite(Number(n)) ? "—" : Number(n).toLocaleString("es-AR"); }
+  function stStockHtml(n, infinito) {
+    if (infinito) return '<span class="st-stock st-inf" title="Stock infinito (sin límite)">∞</span>';
+    if (n == null) return '<span class="st-stock" style="color:var(--text-dim);font-weight:400;">—</span>';
+    return '<span class="st-stock' + (Number(n) === 0 ? " cero" : "") + '">' + stFmtNum(n) + "</span>";
+  }
+  function stDelta(r) {
+    if (!r.nuevo || r.nuevo.inf || r.infinito || r.stock == null) return null;
+    return r.nuevo.n - r.stock;
+  }
+  function stDeltaHtml(d) {
+    if (d == null || d === 0) return d === 0 ? '<span style="color:var(--text-dim);">0</span>' : "";
+    return '<span class="' + (d > 0 ? "st-sube" : "st-baja") + '">' + (d > 0 ? "+" : "−") + stFmtNum(Math.abs(d)) + "</span>";
+  }
+  function stEstadoMl(r) {
+    if (r.no_existe) return ["No existe en ML", "err"];
+    var e = STOCK_ESTADOS_ML[r.status] || [r.status || "—", ""];
+    if (r.status === "paused" && (r.sub_status || []).indexOf("out_of_stock") >= 0) return ["Pausada (sin stock)", "alerta"];
+    return e;
+  }
+  function stResultadoHtml(r) {
+    if (!r.resultado) return "";
+    var e = STOCK_RES[r.resultado.estado] || [r.resultado.estado, ""];
+    return '<div class="st-res"><span class="st-chip ' + e[1] + '">' + escapeHtml(e[0]) + "</span>" + (r.resultado.detalle ? "<small>" + escapeHtml(r.resultado.detalle) + "</small>" : "") + "</div>";
+  }
+  var STOCK_COLUMNAS = {
+    ml: [
+      { k: "sel", t: "", fija: true, sinOrden: true },
+      { k: "sku", t: "SKU", v: function (r) { return r.sku; }, h: function (r) { return '<span class="st-sku">' + escapeHtml(r.sku || "—") + "</span>"; }, c: function (r) { return r.sku; } },
+      { k: "item", t: "Publicación", v: function (r) { return r.item_id; }, c: function (r) { return r.item_id; },
+        h: function (r) { return stLinkMla(r.item_id) + (r.comparte ? ' <span class="st-chip info" title="Comparte el stock en ML con: ' + escapeHtml((r.comparteCon || []).join(", ")) + ' (si cambiás una, cambian las dos)">🔗 ' + r.comparte + "</span>" : ""); } },
+      { k: "variacion", t: "Variación", v: function (r) { return r.variation_id == null ? null : (r.variacion || String(r.variation_id)); },
+        h: function (r) { return r.variation_id == null ? '<span style="color:var(--text-dim);">—</span>' : escapeHtml(r.variacion || "#" + r.variation_id); }, c: function (r) { return r.variation_id == null ? "" : (r.variacion || r.variation_id); } },
+      { k: "titulo", t: "Título", v: function (r) { return r.titulo; }, h: function (r) { return '<div class="st-tit">' + escapeHtml(r.titulo || "—") + "</div>"; }, c: function (r) { return r.titulo; } },
+      { k: "estado", t: "Estado", v: function (r) { return stEstadoMl(r)[0]; }, h: function (r) { var e = stEstadoMl(r); return '<span class="st-chip ' + e[1] + '">' + escapeHtml(e[0]) + "</span>"; }, c: function (r) { return stEstadoMl(r)[0]; } },
+      { k: "logistica", t: "Logística", v: function (r) { return r.es_full ? "Full" : "Propio"; },
+        h: function (r) { return r.es_full ? '<span class="st-chip full" title="Full: el stock lo maneja Mercado Libre">Full</span>' : '<span class="st-chip" title="Depósito propio (' + escapeHtml(r.logistica || "") + ')">Propio</span>'; }, c: function (r) { return r.es_full ? "Full" : "Propio"; } },
+      { k: "comparte", t: "Comparte stock", oculta: true, num: true, v: function (r) { return r.comparte || null; },
+        h: function (r) { return r.comparte ? '<span class="st-chip info" title="Comparte el stock en ML con: ' + escapeHtml((r.comparteCon || []).join(", ")) + '">con ' + r.comparte + "</span>" : ""; }, c: function (r) { return (r.comparteCon || []).join(" "); } },
+      { k: "precio", t: "Precio", oculta: true, num: true, v: function (r) { return r.precio; }, h: function (r) { return r.precio == null ? "—" : "$" + stFmtNum(r.precio); }, c: function (r) { return r.precio; } },
+      { k: "stock", t: "Stock actual", num: true, v: function (r) { return r.stock; }, h: function (r) { return stStockHtml(r.stock, false); }, c: function (r) { return r.stock; } },
+      { k: "nuevo", t: "Stock nuevo", fija: true, v: function (r) { return r.nuevo ? r.nuevo.n : null; }, c: function (r) { return r.nuevo ? r.nuevo.n : ""; } },
+      { k: "delta", t: "Diferencia", num: true, v: function (r) { return stDelta(r); }, h: function (r) { return stDeltaHtml(stDelta(r)); }, c: function (r) { var d = stDelta(r); return d == null ? "" : d; } },
+      { k: "dato", t: "Dato", oculta: true, v: function (r) { return r.vivo_at || r.synced_at || null; },
+        h: function (r) { return r.vivo_at ? '<span class="st-dato"><span class="st-punto vivo"></span>En vivo ' + stHora(r.vivo_at) + "</span>" : '<span class="st-dato"><span class="st-punto base"></span>Base ' + stFechaHora(r.synced_at) + "</span>"; },
+        c: function (r) { return r.vivo_at ? "en vivo " + r.vivo_at : "base " + (r.synced_at || ""); } },
+      { k: "resultado", t: "Último resultado", v: function (r) { return r.resultado ? r.resultado.estado : null; }, h: stResultadoHtml, c: function (r) { return r.resultado ? r.resultado.estado + (r.resultado.detalle ? " - " + r.resultado.detalle : "") : ""; } },
+    ],
+    tn: [
+      { k: "sel", t: "", fija: true, sinOrden: true },
+      { k: "sku", t: "SKU", v: function (r) { return r.sku || null; }, h: function (r) { return '<span class="st-sku">' + escapeHtml(r.sku || "(sin SKU)") + "</span>"; }, c: function (r) { return r.sku; } },
+      { k: "producto", t: "Producto", v: function (r) { return r.producto; }, h: function (r) { return '<div class="st-tit">' + escapeHtml(r.producto || "—") + "</div>"; }, c: function (r) { return r.producto; } },
+      { k: "variante", t: "Variante", v: function (r) { return r.variante || null; }, h: function (r) { return r.variante ? escapeHtml(r.variante) : '<span style="color:var(--text-dim);">—</span>'; }, c: function (r) { return r.variante; } },
+      { k: "publicado", t: "Publicado", v: function (r) { return r.publicado ? "Sí" : "No"; }, h: function (r) { return r.publicado ? '<span class="st-chip ok">Sí</span>' : '<span class="st-chip alerta">No</span>'; }, c: function (r) { return r.publicado ? "si" : "no"; } },
+      { k: "precio", t: "Precio", oculta: true, num: true, v: function (r) { return r.precio; }, h: function (r) { return r.precio == null ? "—" : "$" + stFmtNum(r.precio); }, c: function (r) { return r.precio; } },
+      { k: "stock", t: "Stock actual", num: true, v: function (r) { return r.infinito ? Infinity : r.stock; }, h: function (r) { return stStockHtml(r.stock, r.infinito); }, c: function (r) { return r.infinito ? "infinito" : r.stock; } },
+      { k: "nuevo", t: "Stock nuevo", fija: true, v: function (r) { return r.nuevo ? (r.nuevo.inf ? Infinity : r.nuevo.n) : null; }, c: function (r) { return r.nuevo ? (r.nuevo.inf ? "infinito" : r.nuevo.n) : ""; } },
+      { k: "delta", t: "Diferencia", num: true, v: function (r) { return stDelta(r); }, h: function (r) { return stDeltaHtml(stDelta(r)); }, c: function (r) { var d = stDelta(r); return d == null ? "" : d; } },
+      { k: "resultado", t: "Último resultado", v: function (r) { return r.resultado ? r.resultado.estado : null; }, h: stResultadoHtml, c: function (r) { return r.resultado ? r.resultado.estado + (r.resultado.detalle ? " - " + r.resultado.detalle : "") : ""; } },
+    ],
+  };
+  var STOCK_ORDEN_DEFAULT = { ml: [{ k: "sku", d: 1 }, { k: "item", d: 1 }], tn: [{ k: "sku", d: 1 }, { k: "variante", d: 1 }] };
+
+  // ---------- ESTADO ----------
+  function stNuevoEstado(canal) {
+    return {
+      canal: canal, filas: [], porClave: {}, porItem: {}, cargado: false, cargando: false, info: null, puedeEditar: false, esAdmin: null,
+      filtro: { q: "", exacto: false, enTitulo: false, estado: "todas", logistica: "todas", mostrar: "todas", kpi: null },
+      orden: STOCK_ORDEN_DEFAULT[canal].slice(), ocultas: null, pagina: 0, porPagina: STOCK_CFG.porPagina, propagar: true,
+      sel: {}, vistaCache: null, vivoEnCurso: false, timerFiltro: null, panel: null, ultimaCarga: null,
+    };
+  }
+  var stk = { ml: stNuevoEstado("ml"), tn: stNuevoEstado("tn"), rev: null, hist: null, iniciado: false };
+
+  // ---------- UTILIDADES ----------
+  function stHora(iso) { try { return new Date(iso).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+  function stFechaHora(iso) {
+    if (!iso) return "—";
+    try { var d = new Date(iso); return d.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return iso; }
+  }
+  function stNorm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim().toLowerCase(); }
+  function stEl(canal, sufijo) { return document.getElementById("st" + canal + sufijo); }
+  function stPrefs(canal, guardar) {
+    var s = stk[canal], clave = STOCK_LS + canal;
+    try {
+      if (guardar) {
+        localStorage.setItem(clave, JSON.stringify({ ocultas: s.ocultas, orden: s.orden, porPagina: s.porPagina, propagar: s.propagar, exacto: s.filtro.exacto, enTitulo: s.filtro.enTitulo }));
+        return;
+      }
+      var p = JSON.parse(localStorage.getItem(clave) || "null");
+      if (!p) return;
+      var cols = STOCK_COLUMNAS[canal].map(function (c) { return c.k; });
+      if (p.ocultas && typeof p.ocultas === "object") s.ocultas = p.ocultas;
+      if (Array.isArray(p.orden)) s.orden = p.orden.filter(function (o) { return o && cols.indexOf(o.k) >= 0 && (o.d === 1 || o.d === -1); }).slice(0, 5);
+      if (STOCK_CFG.opcionesPagina.indexOf(p.porPagina) >= 0) s.porPagina = p.porPagina;
+      if (typeof p.propagar === "boolean") s.propagar = p.propagar;
+      if (typeof p.exacto === "boolean") s.filtro.exacto = p.exacto;
+      if (typeof p.enTitulo === "boolean") s.filtro.enTitulo = p.enTitulo;
+    } catch (e) { /* navegador sin almacenamiento: se usan los valores por defecto */ }
+  }
+  function stColumnaOculta(canal, col) {
+    if (col.fija) return false;
+    var o = stk[canal].ocultas;
+    return o && typeof o[col.k] === "boolean" ? o[col.k] : !!col.oculta;
+  }
+  function stColumnasVisibles(canal) { return STOCK_COLUMNAS[canal].filter(function (c) { return !stColumnaOculta(canal, c); }); }
+  function stCol(canal, k) { return STOCK_COLUMNAS[canal].filter(function (c) { return c.k === k; })[0] || null; }
+  /** Stock escrito por el usuario. TN acepta ∞. Puntos de miles se ignoran ("9.999" = 9999). */
+  function stParse(txt, canal) {
+    var t = String(txt == null ? "" : txt).trim();
+    if (!t) return { vacio: true };
+    if (canal === "tn" && /^(∞|inf|infinito|ilimitado|sin\s*l[ií]mite)$/i.test(t)) return { ok: true, v: { inf: true, n: null } };
+    if (/^-/.test(t)) return { error: "El stock no puede ser negativo." };
+    var s = t.replace(/[\s.]/g, "");
+    if (/,/.test(s)) return { error: "El stock va sin decimales." };
+    if (!/^\d+$/.test(s)) return { error: canal === "tn" ? "Escribí un número entero, o ∞ para stock infinito." : "Escribí un número entero." };
+    var n = Number(s);
+    if (n > STOCK_CFG.stockMax[canal]) return { error: "Máximo " + stFmtNum(STOCK_CFG.stockMax[canal]) + " (¿error de tipeo?)." };
+    return { ok: true, v: { inf: false, n: n } };
+  }
+  function stValorTexto(v) { return !v ? "" : v.inf ? "∞" : String(v.n); }
+  function stMotivoNoEdit(r) {
+    if (r.canal === "tn") return null;
+    if (r.no_existe) return "La publicación ya no existe en Mercado Libre.";
+    if (r.no_existe_var) return "Esa variación ya no existe en la publicación.";
+    if (r.es_full) return "Full: el stock lo maneja Mercado Libre (se repone mandando mercadería a Full).";
+    if (r.tieneVarsSinElegir) return "La publicación ahora tiene variaciones: el stock se cambia en cada variación (recargá).";
+    if (r.status !== "active" && r.status !== "paused") return "La publicación está " + stEstadoMl(r)[0].toLowerCase() + ": ML no deja cambiarle el stock.";
+    return null;
+  }
+  function stEditable(r) { return !stMotivoNoEdit(r); }
+  function stCsv(nombre, cab, filas) {
+    var lineas = [cab.join(",")].concat(filas.map(function (v) { return v.map(function (x) { var s = x == null ? "" : String(x); return '"' + s.replace(/"/g, '""') + '"'; }).join(","); }));
+    var blob = new Blob(["﻿" + lineas.join("\n")], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = nombre;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function stUuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); });
+  }
+
+  // ---------- SERVIDOR ----------
+  function stockPedir(canal, body, timeoutMs, alReintentar) {
+    var intento = 0;
+    function uno() {
+      return fetchConTimeout(STOCK_URL[canal], { method: "POST", headers: { Authorization: AUTH, "Content-Type": "application/json" }, body: JSON.stringify(body) }, timeoutMs || 30000)
+        .then(function (res) {
+          if (res.data && res.data.ok) return res.data;
+          var msg = (res.data && res.data.error) || ("error del servidor (" + res.status + ")");
+          if (res.status === 404 && !res.data) msg = "La función " + (canal === "ml" ? "ml-stock" : "tn-stock") + " todavía no está publicada en el servidor.";
+          var e = new Error(msg);
+          e.pasajero = !res.data || res.status >= 500 || res.status === 429;
+          e.sinPermiso = !!(res.data && res.data.sin_permiso);
+          e.faltaPermiso = !!(res.data && res.data.falta_permiso);
+          throw e;
+        })
+        .catch(function (err) {
+          if (!esErrorPasajero(err) || intento >= STOCK_CFG.esperasReintento.length) throw err;
+          var espera = STOCK_CFG.esperasReintento[intento++];
+          if (alReintentar) alReintentar(intento, espera);
+          return new Promise(function (r) { setTimeout(r, espera); }).then(uno);
+        });
+    }
+    return uno();
+  }
+
+  // ---------- CARGA ----------
+  function stSetInfo(canal, html, tipo) {
+    var el = stEl(canal, "Info");
+    if (!el) return;
+    el.className = "st-info" + (tipo ? " " + tipo : "");
+    el.innerHTML = html;
+  }
+  function stIndexar(s) {
+    s.porClave = {}; s.porItem = {};
+    s.filas.forEach(function (r) {
+      s.porClave[r.clave] = r;
+      if (r.item_id) (s.porItem[r.item_id] = s.porItem[r.item_id] || []).push(r);
+    });
+  }
+  /** Conserva lo que el usuario había cargado (y el último resultado) al recargar. */
+  function stConservar(s, nuevas) {
+    var previo = s.porClave || {};
+    nuevas.forEach(function (r) {
+      var p = previo[r.clave];
+      if (!p) return;
+      r.nuevo = p.nuevo; r.origen = p.origen; r.resultado = p.resultado;
+      if (s.canal === "ml" && p.vivo_at && Date.now() - new Date(p.vivo_at).getTime() < STOCK_CFG.vivoFrescoMs) {
+        ["stock", "status", "sub_status", "logistica", "es_full", "up", "variacion", "vivo_at", "titulo"].forEach(function (k) { r[k] = p[k]; });
+      }
+    });
+    var sel = {};
+    Object.keys(s.sel).forEach(function (k) { if (nuevas.some(function (r) { return r.clave === k; })) sel[k] = true; });
+    s.sel = sel;
+  }
+  function stCargar(canal) {
+    var s = stk[canal];
+    if (s.cargando) return Promise.resolve();
+    s.cargando = true;
+    stSetInfo(canal, canal === "ml" ? "Cargando el catálogo de publicaciones…" : "Leyendo el catálogo de la tienda…");
+    var pEstado = stockPedir(canal, { accion: "estado" }, STOCK_CFG.timeout.estado);
+    var pCat = stockPedir(canal, { accion: "catalogo" }, STOCK_CFG.timeout.catalogo);
+    return Promise.all([pEstado, pCat]).then(function (par) {
+      var est = par[0], cat = par[1];
+      s.info = est;
+      s.puedeEditar = est.puede_editar_stock === true;
+      s.esAdmin = est.es_admin === true;
+      var filas = canal === "ml" ? stFilasMl(cat) : stFilasTn(cat);
+      stConservar(s, filas);
+      s.filas = filas;
+      stIndexar(s);
+      s.cargado = true;
+      s.ultimaCarga = new Date().toISOString();
+      s.vistaCache = null;
+      stInfoCargado(canal);
+      stRender(canal);
+      if (canal === "ml") stVivoAutomatico(canal);
+    }).catch(function (e) {
+      stSetInfo(canal, "No se pudo cargar: " + escapeHtml(e.message) + ' <button class="chico secondary" type="button" data-st="recargar">Reintentar</button>', "err");
+      if (s.cargado) stRender(canal);
+    }).then(function () { s.cargando = false; });
+  }
+  function stFilasMl(cat) {
+    var col = {};
+    (cat.columnas || []).forEach(function (c, i) { col[c] = i; });
+    return (cat.filas || []).map(function (f) {
+      var vid = f[col.variation_id] == null ? null : Number(f[col.variation_id]);
+      return {
+        canal: "ml", clave: f[col.item_id] + "|" + (vid == null ? "" : vid), item_id: f[col.item_id], variation_id: vid, sku: f[col.sku] || "",
+        titulo: f[col.titulo] || "", status: f[col.status] || "", sub_status: [], es_full: f[col.es_full] === true, logistica: f[col.logistica] || null,
+        stock: f[col.stock] == null ? null : Number(f[col.stock]), precio: f[col.precio] == null ? null : Number(f[col.precio]), synced_at: f[col.synced_at] || null,
+        variacion: null, up: null, comparte: 0, comparteCon: [], vivo_at: null, nuevo: null, origen: null, resultado: null,
+      };
+    });
+  }
+  function stFilasTn(cat) {
+    return (cat.filas || []).map(function (v) {
+      return {
+        canal: "tn", clave: v.product_id + "/" + v.variant_id, product_id: v.product_id, variant_id: v.variant_id, sku: v.sku || "",
+        producto: v.producto || "", variante: v.variante || "", titulo: (v.producto || "") + (v.variante ? " · " + v.variante : ""),
+        publicado: v.publicado !== false, stock: v.stock == null ? null : Number(v.stock), infinito: v.infinito === true, precio: v.precio,
+        vivo_at: cat.leido_at || null, nuevo: null, origen: null, resultado: null,
+      };
+    });
+  }
+  function stInfoCargado(canal) {
+    var s = stk[canal], i = s.info || {};
+    var permiso = s.puedeEditar ? "" : ' · <b>Tu usuario puede ver pero no cambiar el stock</b> (pedile a Gerencia el permiso "editar_stock").';
+    if (canal === "ml") {
+      var c = i.catalogo || {};
+      stSetInfo(canal, '<span class="st-dato"><span class="st-punto base"></span>Catálogo: ' + stFmtNum(s.filas.length) + " filas (publicaciones y variaciones con SKU), sincronizado " + stFechaHora(c.ultima_sync) +
+        '</span> <span class="st-dato">Al buscar, el stock se lee <b>en vivo</b> de ML.</span>' + permiso, s.puedeEditar ? "ok" : "alerta");
+    } else {
+      if (!i.conectada) { stSetInfo(canal, "Tienda Nube no está conectada: hay que instalar la app de Gráfica Límite en la tienda.", "err"); return; }
+      var falta = !i.puede_escribir ? ' · <b>La app de Tienda Nube no tiene permiso para cambiar productos</b> (ver "Funcionamiento de la app").' : "";
+      stSetInfo(canal, '<span class="st-dato"><span class="st-punto vivo"></span>Leído en vivo de la tienda a las ' + stHora(s.ultimaCarga) + ": " + stFmtNum(s.filas.length) + " variantes.</span>" + falta + permiso,
+        s.puedeEditar && i.puede_escribir ? "ok" : "alerta");
+    }
+  }
+
+  // ---------- ML: lectura en vivo ----------
+  function stItemsVista(canal) {
+    var vistos = {}, out = [];
+    stVista(canal).forEach(function (r) { if (r.item_id && !vistos[r.item_id]) { vistos[r.item_id] = true; out.push(r.item_id); } });
+    return out;
+  }
+  function stItemsViejos(canal, items) {
+    var s = stk[canal];
+    return items.filter(function (id) {
+      return (s.porItem[id] || []).some(function (r) { return !r.vivo_at || Date.now() - new Date(r.vivo_at).getTime() > STOCK_CFG.vivoFrescoMs; });
+    });
+  }
+  function stVivoAutomatico(canal) {
+    if (canal !== "ml") return;
+    var s = stk[canal];
+    if (!s.cargado || s.vivoEnCurso) { stRenderVivo(canal); return; }
+    var items = stItemsVista(canal);
+    var viejos = stItemsViejos(canal, items);
+    if (viejos.length && items.length <= STOCK_CFG.vivoAuto && (s.filtro.q || s.filtro.kpi || s.filtro.mostrar !== "todas")) stLeerVivo(canal, viejos, true);
+    else stRenderVivo(canal);
+  }
+  function stLeerVivo(canal, items, silencioso) {
+    var s = stk[canal];
+    if (s.vivoEnCurso || !items.length) return Promise.resolve();
+    s.vivoEnCurso = true;
+    var lotes = [];
+    for (var i = 0; i < items.length; i += STOCK_CFG.vivoTanda) lotes.push(items.slice(i, i + STOCK_CFG.vivoTanda));
+    var hechos = 0;
+    stRenderVivo(canal, "Leyendo en vivo de Mercado Libre… 0/" + items.length);
+    function sig(k) {
+      if (k >= lotes.length) return Promise.resolve();
+      return stockPedir(canal, { accion: "vivo", item_ids: lotes[k] }, STOCK_CFG.timeout.vivo).then(function (d) {
+        stMezclarVivo(canal, d.items || [], d.leido_at);
+        hechos += lotes[k].length;
+        stRenderVivo(canal, "Leyendo en vivo de Mercado Libre… " + hechos + "/" + items.length);
+        stRender(canal, true);
+        return sig(k + 1);
+      });
+    }
+    return sig(0).catch(function (e) {
+      if (!silencioso) mostrarAviso("No se pudo leer el stock en vivo: " + e.message + "\nLo que ves es el stock de la base (última sincronización).");
+      else mostrarToast("No se pudo leer en vivo (" + e.message + "): se muestra el stock de la base.");
+    }).then(function () { s.vivoEnCurso = false; stRenderVivo(canal); stRender(canal, true); });
+  }
+  function stMezclarVivo(canal, items, leidoAt) {
+    var s = stk[canal], at = leidoAt || new Date().toISOString();
+    items.forEach(function (v) {
+      if (!v || !v.item_id) return;
+      (s.porItem[v.item_id] || []).forEach(function (r) {
+        if (!v.ok) {
+          if (v.no_existe) { r.no_existe = true; r.vivo_at = at; r.nuevo = null; }
+          r.error_vivo = v.error || "no se pudo leer";
+          return;
+        }
+        r.no_existe = false; r.error_vivo = null; r.titulo = v.titulo || r.titulo; r.status = v.status; r.sub_status = v.sub_status || [];
+        r.logistica = v.logistica; r.es_full = v.es_full === true; r.vivo_at = at;
+        var vars = v.variaciones || [];
+        if (r.variation_id == null) {
+          r.tieneVarsSinElegir = vars.length > 0;
+          r.stock = v.stock; r.up = v.up || null;
+        } else {
+          var x = vars.filter(function (y) { return y.variation_id === r.variation_id; })[0];
+          r.no_existe_var = !x;
+          if (x) { r.stock = x.stock; r.up = x.up || v.up || null; r.variacion = x.nombre || null; }
+        }
+        if (!stEditable(r)) { r.nuevo = null; r.origen = null; }
+      });
+    });
+    stCompartidos(canal);
+    s.vistaCache = null;
+  }
+  /** Filas que comparten stock en ML (mismo producto de ML / user_product_id): cambiar una cambia las otras. */
+  function stCompartidos(canal) {
+    var porUp = {};
+    stk[canal].filas.forEach(function (r) { if (r.up && !r.es_full) (porUp[r.up] = porUp[r.up] || []).push(r); });
+    stk[canal].filas.forEach(function (r) {
+      var g = r.up && !r.es_full ? porUp[r.up] || [] : [];
+      var otras = g.filter(function (o) { return o !== r; });
+      r.comparte = otras.length;
+      r.comparteCon = otras.map(function (o) { return o.variation_id ? o.item_id + " (" + (o.variacion || o.variation_id) + ")" : o.item_id; });
+    });
+  }
+  function stRenderVivo(canal, txt) {
+    var el = stEl(canal, "Vivo");
+    if (!el || canal !== "ml") return;
+    var s = stk[canal];
+    if (txt) { el.innerHTML = '<span class="st-dato"><span class="st-punto vivo"></span>' + escapeHtml(txt) + "</span>"; return; }
+    var items = s.cargado ? stItemsVista(canal) : [];
+    var viejos = stItemsViejos(canal, items);
+    var vivas = items.length - viejos.length;
+    el.innerHTML = '<span class="st-dato">' + kpiHelp("Cuántas de las publicaciones que ves tienen el stock leído EN VIVO de Mercado Libre (hace menos de 2 minutos). El resto muestra el dato de la base: el catálogo que se sincroniza solo cada mañana. Al buscar hasta 300 publicaciones se leen en vivo solas; si son más, tocá \"Leer en vivo\".") +
+      '<span class="st-punto ' + (viejos.length ? "base" : "vivo") + '"></span>' + stFmtNum(vivas) + " de " + stFmtNum(items.length) + " publicaciones en vivo</span>" +
+      (viejos.length ? ' <button class="chico secondary" type="button" data-st="vivo"' + (s.vivoEnCurso ? " disabled" : "") + ">🔄 Leer en vivo (" + stFmtNum(viejos.length) + ")</button>" : "");
+  }
+
+  // ---------- FILTROS / ORDEN ----------
+  function stCoincide(r, terminos, f) {
+    if (!terminos.length) return true;
+    var sku = stNorm(r.sku);
+    var extra = f.enTitulo ? stNorm((r.titulo || "") + " " + (r.item_id || "") + " " + (r.product_id || "") + " " + (r.variacion || r.variante || "")) : "";
+    return terminos.some(function (t) {
+      if (f.exacto) return sku === t || (f.enTitulo && extra.indexOf(t) >= 0);
+      return sku.indexOf(t) >= 0 || (f.enTitulo && extra.indexOf(t) >= 0);
+    });
+  }
+  function stPasaKpi(r, kpi) {
+    if (!kpi) return true;
+    if (kpi === "cero") return !r.infinito && r.stock === 0;
+    if (kpi === "pend") return !!r.nuevo;
+    if (kpi === "full") return !!r.es_full;
+    if (kpi === "inf") return !!r.infinito;
+    if (kpi === "nopub") return r.publicado === false;
+    if (kpi === "comparte") return r.comparte > 0;
+    if (kpi === "resultado") return !!r.resultado;
+    return true;
+  }
+  function stVista(canal) {
+    var s = stk[canal];
+    if (s.vistaCache) return s.vistaCache;
+    var f = s.filtro;
+    var terminos = String(f.q || "").split(/[,;\n\t]+/).map(stNorm).filter(Boolean);
+    var out = s.filas.filter(function (r) {
+      if (!stCoincide(r, terminos, f)) return false;
+      if (canal === "ml") {
+        if (f.estado === "active" && r.status !== "active") return false;
+        if (f.estado === "paused" && r.status !== "paused") return false;
+        if (f.estado === "otras" && (r.status === "active" || r.status === "paused")) return false;
+        if (f.logistica === "propio" && r.es_full) return false;
+        if (f.logistica === "full" && !r.es_full) return false;
+      } else {
+        if (f.estado === "publicado" && !r.publicado) return false;
+        if (f.estado === "nopub" && r.publicado) return false;
+        if (f.logistica === "inf" && !r.infinito) return false;
+        if (f.logistica === "num" && r.infinito) return false;
+      }
+      if (f.mostrar === "pend" && !r.nuevo) return false;
+      if (f.mostrar === "sel" && !s.sel[r.clave]) return false;
+      if (f.mostrar === "editables" && !stEditable(r)) return false;
+      return stPasaKpi(r, f.kpi);
+    });
+    out.sort(stComparador(canal));
+    s.vistaCache = out;
+    return out;
+  }
+  function stComparador(canal) {
+    var niveles = stk[canal].orden.map(function (o) { return { col: stCol(canal, o.k), d: o.d }; }).filter(function (o) { return o.col && o.col.v; });
+    return function (a, b) {
+      for (var i = 0; i < niveles.length; i++) {
+        var va = niveles[i].col.v(a), vb = niveles[i].col.v(b);
+        var na = va == null || va === "", nb = vb == null || vb === "";
+        if (na && nb) continue;
+        if (na) return 1;                 // vacíos siempre al final, en cualquier sentido
+        if (nb) return -1;
+        var c = typeof va === "number" && typeof vb === "number" ? (va === vb ? 0 : va < vb ? -1 : 1)
+          : String(va).localeCompare(String(vb), "es", { numeric: true, sensitivity: "base" });
+        if (c) return c * niveles[i].d;
+      }
+      return 0;
+    };
+  }
+  function stCambioFiltro(canal, inmediato) {
+    var s = stk[canal];
+    s.vistaCache = null; s.pagina = 0;
+    stRender(canal);
+    if (s.timerFiltro) clearTimeout(s.timerFiltro);
+    s.timerFiltro = setTimeout(function () { s.timerFiltro = null; stVivoAutomatico(canal); }, inmediato ? 0 : STOCK_CFG.esperaTipeoMs);
+  }
+  /** Click en un encabezado: sin Shift ordena solo por esa columna (asc → desc → sin orden); con Shift suma un nivel. */
+  function stOrdenarPor(canal, k, sumar) {
+    var s = stk[canal];
+    var i = -1;
+    s.orden.forEach(function (o, j) { if (o.k === k) i = j; });
+    if (sumar) {
+      if (i < 0) s.orden.push({ k: k, d: 1 });
+      else if (s.orden[i].d === 1) s.orden[i].d = -1;
+      else s.orden.splice(i, 1);
+    } else {
+      var actual = i === 0 && s.orden.length === 1 ? s.orden[0].d : (i >= 0 ? s.orden[i].d : 0);
+      s.orden = actual === 1 ? [{ k: k, d: -1 }] : actual === -1 ? [] : [{ k: k, d: 1 }];
+    }
+    s.orden = s.orden.slice(0, 5);
+    stPrefs(canal, true);
+    s.vistaCache = null;
+    stRender(canal);
+  }
+
+  // ---------- RENDER ----------
+  function stSkeleton(canal) {
+    var esML = canal === "ml", p = "st" + canal;
+    var selEstado = esML
+      ? '<option value="todas">Todas</option><option value="active">Activas</option><option value="paused">Pausadas</option><option value="otras">Finalizadas / en revisión</option>'
+      : '<option value="todas">Todas</option><option value="publicado">Publicadas</option><option value="nopub">No publicadas</option>';
+    var selLog = esML
+      ? '<label for="' + p + 'Log">Logística</label><select id="' + p + 'Log" data-st-f="logistica"><option value="todas">Todas</option><option value="propio">Depósito propio (se puede cambiar)</option><option value="full">Full (lo maneja ML)</option></select>'
+      : '<label for="' + p + 'Log">Tipo de stock</label><select id="' + p + 'Log" data-st-f="logistica"><option value="todas">Todos</option><option value="num">Con número</option><option value="inf">Infinito (∞)</option></select>';
+    return '<div class="panel" style="border-color:var(--amber-dim);">' +
+      '<div class="st-head"><div><h2>' + (esML ? "📦 Stock de Mercado Libre" : "📦 Stock de Tienda Nube") + "</h2>" +
+        '<div class="st-sub">' + (esML ? "Buscá un SKU y vas a ver todas sus publicaciones y variaciones, con título y MLA. Cambiás el stock en todas o solo en las que elijas."
+          : "Una fila por variante de la tienda online. El stock puede ser un número o ∞ (sin límite).") + "</div></div>" +
+        '<span class="st-acciones-sup">' +
+          '<button class="chico secondary" type="button" data-st="recargar" title="' + (esML ? "Vuelve a leer el catálogo de publicaciones" : "Vuelve a leer el catálogo de la tienda") + '">🔄 Recargar</button>' +
+          '<button class="chico secondary" type="button" data-st="csv" title="Baja a CSV todas las filas filtradas, con las columnas visibles">⬇️ CSV de la vista</button>' +
+          '<button class="chico secondary" type="button" data-st="historial" title="Qué stock se cambió, cuándo y quién">🕘 Historial de stock</button>' +
+        "</span></div>" +
+      '<div class="st-info" id="' + p + 'Info">Cargando…</div>' +
+      '<div class="st-filtros">' +
+        '<div class="st-f st-f-buscar"><label for="' + p + 'Buscar">Buscar SKU</label><input type="search" id="' + p + 'Buscar" data-st-f="q" autocomplete="off" placeholder="Ej. 128 - I A 0.35mm (varios: separalos con coma)"></div>' +
+        '<div class="st-f"><label for="' + p + 'Estado">' + (esML ? "Estado" : "Publicación") + '</label><select id="' + p + 'Estado" data-st-f="estado">' + selEstado + "</select></div>" +
+        '<div class="st-f">' + selLog + "</div>" +
+        '<div class="st-f"><label for="' + p + 'Mostrar">Mostrar</label><select id="' + p + 'Mostrar" data-st-f="mostrar"><option value="todas">Todas las filas</option><option value="pend">Solo con stock nuevo cargado</option><option value="sel">Solo las seleccionadas</option><option value="editables">Solo las que se pueden cambiar</option></select></div>' +
+      "</div>" +
+      '<div class="st-f-checks">' +
+        '<label><input type="checkbox" id="' + p + 'Exacto" data-st-f="exacto"> SKU exacto</label>' +
+        '<label><input type="checkbox" id="' + p + 'EnTitulo" data-st-f="enTitulo"> Buscar también en ' + (esML ? "título, MLA y variación" : "producto y variante") + "</label>" +
+      "</div>" +
+      '<div class="st-kpis" id="' + p + 'Kpis"></div>' +
+      '<div id="' + p + 'Edicion">' +
+        '<div class="st-propagar"><label><input type="checkbox" id="' + p + 'Propagar" data-st-f="propagar"> Al escribir un stock, cargarlo en <b>todas las ' + (esML ? "publicaciones" : "variantes") + " del mismo SKU</b></label>" +
+          "<small>" + (esML ? "Las Full no se tocan. " : "") + "Después sacás las que no quieras con ✕. Apagado: solo cambia la fila donde escribís.</small></div>" +
+        '<div class="st-masivo" id="' + p + 'Masivo"></div>' +
+      "</div>" +
+      '<div class="st-herr">' +
+        '<div class="st-herr-izq">' +
+          '<span class="st-desplegable"><button class="chico secondary" type="button" data-st="panel-orden" aria-haspopup="true">⇅ Orden</button><div class="st-panel oculto" id="' + p + 'PanelOrden"></div></span>' +
+          '<span class="st-desplegable"><button class="chico secondary" type="button" data-st="panel-cols" aria-haspopup="true">☰ Columnas</button><div class="st-panel oculto" id="' + p + 'PanelCols"></div></span>' +
+          '<span class="st-orden-txt" id="' + p + 'OrdenTxt"></span>' +
+        "</div>" +
+        '<div class="st-herr-der" id="' + p + 'Vivo"></div>' +
+      "</div>" +
+      '<div class="caja-scroll st-scroll"><table class="st-tabla" id="' + p + 'Tabla"></table></div>' +
+      '<div class="st-pie"><span class="contador-filas" id="' + p + 'Contador"></span><span class="st-paginas" id="' + p + 'Paginas"></span></div>' +
+      '<div class="st-aplicar-barra" id="' + p + 'Aplicar"></div>' +
+    "</div>";
+  }
+  function stKpi(help, label, valor, extra) {
+    extra = extra || {};
+    return '<div class="kpi' + (extra.kpi ? " clickable" : "") + (extra.activo ? " filtro-activo" : "") + (extra.clase ? " " + extra.clase : "") + '"' +
+      (extra.kpi ? ' data-st-kpi="' + extra.kpi + '" role="button" tabindex="0" title="Clic para filtrar"' : "") + ">" + kpiHelp(help) + " " + label + " <b>" + valor + "</b></div>";
+  }
+  function stRenderKpis(canal) {
+    var s = stk[canal], el = stEl(canal, "Kpis");
+    if (!el) return;
+    var v = stVista(canal), k = s.filtro.kpi;
+    var skus = {};
+    v.forEach(function (r) { if (r.sku) skus[r.sku] = true; });
+    var pend = s.filas.filter(function (r) { return r.nuevo; }).length;
+    var cero = v.filter(function (r) { return !r.infinito && r.stock === 0; }).length;
+    var html = stKpi((canal === "ml" ? "Filas de la planilla con los filtros de arriba (una por publicación, o por variación si la publicación tiene variaciones) sobre el total del catálogo. Datos: catálogo de publicaciones con SKU (se sincroniza solo todas las mañanas) + lecturas en vivo de Mercado Libre."
+        : "Variantes de la tienda con los filtros de arriba sobre el total. Datos: catálogo de Tienda Nube leído en vivo al abrir la pestaña (o al tocar Recargar)."),
+        canal === "ml" ? "Publicaciones" : "Variantes", stFmtNum(v.length) + " <small>de " + stFmtNum(s.filas.length) + "</small>") +
+      stKpi("SKU distintos entre las filas que se ven con los filtros actuales.", "SKU", stFmtNum(Object.keys(skus).length));
+    if (canal === "ml") {
+      var full = v.filter(function (r) { return r.es_full; }).length;
+      var comp = v.filter(function (r) { return r.comparte > 0; }).length;
+      html += stKpi("Filas en Full (centros de Mercado Libre). Su stock lo maneja ML: no se puede cambiar desde la app ni por API, solo mandando mercadería a Full. Clic: muestra solo esas.", "En Full", stFmtNum(full), { kpi: "full", activo: k === "full" }) +
+        stKpi("Filas que comparten el stock con otra publicación (mismo producto en ML, por ejemplo la de catálogo y la tradicional): si cambiás una, ML cambia también la otra. Se sabe después de leerlas en vivo. Clic: muestra solo esas.", "Comparten stock", stFmtNum(comp), { kpi: "comparte", activo: k === "comparte" });
+    } else {
+      var inf = v.filter(function (r) { return r.infinito; }).length;
+      var nopub = v.filter(function (r) { return !r.publicado; }).length;
+      html += stKpi("Variantes con stock infinito (∞): Tienda Nube no controla el stock y siempre se pueden comprar. Clic: muestra solo esas.", "Infinito (∞)", stFmtNum(inf), { kpi: "inf", activo: k === "inf" }) +
+        stKpi("Variantes de productos que no están publicados en la tienda (no se ven ni se pueden comprar). Clic: muestra solo esas.", "No publicadas", stFmtNum(nopub), { kpi: "nopub", activo: k === "nopub" });
+    }
+    html += stKpi("Filas que hoy tienen stock 0 (en ML, una activa con stock 0 queda pausada). Cuenta las filas que se ven con los filtros. Clic: muestra solo esas.", "Sin stock (0)", stFmtNum(cero), { kpi: "cero", activo: k === "cero" }) +
+      stKpi("Filas con un stock nuevo escrito que todavía no se aplicó (en toda la planilla, no solo lo filtrado). Se aplican con \"Revisar cambios\". Clic: muestra solo esas.", "Cambios pendientes", stFmtNum(pend), { kpi: "pend", activo: k === "pend", clase: pend ? "pend" : "" });
+    el.innerHTML = html;
+  }
+  function stRenderMasivo(canal) {
+    var s = stk[canal], el = stEl(canal, "Masivo");
+    if (!el) return;
+    var nSel = Object.keys(s.sel).length;
+    if (!el.getAttribute("data-listo")) {   // se arma una sola vez (así no se pierde lo que estás escribiendo)
+      el.setAttribute("data-listo", "1");
+      el.innerHTML = '<span class="st-sel-txt" id="st' + canal + 'SelTxt"></span>' +
+        '<span class="st-sep"></span>' +
+        '<input type="text" inputmode="' + (canal === "tn" ? "text" : "numeric") + '" id="st' + canal + 'MasN" placeholder="' + (canal === "tn" ? "N o ∞" : "N") + '" aria-label="Stock para las seleccionadas"> <button class="chico secondary" type="button" data-st="mas-poner">Poner</button>' +
+        '<input type="text" inputmode="numeric" id="st' + canal + 'MasSumar" placeholder="+/- N" aria-label="Sumar o restar a las seleccionadas"> <button class="chico secondary" type="button" data-st="mas-sumar" title="Suma (o resta, con signo -) al stock actual">Sumar</button>' +
+        '<span class="st-sep"></span>' +
+        '<button class="chico secondary" type="button" data-st="mas-cero" title="Pone stock 0 a las seleccionadas">Agotar (0)</button>' +
+        '<button class="chico secondary" type="button" data-st="mas-reponer" title="Pone ' + stFmtNum(STOCK_CFG.reponer) + ' a las seleccionadas">Reponer (' + stFmtNum(STOCK_CFG.reponer) + ")</button>" +
+        (canal === "tn" ? '<button class="chico secondary" type="button" data-st="mas-inf" title="Stock infinito (sin límite)">∞ Infinito</button>' : "") +
+        '<span class="st-sep"></span>' +
+        '<button class="chico secondary" type="button" data-st="sel-filtradas" id="st' + canal + 'SelFiltradas" title="Selecciona todas las filas que dejan ver los filtros (todas las páginas)">Seleccionar las filtradas</button>' +
+        '<button class="chico secondary" type="button" data-st="sel-ninguna" id="st' + canal + 'SelNinguna">Quitar selección</button>';
+    }
+    stEl(canal, "SelTxt").textContent = nSel ? nSel + (nSel === 1 ? " seleccionada:" : " seleccionadas:") : "Seleccioná filas (casilla de la izquierda) y:";
+    stEl(canal, "SelNinguna").disabled = !nSel;
+    stEl(canal, "SelFiltradas").textContent = "Seleccionar las " + stFmtNum(stVista(canal).length) + " filtradas";
+  }
+  function stRenderHerr(canal) {
+    var s = stk[canal];
+    var txt = stEl(canal, "OrdenTxt");
+    if (txt) txt.textContent = s.orden.length ? "Ordenado por " + s.orden.map(function (o) { var c = stCol(canal, o.k); return (c ? c.t : o.k) + (o.d === 1 ? " ↑" : " ↓"); }).join(", luego ") : "Sin orden";
+    stRenderPanel(canal);
+  }
+  function stRenderPanel(canal) {
+    var s = stk[canal];
+    var po = stEl(canal, "PanelOrden"), pc = stEl(canal, "PanelCols");
+    if (!po || !pc) return;
+    po.classList.toggle("oculto", s.panel !== "orden");
+    pc.classList.toggle("oculto", s.panel !== "cols");
+    if (s.panel === "orden") {
+      var cols = STOCK_COLUMNAS[canal].filter(function (c) { return c.v; });
+      po.innerHTML = "<h4>Ordenar la planilla</h4>" +
+        (s.orden.length ? "" : '<p style="margin:0 0 8px;color:var(--text-dim);font-size:0.78rem;">Sin orden: agregá un nivel.</p>') +
+        s.orden.map(function (o, i) {
+          return '<div class="st-orden-fila"><b>' + (i + 1) + "</b>" +
+            '<select data-st-orden-col="' + i + '" aria-label="Columna">' + cols.map(function (c) { return '<option value="' + c.k + '"' + (c.k === o.k ? " selected" : "") + ">" + escapeHtml(c.t) + "</option>"; }).join("") + "</select>" +
+            '<select data-st-orden-dir="' + i + '" aria-label="Sentido"><option value="1"' + (o.d === 1 ? " selected" : "") + '>Menor a mayor (A→Z)</option><option value="-1"' + (o.d === -1 ? " selected" : "") + ">Mayor a menor (Z→A)</option></select>" +
+            '<button class="secondary" type="button" data-st-orden-quitar="' + i + '" title="Quitar este nivel">✕</button></div>';
+        }).join("") +
+        '<div class="st-panel-pie"><button class="chico secondary" type="button" data-st="orden-agregar"' + (s.orden.length >= 5 ? " disabled" : "") + '>+ Agregar nivel</button>' +
+        '<span><button class="chico secondary" type="button" data-st="orden-reset">Restablecer</button> <button class="chico" type="button" data-st="panel-cerrar">Listo</button></span></div>' +
+        '<p style="margin:8px 0 0;font-size:0.72rem;color:var(--text-dim);">Tip: en la computadora, clic en el título de una columna ordena por ella; con <b>Shift</b> + clic suma otro nivel.</p>';
+    }
+    if (s.panel === "cols") {
+      pc.innerHTML = "<h4>Columnas visibles</h4>" + STOCK_COLUMNAS[canal].filter(function (c) { return c.k !== "sel"; }).map(function (c) {
+        return '<label class="st-col-op' + (c.fija ? " fija" : "") + '"><input type="checkbox" data-st-col="' + c.k + '"' + (stColumnaOculta(canal, c) ? "" : " checked") + (c.fija ? " disabled" : "") + "> " + escapeHtml(c.t) + (c.fija ? " (siempre)" : "") + "</label>";
+      }).join("") +
+        '<div class="st-panel-pie"><button class="chico secondary" type="button" data-st="cols-reset">Restablecer</button><button class="chico" type="button" data-st="panel-cerrar">Listo</button></div>';
+    }
+  }
+  function stCeldaNuevo(canal, r) {
+    var s = stk[canal];
+    var motivo = stMotivoNoEdit(r);
+    var deshab = motivo || !s.puedeEditar;
+    var titulo = motivo || (!s.puedeEditar ? "Tu usuario no puede cambiar stock" : (canal === "tn" ? "Número o ∞ (infinito). Enter: siguiente fila. Vacío: no se cambia." : "Número entero. Enter: siguiente fila. Vacío: no se cambia."));
+    return '<span class="st-celda-nuevo"><input type="text" inputmode="' + (canal === "tn" ? "text" : "numeric") + '" class="st-nuevo' + (r.nuevo ? " cargado" : "") + '" data-clave="' + escapeHtml(r.clave) + '"' +
+      ' value="' + escapeHtml(stValorTexto(r.nuevo)) + '" placeholder="' + (motivo ? (r.es_full ? "Full" : "—") : "") + '" title="' + escapeHtml(titulo) + '" aria-label="Stock nuevo de ' + escapeHtml(r.sku || r.clave) + '"' + (deshab ? " disabled" : "") + ">" +
+      '<span class="st-nuevo-extra">' + stExtraNuevo(r) + "</span></span>";
+  }
+  function stExtraNuevo(r) {
+    if (!r.nuevo) return "";
+    return (r.origen === "sku" ? '<span class="st-origen" title="Se cargó desde otra fila del mismo SKU">SKU</span>' : r.origen === "masivo" ? '<span class="st-origen" title="Se cargó desde la barra de selección">sel.</span>' : "") +
+      '<button type="button" class="st-quitar" data-st-quitar="' + escapeHtml(r.clave) + '" title="No cambiar esta fila">✕</button>';
+  }
+  function stClaseFila(canal, r) {
+    var s = stk[canal];
+    return (r.nuevo ? "st-pend " : "") + (s.sel[r.clave] ? "st-selec " : "") + (stEditable(r) ? "" : "st-noedit");
+  }
+  function stFilaHtml(canal, r, cols) {
+    var s = stk[canal];
+    return '<tr data-clave="' + escapeHtml(r.clave) + '" class="' + stClaseFila(canal, r) + '">' + cols.map(function (c) {
+      if (c.k === "sel") return '<td class="st-c-sel"><input type="checkbox" data-st-sel="' + escapeHtml(r.clave) + '"' + (s.sel[r.clave] ? " checked" : "") + ' aria-label="Seleccionar ' + escapeHtml(r.sku || r.clave) + '"></td>';
+      if (c.k === "nuevo") return '<td class="st-c-nuevo" data-c="nuevo" data-l="Stock nuevo">' + stCeldaNuevo(canal, r) + "</td>";
+      return '<td class="st-c-' + c.k + (c.num ? " num" : "") + (stCeldaVacia(c.k, r) ? " st-td-vacia" : "") + '" data-c="' + c.k + '" data-l="' + escapeHtml(c.t) + '">' + c.h(r, canal) + "</td>";
+    }).join("") + "</tr>";
+  }
+  /** Celdas sin dato: en mobile (tarjetas) no se muestran, así la tarjeta queda corta. */
+  function stCeldaVacia(k, r) {
+    if (k === "variacion") return r.variation_id == null;
+    if (k === "variante") return !r.variante;
+    if (k === "delta") return stDelta(r) == null;
+    if (k === "resultado") return !r.resultado;
+    if (k === "comparte") return !r.comparte;
+    return false;
+  }
+  function stRenderTabla(canal) {
+    var s = stk[canal], tabla = stEl(canal, "Tabla");
+    if (!tabla) return;
+    var v = stVista(canal), cols = stColumnasVisibles(canal);
+    var paginas = Math.max(1, Math.ceil(v.length / s.porPagina));
+    if (s.pagina >= paginas) s.pagina = paginas - 1;
+    var desde = s.pagina * s.porPagina, pag = v.slice(desde, desde + s.porPagina);
+    var todasSel = v.length > 0 && v.every(function (r) { return s.sel[r.clave]; });
+    var thead = "<thead><tr>" + cols.map(function (c) {
+      if (c.k === "sel") return '<th class="st-c-sel"><input type="checkbox" data-st="sel-todas"' + (todasSel ? " checked" : "") + ' title="Seleccionar todas las filas filtradas (' + v.length + ')" aria-label="Seleccionar todas las filas filtradas"></th>';
+      var i = -1;
+      s.orden.forEach(function (o, j) { if (o.k === c.k) i = j; });
+      var flecha = i >= 0 ? '<span class="st-flecha">' + (s.orden[i].d === 1 ? "▲" : "▼") + (s.orden.length > 1 ? "<sup>" + (i + 1) + "</sup>" : "") + "</span>" : "";
+      return '<th class="' + (c.v ? "ordenable" : "") + (i >= 0 ? " ordenada" : "") + (c.num ? " num" : "") + '"' + (c.v ? ' data-st-orden="' + c.k + '" title="Ordenar por ' + escapeHtml(c.t) + ' (Shift + clic: sumar nivel)"' : "") + ">" + escapeHtml(c.t) + flecha + "</th>";
+    }).join("") + "</tr></thead>";
+    var cuerpo;
+    if (!s.cargado) cuerpo = '<tr><td class="st-vacio" colspan="' + cols.length + '">Cargando…</td></tr>';
+    else if (!pag.length) cuerpo = '<tr><td class="st-vacio" colspan="' + cols.length + '">' + (s.filtro.q ? "Ningún " + (canal === "ml" ? "SKU del catálogo" : "SKU de la tienda") + ' coincide con "' + escapeHtml(s.filtro.q) + '". Probá sin "SKU exacto" o buscando también en ' + (canal === "ml" ? "el título." : "el producto.") : "No hay filas con estos filtros.") + "</td></tr>";
+    else cuerpo = pag.map(function (r) { return stFilaHtml(canal, r, cols); }).join("");
+    tabla.innerHTML = thead + "<tbody>" + cuerpo + "</tbody>";
+    var cont = stEl(canal, "Contador");
+    if (cont) cont.textContent = v.length ? "Mostrando " + stFmtNum(desde + 1) + "–" + stFmtNum(desde + pag.length) + " de " + stFmtNum(v.length) + (v.length !== s.filas.length ? " (filtradas de " + stFmtNum(s.filas.length) + ")" : "") : "";
+    var pg = stEl(canal, "Paginas");
+    if (pg) pg.innerHTML = '<label for="st' + canal + 'PorPagina" style="margin:0;font-size:0.76rem;">Filas por página</label> <select id="st' + canal + 'PorPagina" data-st-f="porPagina">' +
+      STOCK_CFG.opcionesPagina.map(function (n) { return '<option value="' + n + '"' + (n === s.porPagina ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select>" +
+      ' <button class="chico secondary" type="button" data-st="pag-ant"' + (s.pagina <= 0 ? " disabled" : "") + ' aria-label="Página anterior">‹</button> ' +
+      "Pág. " + (s.pagina + 1) + " de " + paginas +
+      ' <button class="chico secondary" type="button" data-st="pag-sig"' + (s.pagina >= paginas - 1 ? " disabled" : "") + ' aria-label="Página siguiente">›</button>';
+  }
+  function stRenderAplicar(canal) {
+    var s = stk[canal], el = stEl(canal, "Aplicar");
+    if (!el) return;
+    var ed = stEl(canal, "Edicion");
+    if (ed) ed.classList.toggle("oculto", !s.puedeEditar);
+    if (!s.cargado) { el.innerHTML = ""; return; }
+    if (!s.puedeEditar) { el.innerHTML = '<div class="st-solo-ver">👀 Tu usuario puede ver el stock y su historial, pero no cambiarlo. Si lo necesitás, pedile a Gerencia el permiso "editar_stock".</div>'; return; }
+    var pend = s.filas.filter(function (r) { return r.nuevo; }).length;
+    el.innerHTML = '<span class="st-pend-txt">' + (pend ? "<b>" + stFmtNum(pend) + "</b> " + (pend === 1 ? "fila con stock nuevo" : "filas con stock nuevo") + " sin aplicar." : "Escribí el stock nuevo en la columna <b>Stock nuevo</b> (o usá la barra de selección).") + "</span>" +
+      '<button class="chico secondary" type="button" data-st="deshacer"' + (pend ? "" : " disabled") + ">Deshacer todo</button>" +
+      '<button type="button" data-st="revisar"' + (pend ? "" : " disabled") + ">🔍 Revisar cambios" + (pend ? " (" + stFmtNum(pend) + ")" : "") + "</button>";
+  }
+  function stRender(canal, soloDatos) {
+    var s = stk[canal];
+    if (!stEl(canal, "Tabla")) return;
+    if (!soloDatos) {
+      var mapa = { Buscar: s.filtro.q, Estado: s.filtro.estado, Log: s.filtro.logistica, Mostrar: s.filtro.mostrar };
+      Object.keys(mapa).forEach(function (k) { var el = stEl(canal, k); if (el && el.value !== mapa[k] && document.activeElement !== el) el.value = mapa[k]; });
+      stEl(canal, "Exacto").checked = s.filtro.exacto;
+      stEl(canal, "EnTitulo").checked = s.filtro.enTitulo;
+      stEl(canal, "Propagar").checked = s.propagar;
+    }
+    s.vistaCache = soloDatos ? null : s.vistaCache;
+    stRenderKpis(canal);
+    stRenderMasivo(canal);
+    stRenderHerr(canal);
+    stRenderTabla(canal);
+    stRenderAplicar(canal);
+    stRenderVivo(canal);
+  }
+  /** Actualiza una fila sin redibujar la tabla (no le saca el foco a quien está escribiendo). */
+  function stPintarFila(canal, r) {
+    var tabla = stEl(canal, "Tabla");
+    if (!tabla) return;
+    var tr = tabla.querySelector('tr[data-clave="' + cssEscape(r.clave) + '"]');
+    if (!tr) return;
+    tr.className = stClaseFila(canal, r);
+    var inp = tr.querySelector("input.st-nuevo");
+    if (inp) {
+      if (document.activeElement !== inp) inp.value = stValorTexto(r.nuevo);
+      inp.classList.toggle("cargado", !!r.nuevo);
+      inp.classList.remove("invalido");
+      var extra = tr.querySelector(".st-nuevo-extra");
+      if (extra) extra.innerHTML = stExtraNuevo(r);
+    }
+    ["delta", "resultado", "stock", "estado"].forEach(function (k) {
+      var td = tr.querySelector('td[data-c="' + k + '"]'), c = stCol(canal, k);
+      if (td && c) { td.innerHTML = c.h(r, canal); td.classList.toggle("st-td-vacia", stCeldaVacia(k, r)); }
+    });
+    var chk = tr.querySelector("input[data-st-sel]");
+    if (chk) chk.checked = !!stk[canal].sel[r.clave];
+  }
+  function stRefrescarResumen(canal) {
+    stk[canal].vistaCache = stk[canal].filtro.mostrar !== "todas" || stk[canal].filtro.kpi ? null : stk[canal].vistaCache;
+    stRenderKpis(canal); stRenderAplicar(canal); stRenderMasivo(canal);
+  }
+
+  // ---------- EDICIÓN ----------
+  function stPoner(canal, r, valor, origen) {
+    if (!stEditable(r) || !stk[canal].puedeEditar) return false;
+    r.nuevo = valor; r.origen = valor ? origen : null;
+    return true;
+  }
+  /** Escribir en la celda "Stock nuevo" de una fila. Con "todas las del mismo SKU" prendido, se copia a todas. */
+  function stEscribir(canal, clave, texto, inp) {
+    var s = stk[canal], r = s.porClave[clave];
+    if (!r) return true;
+    var p = stParse(texto, canal);
+    if (p.error) {
+      if (inp) { inp.classList.add("invalido"); inp.title = p.error; }
+      mostrarToast("⚠️ " + p.error);
+      return false;
+    }
+    var valor = p.vacio ? null : p.v;
+    var mismo = (r.nuevo && valor && r.nuevo.inf === valor.inf && r.nuevo.n === valor.n) || (!r.nuevo && !valor);
+    if (mismo) { stPintarFila(canal, r); return true; }
+    var objetivo = [r];
+    if (s.propagar && r.sku) {
+      objetivo = s.filas.filter(function (x) { return x.sku === r.sku && stEditable(x); });
+      if (objetivo.indexOf(r) < 0) objetivo.push(r);
+    }
+    var cambiadas = 0;
+    objetivo.forEach(function (x) { if (stPoner(canal, x, valor, x === r ? "fila" : "sku")) { cambiadas++; stPintarFila(canal, x); } });
+    if (s.propagar && r.sku && cambiadas > 1) {
+      var full = canal === "ml" ? s.filas.filter(function (x) { return x.sku === r.sku && x.es_full; }).length : 0;
+      mostrarToast(valor ? "Stock " + stValorTexto(valor) + " cargado en " + cambiadas + (canal === "ml" ? " publicaciones" : " variantes") + " del SKU " + r.sku + "." + (full ? " Las " + full + " en Full no se tocan." : "") + " Sacá las que no quieras con ✕."
+        : "Se borró el stock nuevo de las " + cambiadas + " filas del SKU " + r.sku + ".", 6000);
+    }
+    stRefrescarResumen(canal);
+    return true;
+  }
+  function stFilasSeleccionadas(canal) {
+    var s = stk[canal];
+    return s.filas.filter(function (r) { return s.sel[r.clave]; });
+  }
+  function stMasivo(canal, accion) {
+    var s = stk[canal];
+    var sel = stFilasSeleccionadas(canal);
+    if (!sel.length) { mostrarAviso("Primero seleccioná filas con la casilla de la izquierda (o la de arriba, para todas las filtradas)."); return; }
+    var editables = sel.filter(stEditable), salteadas = sel.length - editables.length;
+    var valorFijo = null, sumar = null;
+    if (accion === "poner") {
+      var p = stParse(stEl(canal, "MasN").value, canal);
+      if (p.vacio) { mostrarAviso("Escribí el stock que querés poner (al lado de \"Poner\")."); return; }
+      if (p.error) { mostrarAviso(p.error); return; }
+      valorFijo = p.v;
+    } else if (accion === "sumar") {
+      var t = String(stEl(canal, "MasSumar").value || "").replace(/[\s.]/g, "");
+      if (!/^[+-]?\d+$/.test(t) || Number(t) === 0) { mostrarAviso("Escribí cuánto sumar (ej. 10) o restar (ej. -5)."); return; }
+      sumar = Number(t);
+    } else if (accion === "cero") valorFijo = { inf: false, n: 0 };
+    else if (accion === "reponer") valorFijo = { inf: false, n: STOCK_CFG.reponer };
+    else if (accion === "inf") valorFijo = { inf: true, n: null };
+    var hechas = 0, sinBase = 0;
+    editables.forEach(function (r) {
+      var v = valorFijo;
+      if (sumar != null) {
+        if (r.infinito || r.stock == null) { sinBase++; return; }
+        v = { inf: false, n: Math.min(STOCK_CFG.stockMax[canal], Math.max(0, r.stock + sumar)) };
+      }
+      if (stPoner(canal, r, v, "masivo")) hechas++;
+    });
+    s.vistaCache = null;
+    stRender(canal, true);
+    mostrarToast(hechas + (hechas === 1 ? " fila cargada." : " filas cargadas.") + (salteadas ? " " + salteadas + " no se pueden cambiar (Full, finalizadas…) y se saltearon." : "") +
+      (sinBase ? " " + sinBase + " sin stock actual conocido (o infinito): no se puede sumar." : "") + " Revisá y confirmá con \"Revisar cambios\".", 6000);
+  }
+  function stDeshacer(canal) {
+    var s = stk[canal];
+    var pend = s.filas.filter(function (r) { return r.nuevo; });
+    if (!pend.length) return;
+    pedirConfirmacion("Se borra el stock nuevo de " + pend.length + (pend.length === 1 ? " fila" : " filas") + ". No se cambia nada en " + STOCK_NOMBRE[canal] + ".", function () {
+      pend.forEach(function (r) { r.nuevo = null; r.origen = null; });
+      s.vistaCache = null;
+      stRender(canal, true);
+    }, { titulo: "¿Deshacer todos los cambios sin aplicar?", si: "Deshacer" });
+  }
+  /** Pegar varias líneas en una celda: se reparten hacia abajo (como en Excel). */
+  function stPegar(canal, clave, texto) {
+    var lineas = String(texto).replace(/\r/g, "").split("\n");
+    if (lineas.length && lineas[lineas.length - 1] === "") lineas.pop();
+    if (lineas.length < 2) return false;
+    var v = stVista(canal).filter(stEditable);
+    var i = -1;
+    v.forEach(function (r, j) { if (r.clave === clave) i = j; });
+    if (i < 0) return false;
+    var hechas = 0, errores = 0;
+    lineas.forEach(function (l, k) {
+      var r = v[i + k];
+      if (!r) return;
+      var p = stParse(l.split("\t")[0], canal);
+      if (p.error) { errores++; return; }
+      if (stPoner(canal, r, p.vacio ? null : p.v, "fila")) hechas++;
+    });
+    stRender(canal, true);
+    mostrarToast("Pegado en " + hechas + " filas (hacia abajo, en el orden de la planilla)." + (errores ? " " + errores + " valores no eran válidos y se saltearon." : ""), 6000);
+    return true;
+  }
+  function stMoverFoco(canal, clave, paso) {
+    var tabla = stEl(canal, "Tabla");
+    var ins = Array.prototype.slice.call(tabla.querySelectorAll("input.st-nuevo:not(:disabled)"));
+    var i = -1;
+    ins.forEach(function (x, j) { if (x.getAttribute("data-clave") === clave) i = j; });
+    var sig = ins[i + paso];
+    if (sig) { sig.focus(); sig.select(); }
+  }
+
+  // ---------- EVENTOS DE LA PLANILLA (delegados) ----------
+  function stCablear(canal) {
+    var raiz = document.getElementById(canal === "ml" ? "vistaStockML" : "vistaStockTN");
+    raiz.innerHTML = stSkeleton(canal);
+    var s = stk[canal];
+    raiz.addEventListener("click", function (e) {
+      var t = e.target;
+      var b = t.closest ? t.closest("[data-st]") : null;
+      var accion = b ? b.getAttribute("data-st") : null;
+      if (t.closest && !t.closest(".st-desplegable") && s.panel) { s.panel = null; stRenderPanel(canal); }
+      var th = t.closest ? t.closest("th[data-st-orden]") : null;
+      if (th) { stOrdenarPor(canal, th.getAttribute("data-st-orden"), e.shiftKey); return; }
+      var q = t.closest ? t.closest("[data-st-quitar]") : null;
+      if (q) { var rq = s.porClave[q.getAttribute("data-st-quitar")]; if (rq) { rq.nuevo = null; rq.origen = null; stPintarFila(canal, rq); stRefrescarResumen(canal); } return; }
+      var kp = t.closest ? t.closest("[data-st-kpi]") : null;
+      if (kp && !(t.closest && t.closest(".kpi-help"))) { var kk = kp.getAttribute("data-st-kpi"); s.filtro.kpi = s.filtro.kpi === kk ? null : kk; stCambioFiltro(canal, true); return; }
+      var oq = t.closest ? t.closest("[data-st-orden-quitar]") : null;
+      if (oq) { s.orden.splice(Number(oq.getAttribute("data-st-orden-quitar")), 1); stPrefs(canal, true); s.vistaCache = null; stRender(canal); return; }
+      if (!accion) return;
+      if (accion === "recargar") stCargar(canal);
+      else if (accion === "csv") stCsvVista(canal);
+      else if (accion === "historial") shAbrir(canal);
+      else if (accion === "vivo") stLeerVivo(canal, stItemsViejos(canal, stItemsVista(canal)), false);
+      else if (accion === "revisar") srAbrir(canal);
+      else if (accion === "deshacer") stDeshacer(canal);
+      else if (accion === "pag-ant") { s.pagina = Math.max(0, s.pagina - 1); stRenderTabla(canal); }
+      else if (accion === "pag-sig") { s.pagina++; stRenderTabla(canal); }
+      else if (accion === "panel-orden") { s.panel = s.panel === "orden" ? null : "orden"; stRenderPanel(canal); }
+      else if (accion === "panel-cols") { s.panel = s.panel === "cols" ? null : "cols"; stRenderPanel(canal); }
+      else if (accion === "panel-cerrar") { s.panel = null; stRenderPanel(canal); }
+      else if (accion === "orden-agregar") {
+        var usadas = s.orden.map(function (o) { return o.k; });
+        var libre = STOCK_COLUMNAS[canal].filter(function (c) { return c.v && usadas.indexOf(c.k) < 0; })[0];
+        if (libre && s.orden.length < 5) s.orden.push({ k: libre.k, d: 1 });
+        stPrefs(canal, true); s.vistaCache = null; stRender(canal);
+      }
+      else if (accion === "orden-reset") { s.orden = STOCK_ORDEN_DEFAULT[canal].slice(); stPrefs(canal, true); s.vistaCache = null; stRender(canal); }
+      else if (accion === "cols-reset") { s.ocultas = null; stPrefs(canal, true); stRender(canal); }
+      else if (accion === "sel-ninguna") { s.sel = {}; s.vistaCache = null; stRender(canal, true); }
+      else if (accion === "sel-filtradas") { stVista(canal).forEach(function (r) { s.sel[r.clave] = true; }); stRender(canal, true); }
+      else if (accion === "sel-todas") {
+        var v = stVista(canal), todas = v.every(function (r) { return s.sel[r.clave]; });
+        v.forEach(function (r) { if (todas) delete s.sel[r.clave]; else s.sel[r.clave] = true; });
+        stRender(canal, true);
+      }
+      else if (accion.indexOf("mas-") === 0) stMasivo(canal, accion.slice(4));
+    });
+    raiz.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.matches("input.st-nuevo")) { stEscribir(canal, t.getAttribute("data-clave"), t.value, t); return; }
+      if (t.matches("[data-st-sel]")) {
+        var k = t.getAttribute("data-st-sel");
+        if (t.checked) s.sel[k] = true; else delete s.sel[k];
+        var r = s.porClave[k]; if (r) stPintarFila(canal, r);
+        stRenderMasivo(canal);
+        return;
+      }
+      if (t.matches("[data-st-col]")) {
+        var col = t.getAttribute("data-st-col");
+        s.ocultas = s.ocultas || {};
+        s.ocultas[col] = !t.checked;
+        stPrefs(canal, true);
+        stRenderTabla(canal);
+        return;
+      }
+      if (t.matches("[data-st-orden-col]")) { var i = Number(t.getAttribute("data-st-orden-col")); s.orden[i].k = t.value; stPrefs(canal, true); s.vistaCache = null; stRender(canal); return; }
+      if (t.matches("[data-st-orden-dir]")) { var j = Number(t.getAttribute("data-st-orden-dir")); s.orden[j].d = Number(t.value) === -1 ? -1 : 1; stPrefs(canal, true); s.vistaCache = null; stRender(canal); return; }
+      var f = t.getAttribute("data-st-f");
+      if (!f) return;
+      if (f === "propagar") { s.propagar = t.checked; stPrefs(canal, true); return; }
+      if (f === "porPagina") { s.porPagina = Number(t.value) || STOCK_CFG.porPagina; s.pagina = 0; stPrefs(canal, true); stRenderTabla(canal); return; }
+      if (f === "exacto" || f === "enTitulo") { s.filtro[f] = t.checked; stPrefs(canal, true); stCambioFiltro(canal, true); return; }
+      if (f !== "q") { s.filtro[f] = t.value; stCambioFiltro(canal, true); }
+    });
+    raiz.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.getAttribute("data-st-f") === "q") { s.filtro.q = t.value; stCambioFiltro(canal, false); }
+      else if (t.matches("input.st-nuevo")) t.classList.remove("invalido");
+    });
+    raiz.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (t.matches("[data-st-kpi]") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); return; }
+      if (!t.matches("input.st-nuevo")) return;
+      var clave = t.getAttribute("data-clave");
+      if (e.key === "Enter" || e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (stEscribir(canal, clave, t.value, t)) stMoverFoco(canal, clave, e.key === "ArrowUp" ? -1 : 1);
+      } else if (e.key === "Escape") {
+        var r = s.porClave[clave]; t.value = stValorTexto(r && r.nuevo); t.classList.remove("invalido"); t.blur();
+      }
+    });
+    raiz.addEventListener("paste", function (e) {
+      var t = e.target;
+      if (!t.matches("input.st-nuevo")) return;
+      var txt = (e.clipboardData || window.clipboardData).getData("text");
+      if (/\n/.test(String(txt).trim())) { e.preventDefault(); stPegar(canal, t.getAttribute("data-clave"), txt); }
+    });
+  }
+  function stCsvVista(canal) {
+    var v = stVista(canal);
+    if (!v.length) { mostrarAviso("No hay filas para exportar con estos filtros."); return; }
+    var cols = stColumnasVisibles(canal).filter(function (c) { return c.k !== "sel"; });
+    var cab = cols.map(function (c) { return c.t.toLowerCase().replace(/\s+/g, "_"); });
+    if (canal === "ml") cab = cab.concat(["item_id", "variation_id"]); else cab = cab.concat(["product_id", "variant_id"]);
+    stCsv("stock_" + canal + "_" + new Date().toISOString().slice(0, 10) + ".csv", cab, v.map(function (r) {
+      return cols.map(function (c) { return c.c ? c.c(r) : ""; }).concat(canal === "ml" ? [r.item_id, r.variation_id == null ? "" : r.variation_id] : [r.product_id, r.variant_id]);
+    }));
+  }
+
+  // ---------- REVISAR Y APLICAR (modal compartido) ----------
+  var elSr = document.getElementById("modalStockRevisar");
+  function srClave(canal, f) { return canal === "ml" ? f.item_id + "|" + (f.variation_id == null ? "" : f.variation_id) : f.product_id + "/" + f.variant_id; }
+  function srAbrir(canal) {
+    var s = stk[canal];
+    if (stk.rev && stk.rev.fase === "aplicando") { elSr.classList.remove("oculto"); mostrarToast("Esperá a que termine de aplicar la tanda anterior."); return; }
+    var pend = s.filas.filter(function (r) { return r.nuevo && stEditable(r); });
+    if (!pend.length) { mostrarAviso("No hay stock nuevo cargado para revisar."); return; }
+    stk.rev = { canal: canal, filas: [], fase: "revisando", filtro: null, lote: stUuid(), contexto: [], hechos: 0, total: 0, error: null };
+    document.getElementById("srTitulo").textContent = "🔍 Revisar cambios de stock — " + STOCK_NOMBRE[canal];
+    document.getElementById("srIntro").textContent = canal === "ml"
+      ? "La app leyó en vivo cada publicación en Mercado Libre: esto es lo que va a cambiar. Todavía NO se tocó nada. Revisá los avisos (pausas, stock compartido) y confirmá abajo."
+      : "La app leyó en vivo la tienda: esto es lo que va a cambiar. Todavía NO se tocó nada. Confirmá abajo.";
+    elSr.classList.remove("oculto");
+    srRender();
+    srSetEstado("Leyendo en vivo " + pend.length + (pend.length === 1 ? " fila…" : " filas…"));
+    var cambios = pend.map(function (r) {
+      return canal === "ml" ? { item_id: r.item_id, variation_id: r.variation_id, sku: r.sku, titulo: r.titulo, stock: r.nuevo.n }
+        : { product_id: r.product_id, variant_id: r.variant_id, sku: r.sku, titulo: r.titulo, stock: r.nuevo.inf ? null : r.nuevo.n, infinito: r.nuevo.inf };
+    });
+    if (canal === "ml") {   // publicaciones del mismo SKU que no se cambian: para avisar si comparten stock
+      var enCambios = {}, skus = {}, ctx = {};
+      cambios.forEach(function (c) { enCambios[c.item_id] = true; if (c.sku) skus[c.sku] = true; });
+      s.filas.forEach(function (r) { if (skus[r.sku] && !enCambios[r.item_id]) ctx[r.item_id] = true; });
+      stk.rev.contexto = Object.keys(ctx).slice(0, STOCK_CFG.contextoMax);
+    }
+    var trozos = [];
+    for (var i = 0; i < cambios.length; i += STOCK_CFG.previewTanda[canal]) trozos.push(cambios.slice(i, i + STOCK_CFG.previewTanda[canal]));
+    var filas = [];
+    function sig(k) {
+      if (k >= trozos.length) return Promise.resolve();
+      var body = { accion: "preview", cambios: trozos[k] };
+      if (canal === "ml") body.contexto = stk.rev.contexto;
+      return stockPedir(canal, body, STOCK_CFG.timeout.preview, function (n, ms) { srSetEstado("El servidor tardó en responder; reintento " + n + " en " + Math.round(ms / 1000) + " s…"); })
+        .then(function (d) { filas = filas.concat(d.filas || []); return sig(k + 1); });
+    }
+    var rev = stk.rev;
+    sig(0).then(function () {
+      if (stk.rev !== rev) return;
+      rev.filas = filas;
+      rev.fase = "preview";
+      srSetEstado("");
+      // la revisión trae el stock en vivo: se refleja en la planilla
+      filas.forEach(function (f) {
+        var r = s.porClave[srClave(canal, f)];
+        if (!r) return;
+        if (canal === "ml" && f.stock_antes != null) { r.stock = f.stock_antes; if (f.status) r.status = f.status; if (f.sub_status) r.sub_status = f.sub_status; r.vivo_at = new Date().toISOString(); }
+        if (canal === "tn" && f.estado !== "NO_ENCONTRADA" && f.estado !== "INVALIDO") { r.stock = f.stock_antes; r.infinito = !!f.antes_infinito; }
+        stPintarFila(canal, r);
+      });
+      srRender();
+    }).catch(function (e) {
+      if (stk.rev !== rev) return;
+      rev.fase = "error";
+      srSetEstado("No se pudo revisar: " + e.message, "err");
+      srRender();
+    });
+  }
+  function srSetEstado(txt, tipo) {
+    var el = document.getElementById("srEstado");
+    el.textContent = txt || "";
+    el.className = "estado" + (tipo ? " " + tipo : "");
+  }
+  function srCuenta(fn) { return (stk.rev ? stk.rev.filas : []).filter(fn).length; }
+  function srEstadoDe(f) { return stk.rev && stk.rev.resultados && stk.rev.resultados[srClave(stk.rev.canal, f)] ? stk.rev.resultados[srClave(stk.rev.canal, f)] : null; }
+  function srRenderKpis() {
+    var rev = stk.rev, el = document.getElementById("srKpis");
+    if (!rev || rev.fase === "revisando") { el.innerHTML = ""; return; }
+    var k = rev.filtro, html = "";
+    var kp = function (help, label, n, clave, clase) { return stKpi(help, label, stFmtNum(n), { kpi: clave, activo: k === clave, clase: clase }); };
+    if (rev.resultados) {
+      var res = function (e) { return srCuenta(function (f) { var l = srEstadoDe(f); return l && l.estado === e; }); };
+      html = kp("Cambios que Mercado Libre / Tienda Nube aceptó y que la app verificó leyendo de nuevo en vivo. Quedan en el historial de stock.", "Aplicados", res("APLICADO"), "r:APLICADO") +
+        kp("El cambio se mandó y lo aceptaron, pero al releer todavía se ve el stock anterior (a veces tarda en reflejarse). Revisalas en unos minutos.", "Sin confirmar", res("SIN_CONFIRMAR"), "r:SIN_CONFIRMAR") +
+        kp("Cambios que no se pudieron hacer (el detalle está en la fila). Quedan cargados en la planilla para volver a intentar.", "Con error", res("ERROR"), "r:ERROR") +
+        kp("Al momento de aplicar ya tenían ese stock: no se tocaron.", "Sin cambios", res("SIN_CAMBIOS"), "r:SIN_CAMBIOS");
+    } else {
+      html = kp("Filas que van a cambiar al confirmar: el stock actual (leído en vivo) es distinto del nuevo.", "A cambiar", srCuenta(function (f) { return f.estado === "OK"; }), "OK") +
+        kp("Ya tienen ese stock: no se tocan.", "Sin cambios", srCuenta(function (f) { return f.estado === "SIN_CAMBIOS"; }), "SIN_CAMBIOS");
+      if (rev.canal === "ml") {
+        html += kp("Publicaciones en Full, finalizadas o en revisión de ML: Mercado Libre no deja cambiarles el stock. No se tocan.", "No se pueden cambiar", srCuenta(function (f) { return f.estado === "NO_EDITABLE"; }), "NO_EDITABLE") +
+          kp("Filas con algún problema (número inválido, publicación que ya no existe, o dos publicaciones que comparten stock con números distintos). No se tocan: corregilas en la planilla.", "Con problema", srCuenta(function (f) { return ["INVALIDO", "ERROR", "NO_ENCONTRADA"].indexOf(f.estado) >= 0; }), "problema") +
+          kp("Publicaciones activas que van a stock 0: Mercado Libre las pausa solas (vuelven a activarse cuando les cargás stock).", "Se pausan", srCuenta(function (f) { return f.estado === "OK" && f.stock_nuevo === 0 && f.status === "active"; }), "pausa") +
+          kp("Comparten el stock con otra publicación (mismo producto en ML): el cambio se ve también en esa otra. El detalle dice con cuál.", "Comparten stock", srCuenta(function (f) { return f.estado === "OK" && f.comparte_con && f.comparte_con.length; }), "comparte");
+      } else {
+        html += kp("Filas con algún problema (número inválido o variante que ya no existe). No se tocan.", "Con problema", srCuenta(function (f) { return ["INVALIDO", "NO_ENCONTRADA"].indexOf(f.estado) >= 0; }), "problema") +
+          kp("Variantes que van a quedar con stock 0: la tienda las muestra sin stock y no se pueden comprar.", "A 0", srCuenta(function (f) { return f.estado === "OK" && !f.nuevo_infinito && f.stock_nuevo === 0; }), "cero") +
+          kp("Variantes que pasan a stock infinito (∞): siempre se pueden comprar.", "A infinito", srCuenta(function (f) { return f.estado === "OK" && f.nuevo_infinito; }), "inf");
+      }
+      html += kp("Filas a cambiar que tienen algún aviso para leer antes de confirmar (pausa, reactivación, baja muy grande, producto no publicado…).", "Con avisos", srCuenta(function (f) { return f.estado === "OK" && f.avisos; }), "avisos");
+    }
+    el.innerHTML = html;
+  }
+  function srPasa(f) {
+    var k = stk.rev.filtro;
+    if (!k) return true;
+    if (k.indexOf("r:") === 0) { var l = srEstadoDe(f); return !!l && l.estado === k.slice(2); }
+    if (k === "problema") return ["INVALIDO", "ERROR", "NO_ENCONTRADA"].indexOf(f.estado) >= 0;
+    if (k === "pausa") return f.estado === "OK" && f.stock_nuevo === 0 && f.status === "active";
+    if (k === "comparte") return f.estado === "OK" && f.comparte_con && f.comparte_con.length;
+    if (k === "cero") return f.estado === "OK" && !f.nuevo_infinito && f.stock_nuevo === 0;
+    if (k === "inf") return f.estado === "OK" && f.nuevo_infinito;
+    if (k === "avisos") return f.estado === "OK" && !!f.avisos;
+    return f.estado === k;
+  }
+  function srStock(n, inf) { return inf ? "∞" : n == null ? "—" : stFmtNum(n); }
+  function srRender() {
+    var rev = stk.rev;
+    if (!rev) return;
+    srRenderKpis();
+    var tabla = document.getElementById("srTabla");
+    var esML = rev.canal === "ml";
+    var orden = { OK: 0, INVALIDO: 1, ERROR: 1, NO_ENCONTRADA: 1, NO_EDITABLE: 2, SIN_CAMBIOS: 3 };
+    var filas = rev.filas.filter(srPasa).slice().sort(function (a, b) { return (orden[a.estado] || 0) - (orden[b.estado] || 0) || String(a.sku || "").localeCompare(String(b.sku || ""), "es", { numeric: true }); });
+    var cab = "<thead><tr><th>SKU</th><th>" + (esML ? "Publicación" : "Producto") + '</th><th class="num">Stock actual → nuevo</th><th class="num">Dif.</th><th>Qué pasa</th></tr></thead>';
+    var cuerpo = rev.fase === "revisando" ? '<tr><td colspan="5" class="st-vacio">Leyendo en vivo…</td></tr>'
+      : !filas.length ? '<tr><td colspan="5" class="st-vacio">' + (rev.filas.length ? "Ninguna fila con este filtro." : "Sin filas.") + "</td></tr>"
+      : filas.map(function (f) {
+        var l = srEstadoDe(f);
+        var est = l ? l.estado : f.estado, info = STOCK_RES[est] || [est, ""];
+        var antes = l && l.stock_antes !== undefined ? srStock(l.stock_antes, l.antes_infinito) : srStock(f.stock_antes, f.antes_infinito);
+        var nuevo = srStock(f.stock_nuevo, f.nuevo_infinito);
+        var quedo = l && (l.estado === "APLICADO" || l.estado === "SIN_CONFIRMAR") ? ' <span class="st-flecha-stock">· quedó</span> <b>' + srStock(l.stock_despues, l.despues_infinito) + "</b>" : "";
+        var d = !f.nuevo_infinito && !f.antes_infinito && f.stock_antes != null && f.stock_nuevo != null ? f.stock_nuevo - f.stock_antes : null;
+        var detalle = (l && l.detalle) || f.detalle;
+        var avisos = (l && l.avisos) || f.avisos;
+        var pub = esML ? stLinkMla(f.item_id) + (f.variation_id ? ' <span class="st-chip">' + escapeHtml(f.variacion || "var. " + f.variation_id) + "</span>" : "") + (f.es_full ? ' <span class="st-chip full">Full</span>' : "") +
+          '<div class="hp-tit">' + escapeHtml(String(f.titulo || "").slice(0, 90)) + "</div>"
+          : '<div class="st-tit">' + escapeHtml(f.titulo || "") + "</div>" + (f.publicado === false ? ' <span class="st-chip alerta">No publicado</span>' : "");
+        return "<tr>" +
+          '<td data-l="SKU"><span class="st-sku">' + escapeHtml(f.sku || "—") + "</span></td>" +
+          '<td data-l="' + (esML ? "Publicación" : "Producto") + '">' + pub + "</td>" +
+          '<td class="num" data-l="Stock">' + antes + ' <span class="st-flecha-stock">→</span> <b>' + nuevo + "</b>" + quedo + "</td>" +
+          '<td class="num" data-l="Dif.">' + stDeltaHtml(d) + "</td>" +
+          '<td data-l="Qué pasa"><span class="st-chip ' + info[1] + '">' + escapeHtml(info[0]) + "</span>" +
+            (detalle ? '<div class="' + (est === "SIN_CAMBIOS" || est === "NO_EDITABLE" ? "hp-dim" : "st-detalle") + '">' + escapeHtml(detalle) + "</div>" : "") +
+            (avisos ? '<div class="st-aviso">⚠️ ' + escapeHtml(avisos) + "</div>" : "") + "</td></tr>";
+      }).join("");
+    tabla.innerHTML = cab + "<tbody>" + cuerpo + "</tbody>";
+    document.getElementById("srContador").textContent = rev.filas.length ? filas.length + " de " + rev.filas.length + " filas" : "";
+    var ok = srCuenta(function (f) { return f.estado === "OK"; });
+    var btn = document.getElementById("btnSrAplicar"), canc = document.getElementById("btnSrCancelar");
+    var puede = stk[rev.canal].puedeEditar;
+    if (rev.fase === "hecho" || rev.fase === "error") {
+      btn.classList.add("oculto"); canc.textContent = "Cerrar";
+    } else {
+      btn.classList.remove("oculto");
+      canc.textContent = rev.fase === "aplicando" ? "Cerrar (sigue aplicando)" : "Cancelar";
+      btn.disabled = rev.fase !== "preview" || !ok || !puede;
+      btn.textContent = !puede ? "Tu usuario no puede aplicar" : rev.fase === "revisando" ? "Leyendo en vivo…" : rev.fase === "aplicando" ? "Aplicando…"
+        : ok ? "✅ Confirmar y aplicar " + stFmtNum(ok) + (ok === 1 ? " cambio" : " cambios") : "No hay nada para cambiar";
+    }
+  }
+  /** Tandas para "aplicar": las filas que comparten stock en ML van juntas (se escribe una sola vez). */
+  function srTandas(canal, filas) {
+    var grupos = {}, ordenG = [];
+    filas.forEach(function (f) {
+      var g = canal === "ml" && f.up ? "up:" + f.up : "k:" + srClave(canal, f);
+      if (!grupos[g]) { grupos[g] = []; ordenG.push(g); }
+      grupos[g].push(f);
+    });
+    var max = STOCK_CFG.tanda[canal], tandas = [], actual = [];
+    ordenG.forEach(function (g) {
+      var grupo = grupos[g];
+      if (actual.length && actual.length + grupo.length > max) { tandas.push(actual); actual = []; }
+      while (grupo.length > max) { tandas.push(grupo.slice(0, max)); grupo = grupo.slice(max); }
+      actual = actual.concat(grupo);
+    });
+    if (actual.length) tandas.push(actual);
+    return tandas;
+  }
+  function srConfirmar() {
+    var rev = stk.rev;
+    if (!rev || rev.fase !== "preview") return;
+    var ok = rev.filas.filter(function (f) { return f.estado === "OK"; });
+    if (!ok.length) return;
+    var go = function () { srAplicar(ok); };
+    if (ok.length >= STOCK_CFG.confirmarDesde) {
+      pedirConfirmacion("Vas a cambiar el stock de " + ok.length + (rev.canal === "ml" ? " publicaciones en Mercado Libre." : " variantes en Tienda Nube.") + " Se aplica en tandas y queda en el historial.", go, { titulo: "¿Confirmás " + ok.length + " cambios de stock?", si: "Sí, aplicar" });
+    } else go();
+  }
+  function srAplicar(filasOk) {
+    var rev = stk.rev, canal = rev.canal, s = stk[canal];
+    rev.fase = "aplicando"; rev.resultados = rev.resultados || {}; rev.filtro = null;
+    rev.total = filasOk.length; rev.hechos = 0;
+    var tandas = srTandas(canal, filasOk);
+    var prog = document.getElementById("srProgreso");
+    prog.classList.remove("oculto");
+    var fallasHist = 0;
+    function progreso(txt) {
+      document.getElementById("srProgresoTxt").textContent = txt || ("Aplicando " + rev.hechos + " de " + rev.total + "…");
+      document.getElementById("srBarra").style.width = (rev.total ? Math.round(rev.hechos / rev.total * 100) : 0) + "%";
+    }
+    progreso();
+    srRender();
+    function sig(i) {
+      if (i >= tandas.length) return Promise.resolve();
+      var cambios = tandas[i].map(function (f) {
+        return canal === "ml" ? { item_id: f.item_id, variation_id: f.variation_id, sku: f.sku, titulo: f.titulo, stock: f.stock_nuevo }
+          : { product_id: f.product_id, variant_id: f.variant_id, sku: f.sku, titulo: f.titulo, stock: f.nuevo_infinito ? null : f.stock_nuevo, infinito: !!f.nuevo_infinito };
+      });
+      return stockPedir(canal, { accion: "aplicar", lote: rev.lote, cambios: cambios }, STOCK_CFG.timeout.tanda, function (n, ms) { progreso("El servidor tardó en responder; reintento " + n + " en " + Math.round(ms / 1000) + " s…"); })
+        .then(function (d) {
+          (d.log || []).forEach(function (l) { rev.resultados[srClave(canal, l)] = l; srAPlanilla(canal, l); });
+          if (d.historial && d.historial.fallas) fallasHist += d.historial.fallas;
+          rev.hechos += tandas[i].length;
+          progreso();
+          srRender();
+          return sig(i + 1);
+        });
+    }
+    sig(0).then(function () {
+      rev.fase = "hecho";
+      var n = function (e) { return Object.keys(rev.resultados).filter(function (k) { return rev.resultados[k].estado === e; }).length; };
+      progreso("Listo: " + n("APLICADO") + " aplicados" + (n("SIN_CONFIRMAR") ? ", " + n("SIN_CONFIRMAR") + " sin confirmar" : "") + (n("ERROR") ? ", " + n("ERROR") + " con error" : "") + ".");
+      srSetEstado(fallasHist ? "⚠️ " + fallasHist + " cambios no quedaron guardados en el historial (el stock sí se cambió). Bajá el CSV para tener el registro." : (n("ERROR") ? "Las filas con error siguen cargadas en la planilla para volver a intentar." : ""), fallasHist || n("ERROR") ? "err" : "ok");
+      mostrarToast("Stock " + STOCK_NOMBRE[canal] + ": " + n("APLICADO") + " aplicados" + (n("ERROR") ? ", " + n("ERROR") + " con error" : "") + ".", 6000);
+    }).catch(function (e) {
+      rev.fase = "error";
+      progreso("Se cortó en " + rev.hechos + " de " + rev.total + ".");
+      srSetEstado("No se pudo terminar: " + e.message + ". Lo que no se aplicó sigue cargado en la planilla: volvé a tocar \"Revisar cambios\".", "err");
+    }).then(function () {
+      srRender();
+      s.vistaCache = null;
+      stRender(canal, true);
+      if (canal === "ml") {   // relee lo tocado y lo que comparte stock con eso
+        var items = {};
+        filasOk.forEach(function (f) { items[f.item_id] = true; });
+        (rev.contexto || []).forEach(function (id) { items[id] = true; });
+        stLeerVivo(canal, Object.keys(items).slice(0, STOCK_CFG.vivoTanda * 2), true);
+      }
+    });
+  }
+  /** El resultado de cada cambio vuelve a la planilla: aplicado = stock nuevo y se limpia; error = queda cargado. */
+  function srAPlanilla(canal, l) {
+    var s = stk[canal], r = s.porClave[srClave(canal, l)];
+    if (!r) return;
+    var ahora = new Date().toISOString();
+    if (l.estado === "APLICADO" || l.estado === "SIN_CONFIRMAR" || l.estado === "SIN_CAMBIOS") {
+      if (l.stock_despues !== undefined && l.estado !== "SIN_CONFIRMAR") { r.stock = l.stock_despues; if (canal === "tn") r.infinito = !!l.despues_infinito; }
+      if (l.status_despues) { r.status = l.status_despues; r.sub_status = l.status_despues === "paused" ? ["out_of_stock"] : []; }
+      if (canal === "ml" && l.estado === "APLICADO") r.vivo_at = ahora;
+      r.nuevo = null; r.origen = null;
+    }
+    r.resultado = { estado: l.estado, detalle: l.estado === "APLICADO" ? "a las " + stHora(ahora) : (l.detalle || null), at: ahora };
+    stPintarFila(canal, r);
+    var tabla = stEl(canal, "Tabla"), tr = tabla && tabla.querySelector('tr[data-clave="' + cssEscape(r.clave) + '"]');
+    if (tr && l.estado === "APLICADO") { tr.classList.remove("st-flash"); void tr.offsetWidth; tr.classList.add("st-flash"); }
+  }
+  function srCerrar() {
+    if (stk.rev && stk.rev.fase === "aplicando") mostrarToast("Sigue aplicando en segundo plano: el resultado se ve en la columna \"Último resultado\".", 6000);
+    elSr.classList.add("oculto");
+  }
+  function srCsv() {
+    var rev = stk.rev;
+    if (!rev || !rev.filas.length) { mostrarAviso("No hay nada para exportar todavía."); return; }
+    var esML = rev.canal === "ml";
+    stCsv("stock_" + rev.canal + "_" + (rev.resultados ? "resultado" : "revision") + "_" + new Date().toISOString().slice(0, 10) + ".csv",
+      ["sku", esML ? "publicacion" : "producto_variante", "variacion", "titulo", "stock_antes", "stock_nuevo", "stock_quedo", "estado", "detalle", "avisos", esML ? "comparte_con" : "publicado"],
+      rev.filas.map(function (f) {
+        var l = srEstadoDe(f) || {};
+        return [f.sku, esML ? f.item_id : f.product_id + "/" + f.variant_id, esML ? (f.variacion || f.variation_id || "") : "", f.titulo,
+          srStock(f.stock_antes, f.antes_infinito), srStock(f.stock_nuevo, f.nuevo_infinito), l.stock_despues !== undefined ? srStock(l.stock_despues, l.despues_infinito) : "",
+          (STOCK_RES[l.estado || f.estado] || [l.estado || f.estado])[0], l.detalle || f.detalle || "", l.avisos || f.avisos || "", esML ? (f.comparte_con || []).join(" ") : (f.publicado === false ? "no" : "si")];
+      }));
+  }
+  document.getElementById("btnSrAplicar").addEventListener("click", srConfirmar);
+  document.getElementById("btnSrCancelar").addEventListener("click", srCerrar);
+  document.getElementById("btnSrCerrarX").addEventListener("click", srCerrar);
+  document.getElementById("btnSrCsv").addEventListener("click", srCsv);
+  document.getElementById("srKpis").addEventListener("click", function (e) {
+    var kp = e.target.closest ? e.target.closest("[data-st-kpi]") : null;
+    if (!kp || (e.target.closest && e.target.closest(".kpi-help")) || !stk.rev) return;
+    var k = kp.getAttribute("data-st-kpi");
+    stk.rev.filtro = stk.rev.filtro === k ? null : k;
+    srRender();
+  });
+
+  // ---------- HISTORIAL DE STOCK (modal compartido) ----------
+  var elSh = document.getElementById("modalStockHistorial");
+  var SH_ESTADOS = ["APLICADO", "SIN_CONFIRMAR", "ERROR", "SIN_CAMBIOS"];
+  function shDia(ms) { return new Date(ms - 3 * 3600000).toISOString().slice(0, 10); }
+  function shRango(dias) {
+    var hoy = shDia(Date.now());
+    document.getElementById("shHasta").value = hoy;
+    document.getElementById("shDesde").value = shDia(Date.now() - (dias - 1) * 86400000);
+    document.querySelectorAll("#shRapidos [data-sh-dias]").forEach(function (b) { b.classList.toggle("activo", Number(b.getAttribute("data-sh-dias")) === dias); });
+  }
+  function shAbrir(canal) {
+    stk.hist = { canal: canal, filas: [], total: 0, datos: null, estado: null, pedido: 0, cargando: false, timer: null };
+    document.getElementById("shTitulo").textContent = "🕘 Historial de stock — " + STOCK_NOMBRE[canal];
+    document.getElementById("shIntro").textContent = "Cada cambio de stock aplicado desde esta pestaña: cuándo, quién, la publicación, el stock antes → pedido → lo que quedó y el resultado. Registra desde que se publicó esta versión (04/12/2026).";
+    document.getElementById("shBuscar").value = "";
+    document.getElementById("shUsuario").innerHTML = '<option value="">Todos</option>';
+    shRango(30);
+    elSh.classList.remove("oculto");
+    shBuscar(true);
+  }
+  function shSetEstado(txt, tipo) { var el = document.getElementById("shEstado"); el.textContent = txt || ""; el.className = "estado" + (tipo ? " " + tipo : ""); }
+  function shBuscar(desdeCero) {
+    var h = stk.hist;
+    if (!h) return;
+    var desde = document.getElementById("shDesde").value, hasta = document.getElementById("shHasta").value;
+    if (!desde || !hasta) { shSetEstado("Elegí las dos fechas.", "err"); return; }
+    if (desde > hasta) { shSetEstado("La fecha \"desde\" no puede ser posterior a \"hasta\".", "err"); return; }
+    var nro = ++h.pedido;
+    if (desdeCero) { h.filas = []; h.total = 0; }
+    h.cargando = true;
+    shSetEstado(desdeCero ? "Buscando…" : "Cargando más…");
+    shRender();
+    stockPedir(h.canal, { accion: "historial", desde: desde, hasta: hasta, q: document.getElementById("shBuscar").value.trim().slice(0, 120), usuario: document.getElementById("shUsuario").value || null,
+      estado: h.estado, limite: STOCK_CFG.histPorPagina, offset: desdeCero ? 0 : h.filas.length }, STOCK_CFG.timeout.historial)
+      .then(function (d) {
+        if (!stk.hist || nro !== h.pedido) return;
+        h.cargando = false; h.datos = d; h.total = Number(d.total) || 0;
+        h.filas = h.filas.concat(Array.isArray(d.filas) ? d.filas : []);
+        var sel = document.getElementById("shUsuario"), actual = sel.value;
+        var us = (Array.isArray(d.usuarios) ? d.usuarios : []).slice();
+        if (actual && us.indexOf(actual) < 0) us.push(actual);
+        sel.innerHTML = '<option value="">Todos</option>' + us.map(function (u) { return '<option value="' + escapeHtml(u) + '"' + (u === actual ? " selected" : "") + ">" + escapeHtml(hpQuien(u)) + "</option>"; }).join("");
+        shSetEstado("");
+        shRender();
+      })
+      .catch(function (e) {
+        if (!stk.hist || nro !== h.pedido) return;
+        h.cargando = false;
+        shSetEstado("No se pudo leer el historial: " + e.message, "err");
+        shRender();
+      });
+  }
+  function shStock(n, inf) { return inf ? "∞" : n == null ? "—" : stFmtNum(n); }
+  function shRender() {
+    var h = stk.hist;
+    if (!h) return;
+    var c = (h.datos && h.datos.conteos) || {};
+    document.getElementById("shKpis").innerHTML = h.datos ?
+      stKpi("Cambios aplicados y verificados en el rango (clic: solo esos).", "Aplicados", stFmtNum(c.APLICADO || 0), { kpi: "APLICADO", activo: h.estado === "APLICADO" }) +
+      stKpi("Se mandaron y los aceptaron, pero al releer todavía se veía el stock anterior. Conviene revisarlos.", "Sin confirmar", stFmtNum(c.SIN_CONFIRMAR || 0), { kpi: "SIN_CONFIRMAR", activo: h.estado === "SIN_CONFIRMAR" }) +
+      stKpi("Cambios que no se pudieron hacer; el motivo está en la fila.", "Con error", stFmtNum(c.ERROR || 0), { kpi: "ERROR", activo: h.estado === "ERROR" }) +
+      stKpi("Al aplicar ya tenían ese stock: no se tocaron.", "Sin cambios", stFmtNum(c.SIN_CAMBIOS || 0), { kpi: "SIN_CAMBIOS", activo: h.estado === "SIN_CAMBIOS" }) +
+      stKpi("Publicaciones (o variantes) distintas en lo filtrado.", h.canal === "ml" ? "Publicaciones" : "Variantes", stFmtNum(h.datos.publicaciones || 0)) +
+      stKpi("Veces que alguien confirmó cambios de stock (cada \"Confirmar y aplicar\" es una aplicación, con varias filas).", "Aplicaciones", stFmtNum(h.datos.aplicaciones || 0)) : "";
+    var body = document.getElementById("shBody");
+    if (!h.filas.length) body.innerHTML = '<tr><td colspan="5" class="hp-vacio">' + (h.cargando ? "Buscando…" : "No hay cambios de stock con estos filtros.") + "</td></tr>";
+    else body.innerHTML = h.filas.map(function (f) {
+      var info = STOCK_RES[f.estado] || [f.estado, ""];
+      var pub = h.canal === "ml" ? stLinkMla(f.item_id) + (f.variation_id ? ' <span class="st-chip">var. ' + escapeHtml(f.variation_id) + "</span>" : "") : '<span class="hp-dim">' + escapeHtml(f.item_id) + "</span>";
+      return '<tr class="hp-fila' + (f.estado === "ERROR" ? " hp-error" : "") + '">' +
+        '<td class="hp-fecha" data-l="Fecha">' + escapeHtml(fechaCorta(f.creado_at)) + "<small>" + escapeHtml(stHora(f.creado_at)) + "</small></td>" +
+        '<td data-l="Publicación"><span class="hp-sku">' + escapeHtml(f.sku || "—") + "</span> " + pub + '<div class="hp-tit">' + escapeHtml(String(f.titulo || "").slice(0, 90)) + "</div></td>" +
+        '<td class="num" data-l="Stock">' + shStock(f.stock_antes, f.antes_infinito) + ' <span class="st-flecha-stock">→</span> ' + shStock(f.stock_pedido, f.pedido_infinito) + ' <span class="st-flecha-stock">→</span> <b>' + (f.estado === "ERROR" ? "—" : shStock(f.stock_despues, f.despues_infinito)) + "</b></td>" +
+        '<td data-l="Resultado"><span class="st-chip ' + info[1] + '">' + escapeHtml(info[0]) + "</span>" +
+          (f.detalle ? '<div class="' + (f.estado === "ERROR" ? "hp-detalle" : "hp-aviso") + '">' + escapeHtml(f.detalle) + "</div>" : "") +
+          (f.avisos ? '<div class="hp-aviso">⚠️ ' + escapeHtml(f.avisos) + "</div>" : "") +
+          (f.metodo === "compartido" && f.compartido_con ? '<div class="hp-aviso">Cambió junto con ' + escapeHtml(f.compartido_con) + " (comparten stock)</div>" : "") + "</td>" +
+        '<td class="hp-quien" data-l="Quién">' + escapeHtml(hpQuien(f.usuario)) + "</td></tr>";
+    }).join("");
+    document.getElementById("shContador").textContent = h.total ? "Mostrando " + h.filas.length + " de " + h.total : "";
+    var mas = document.getElementById("btnShMas");
+    mas.classList.toggle("oculto", !(h.filas.length < h.total));
+    mas.disabled = h.cargando;
+  }
+  function shCsv() {
+    var h = stk.hist;
+    if (!h || !h.filas.length) { mostrarAviso("No hay filas para exportar."); return; }
+    stCsv("historial_stock_" + h.canal + "_" + new Date().toISOString().slice(0, 10) + ".csv",
+      ["fecha", "quien", "sku", "publicacion", "variacion", "titulo", "stock_antes", "stock_pedido", "stock_quedo", "estado", "detalle", "avisos", "metodo", "aplicacion"],
+      h.filas.map(function (f) {
+        return [f.creado_at, hpQuien(f.usuario), f.sku, f.item_id, f.variation_id || "", f.titulo, shStock(f.stock_antes, f.antes_infinito), shStock(f.stock_pedido, f.pedido_infinito),
+          shStock(f.stock_despues, f.despues_infinito), (STOCK_RES[f.estado] || [f.estado])[0], f.detalle || "", f.avisos || "", f.metodo || "", f.lote || ""];
+      }));
+  }
+  function shCerrar() { elSh.classList.add("oculto"); stk.hist = null; }
+  document.getElementById("btnShCerrar").addEventListener("click", shCerrar);
+  document.getElementById("btnShCerrarX").addEventListener("click", shCerrar);
+  document.getElementById("btnShRecargar").addEventListener("click", function () { shBuscar(true); });
+  document.getElementById("btnShMas").addEventListener("click", function () { shBuscar(false); });
+  document.getElementById("btnShCsv").addEventListener("click", shCsv);
+  document.getElementById("shRapidos").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-sh-dias]") : null;
+    if (!b) return;
+    shRango(Number(b.getAttribute("data-sh-dias")));
+    shBuscar(true);
+  });
+  ["shDesde", "shHasta", "shUsuario"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", function () {
+      document.querySelectorAll("#shRapidos [data-sh-dias]").forEach(function (b) { b.classList.remove("activo"); });
+      shBuscar(true);
+    });
+  });
+  document.getElementById("shBuscar").addEventListener("input", function () {
+    var h = stk.hist;
+    if (!h) return;
+    if (h.timer) clearTimeout(h.timer);
+    h.timer = setTimeout(function () { h.timer = null; shBuscar(true); }, 500);
+  });
+  document.getElementById("shKpis").addEventListener("click", function (e) {
+    var kp = e.target.closest ? e.target.closest("[data-st-kpi]") : null;
+    if (!kp || (e.target.closest && e.target.closest(".kpi-help")) || !stk.hist) return;
+    var k = kp.getAttribute("data-st-kpi");
+    if (SH_ESTADOS.indexOf(k) < 0) return;
+    stk.hist.estado = stk.hist.estado === k ? null : k;
+    shBuscar(true);
+  });
+  document.addEventListener("keydown", function (e) {   // en captura: corre antes que el Escape de avisos/preguntas
+    if (e.key !== "Escape") return;
+    if (!document.getElementById("modalPregunta").classList.contains("oculto") || !document.getElementById("modalAviso").classList.contains("oculto")) return;
+    if (!elSh.classList.contains("oculto")) shCerrar();
+    else if (!elSr.classList.contains("oculto")) srCerrar();
+  }, true);
+
+  // ---------- ARRANQUE ----------
+  // Pestañas que solo ve Gerencia: un usuario que no es admin (ej. el del sector Stock) entra directo a "📦 Stock ML".
+  var VISTAS_SOLO_GERENCIA = ["promos", "precios", "tn"];
+  function stockIniciar() {
+    if (stk.iniciado) return;
+    stk.iniciado = true;
+    ["ml", "tn"].forEach(function (c) { stPrefs(c, false); stCablear(c); });
+    stockPedir("ml", { accion: "estado" }, STOCK_CFG.timeout.estado).then(function (d) {
+      stk.ml.info = stk.ml.info || d;
+      stk.ml.puedeEditar = d.puede_editar_stock === true;
+      if (d.es_admin === false) {
+        VISTAS_SOLO_GERENCIA.forEach(function (k) { if (VISTAS[k]) document.getElementById(VISTAS[k].tab).classList.add("oculto"); });
+        if (VISTAS_SOLO_GERENCIA.indexOf(vistaActual) >= 0) mostrarVista("stockml");
+      }
+    }).catch(function () { /* si falla, la pestaña lo muestra al entrar */ });
+  }
+  function stockAlEntrar(canal) {
+    stockIniciar();
+    var s = stk[canal];
+    if (!s.cargado && !s.cargando) { stRender(canal); stCargar(canal); }
+    else if (canal === "ml") stVivoAutomatico(canal);
+  }
 })();
 </script>
 </body>
