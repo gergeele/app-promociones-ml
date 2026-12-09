@@ -888,6 +888,20 @@
       table.st-rev-tabla td.num,table.sh-tabla td.num{text-align:left;}
       table.st-rev-tabla td[data-l]::before,table.sh-tabla td[data-l]::before{content:attr(data-l) ": ";color:var(--text-dim);font-size:0.7rem;font-weight:600;}
     }
+    /* ============================================================
+       BARRA DE PESTAÑAS (v2026-12-09.1): nunca esconde pestañas.
+       Si no entran en una fila, bajan a la siguiente (antes quedaban ocultas con scroll lateral).
+       Tickets y Notificaciones son herramientas de la app: van juntas, a la derecha (.tabs-util).
+       Mobile (≤ 600 px): grilla de 2 columnas, todas a la vista.
+       Para sumar una pestaña nueva: agregar el botón en <nav class="tabs-nav"> (antes de .tabs-util) y su entrada en VISTAS.
+       ============================================================ */
+    .tabs-nav{flex-wrap:wrap;overflow:visible;row-gap:2px;align-items:flex-end;}
+    .tabs-util{display:flex;gap:4px;margin-left:auto;}
+    @media (max-width:600px){
+      .tabs-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px;}
+      .tabs-util{display:contents;}
+      .tab-btn{padding:9px 8px;font-size:0.85rem;text-align:left;white-space:normal;}
+    }
   </style>
 
   <nav class="tabs-nav">
@@ -896,8 +910,10 @@
     <button class="tab-btn" id="tabTiendaNube">🛍️ Precios Tienda Nube</button>
     <button class="tab-btn" id="tabStockML">📦 Stock ML</button>
     <button class="tab-btn" id="tabStockTN">📦 Stock Tienda Nube</button>
-    <button class="tab-btn" id="tabTickets">🎫 Tickets</button>
-    <button class="tab-btn" id="tabNotif">🔔 Notificaciones <span class="notif-badge oculto" id="notifBadge">0</span></button>
+    <span class="tabs-util">
+      <button class="tab-btn" id="tabTickets">🎫 Tickets</button>
+      <button class="tab-btn" id="tabNotif">🔔 Notificaciones <span class="notif-badge oculto" id="notifBadge">0</span></button>
+    </span>
   </nav>
 
   <div id="vistaPromos">
@@ -1678,7 +1694,7 @@
     <h3>📦 Pestañas "Stock ML" y "Stock Tienda Nube" (desde el 04/12)</h3>
     <p>Sirven para ver y cambiar el <b>stock</b> en formato planilla. Son dos pestañas separadas: cambiar el stock en Mercado Libre <b>no toca</b> la tienda online ni al revés.</p>
     <p><b>De dónde salen los datos:</b> en <b>Stock ML</b>, la planilla arranca con el catálogo de publicaciones con SKU (el mismo que usa "Actualizar precios", se sincroniza solo todas las mañanas) y, cuando buscás, <b>lee en vivo</b> de Mercado Libre el stock de lo que ves (si son hasta 300 publicaciones; si son más, tocás "🔄 Leer en vivo"). El puntito verde = leído en vivo hace menos de 2 minutos; naranja = dato de la base. En <b>Stock Tienda Nube</b> se lee en vivo todo el catálogo de la tienda al abrir la pestaña (o con "🔄 Recargar").</p>
-    <p><b>Buscar:</b> escribí el SKU (o una parte) en "Buscar SKU"; podés poner varios separados por coma. "SKU exacto" busca el SKU completo. "Buscar también en…" suma el título, el MLA y la variación. Los filtros de Estado, Logística / Tipo de stock y Mostrar achican la lista. Las tarjetas de arriba también filtran al tocarlas; cada número tiene su "?".</p>
+    <p><b>Buscar:</b> escribí el SKU (o una parte) en "Buscar SKU"; podés poner varios separados por coma. "SKU exacto" busca el SKU completo. "Buscar también en…" suma el título, el MLA y la variación. Tocando el <b>MLA</b> (↗) se abre en otra pestaña la <b>edición de esa publicación</b> en Mercado Libre. Los filtros de Estado, Logística / Tipo de stock y Mostrar achican la lista. Las tarjetas de arriba también filtran al tocarlas; cada número tiene su "?".</p>
     <p><b>Ordenar y columnas:</b> clic en el título de una columna ordena por ella (primero de menor a mayor, otro clic de mayor a menor, otro clic la saca). Con <b>Shift + clic</b> sumás otro nivel (ej. SKU y después Stock actual). Desde el celular, o para armar varios niveles, usá <b>"⇅ Orden"</b>. Con <b>"☰ Columnas"</b> elegís qué columnas ver (Comparte stock, Precio y Dato vienen ocultas). Tu orden y tus columnas quedan guardados en este navegador.</p>
     <p><b>Cambiar el stock:</b> escribís el número en <b>"Stock nuevo"</b> (Enter o ↓ pasa a la fila de abajo; podés pegar una columna de Excel y se reparte hacia abajo). Con <b>"cargarlo en todas las publicaciones del mismo SKU"</b> prendido (viene prendido), el número se copia a <b>todas</b> las publicaciones y variaciones de ese SKU. Si en alguna <b>no</b> lo querés, tocá la <b>✕</b> de esa fila. Apagado, solo cambia la fila donde escribís. También podés seleccionar filas (casilla de la izquierda) y usar la barra: <b>Poner</b> un número, <b>Sumar</b> (o restar con signo -) al stock actual, <b>Agotar (0)</b>, <b>Reponer (9.999)</b> y, en Tienda Nube, <b>∞ Infinito</b>. Nada se aplica todavía: las filas cargadas quedan en naranja.</p>
     <p><b>Revisar y confirmar:</b> con <b>"🔍 Revisar cambios"</b> la app lee <b>en vivo</b> cada fila y te muestra stock actual → nuevo, qué no se puede cambiar y los avisos. Recién con <b>"✅ Confirmar y aplicar"</b> se cambia (en tandas de 10 en ML y 12 en la tienda). Después de cada cambio la app <b>vuelve a leer</b> el stock y lo compara: <b>Aplicado</b> = verificado; <b>Sin confirmar</b> = lo aceptaron pero todavía se ve el anterior (revisalo en unos minutos); <b>Con error</b> = no se pudo, el motivo está en la fila y el número queda cargado para reintentar. A partir de 50 cambios se pide una confirmación extra.</p>
@@ -1946,7 +1962,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-12-04.4";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-09.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -7706,8 +7722,12 @@
   // ---------- COLUMNAS (registro: para sumar una columna, agregala acá) ----------
   // k: clave · t: título · num: alineada a la derecha · fija: siempre visible · oculta: oculta por defecto
   // v(r): valor para ordenar (null va siempre al final) · h(r, canal): HTML de la celda · c(r): valor para el CSV
+  // v2026-12-09.1: el link del MLA abre la EDICIÓN de la publicación en Mercado Libre (no la ficha pública).
+  var ST_URL_EDITAR_ML = "https://www.mercadolibre.com.ar/publicaciones/{id}/modificar/gomni"; // {id} = MLA completo, ej. MLA1425721255
   function stLinkMla(id) {
-    return '<a class="st-mla" href="https://articulo.mercadolibre.com.ar/' + escapeHtml(String(id).replace(/^MLA/, "MLA-")) + '" target="_blank" rel="noopener" title="Abrir en Mercado Libre">' + escapeHtml(id) + " ↗</a>";
+    id = String(id || "");
+    if (!/^MLA\d+$/.test(id)) return escapeHtml(id || "—");
+    return '<a class="st-mla" href="' + escapeHtml(ST_URL_EDITAR_ML.replace("{id}", id)) + '" target="_blank" rel="noopener" title="Editar la publicación en Mercado Libre">' + escapeHtml(id) + " ↗</a>";
   }
   function stFmtNum(n) { return n == null || !isFinite(Number(n)) ? "—" : Number(n).toLocaleString("es-AR"); }
   function stStockHtml(n, infinito) {
