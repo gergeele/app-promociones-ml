@@ -1595,7 +1595,7 @@
     <div id="shEstado" class="estado" role="status" aria-live="polite"></div>
     <div class="caja-scroll modal">
       <table class="tabla-precios sh-tabla" id="shTabla">
-        <thead><tr><th>Fecha</th><th>Publicación</th><th class="num">Antes → pedido → quedó</th><th>Resultado</th><th>Quién</th></tr></thead>
+        <thead><tr><th>Fecha</th><th>Publicación</th><th>Cambio: antes → pedido → quedó</th><th>Resultado</th><th>Quién</th></tr></thead>
         <tbody id="shBody"></tbody>
       </table>
     </div>
@@ -1699,9 +1699,18 @@
     <p><b>Cambiar el stock:</b> escribís el número en <b>"Stock nuevo"</b> (Enter o ↓ pasa a la fila de abajo; podés pegar una columna de Excel y se reparte hacia abajo). Con <b>"cargarlo en todas las publicaciones del mismo SKU"</b> prendido (viene prendido), el número se copia a <b>todas</b> las publicaciones y variaciones de ese SKU. Si en alguna <b>no</b> lo querés, tocá la <b>✕</b> de esa fila. Apagado, solo cambia la fila donde escribís. También podés seleccionar filas (casilla de la izquierda) y usar la barra: <b>Poner</b> un número, <b>Sumar</b> (o restar con signo -) al stock actual, <b>Agotar (0)</b>, <b>Reponer (9.999)</b> y, en Tienda Nube, <b>∞ Infinito</b>. Nada se aplica todavía: las filas cargadas quedan en naranja.</p>
     <p><b>Revisar y confirmar:</b> con <b>"🔍 Revisar cambios"</b> la app lee <b>en vivo</b> cada fila y te muestra stock actual → nuevo, qué no se puede cambiar y los avisos. Recién con <b>"✅ Confirmar y aplicar"</b> se cambia (en tandas de 10 en ML y 12 en la tienda). Después de cada cambio la app <b>vuelve a leer</b> el stock y lo compara: <b>Aplicado</b> = verificado; <b>Sin confirmar</b> = lo aceptaron pero todavía se ve el anterior (revisalo en unos minutos); <b>Con error</b> = no se pudo, el motivo está en la fila y el número queda cargado para reintentar. A partir de 50 cambios se pide una confirmación extra.</p>
     <p><b>Lo que Mercado Libre no deja (y la app te avisa):</b> las publicaciones en <b>Full</b> no se pueden cambiar (el stock lo maneja ML; se repone mandando mercadería a Full): aparecen con el casillero gris y no se tocan aunque cargues el SKU. Las finalizadas o en revisión tampoco. Si una publicación activa queda con <b>stock 0, ML la pausa</b> sola, y si estaba pausada por falta de stock y le cargás stock, <b>ML la reactiva</b>; una pausada a mano sigue pausada. Algunas publicaciones <b>comparten el stock</b> en ML (mismo producto, por ejemplo la de catálogo y la tradicional; se ven con 🔗): si cambiás una, ML cambia la otra. Por eso, si cargás números distintos en dos que comparten stock, la revisión las marca con problema.</p>
+    <p><b>⏸️ Pausar y ▶️ Reactivar publicaciones (solo Stock ML, desde el 09/12):</b> tildá las filas con la casilla de la izquierda y tocá <b>"⏸️ Pausar"</b> o <b>"▶️ Reactivar"</b> en la barra de selección. Igual que con el stock, primero se abre la revisión: la app lee <b>en vivo</b> cada publicación y te muestra estado actual → nuevo, cuáles ya estaban así, cuáles no se pueden y los avisos. Recién con <b>"✅ Confirmar"</b> se cambia en Mercado Libre, y se verifica leyendo de nuevo. Para tener en cuenta:</p>
+    <ul>
+      <li>El estado es de la <b>publicación entera</b>: si tiene variaciones, se pausan (o reactivan) todas juntas. Si tildás dos variaciones de la misma publicación, cuenta como una.</li>
+      <li>Una publicación pausada <b>por falta de stock</b> se reactiva sola cuando le cargás stock. Si la pausás a mano, queda pausada <b>aunque le cargues stock</b>, hasta que la reactives.</li>
+      <li>Para <b>reactivar</b>, la publicación tiene que tener stock: si tiene 0, primero cargale stock (y si estaba pausada por falta de stock, se reactiva sola).</li>
+      <li>Las de <b>Full</b> se pueden pausar: pausadas no se venden, pero la mercadería sigue en el depósito de Mercado Libre.</li>
+      <li>Las finalizadas, en revisión de ML o inactivas no se pueden pausar ni reactivar.</li>
+      <li>Cada pausa y reactivación queda en el <b>"🕘 Historial de stock"</b> con quién, cuándo y estado antes → después.</li>
+    </ul>
     <p><b>Tienda Nube:</b> el stock puede ser un número o <b>∞</b> (infinito: la tienda no controla stock y siempre se puede comprar). Escribí "∞" o "inf" en la celda. Con stock 0 la variante se muestra sin stock.</p>
     <p><b>Quién puede:</b> todos los usuarios de la app <b>ven</b> el stock y el historial. <b>Cambiarlo</b> pueden Gerencia y el usuario del sector <b>Stock</b> (permiso "editar_stock"; lo controla el servidor, no esta página). Hoy el usuario Stock tiene acceso completo a la app, igual que Gerencia (salvo gestionar tickets). Si más adelante se suma un usuario que no sea de Gerencia, entra directo a "📦 Stock ML" y no ve las pestañas de promociones y precios.</p>
-    <p><b>"🕘 Historial de stock":</b> cada cambio aplicado queda guardado con fecha, quién, SKU, publicación, stock <b>antes → pedido → lo que quedó</b>, resultado y avisos. Se busca por SKU, MLA o título, por fechas y por quién; se baja a CSV. No se puede editar ni borrar desde la app. Arranca el 04/12/2026. <b>"⬇️ CSV de la vista"</b> baja la planilla filtrada con las columnas que estás viendo.</p>
+    <p><b>"🕘 Historial de stock":</b> cada cambio aplicado queda guardado con fecha, quién, SKU, publicación, stock <b>antes → pedido → lo que quedó</b> (o, en las pausas y reactivaciones, el estado antes → después), resultado y avisos. Se busca por SKU, MLA o título, por fechas y por quién; se baja a CSV. No se puede editar ni borrar desde la app. Arranca el 04/12/2026. <b>"⬇️ CSV de la vista"</b> baja la planilla filtrada con las columnas que estás viendo.</p>
     <h3>Pestaña "🎫 Tickets"</h3>
     <p>Es el buzón para reportar <b>errores, mejoras o consultas</b> de esta app. Completás tipo, prioridad, asunto y detalle, y lo enviás. Si dejás tildado "Adjuntar contexto técnico", el ticket se guarda con la app, la versión, el navegador, la pestaña en la que estabas y los últimos errores que aparecieron en la consola, así se puede reproducir el problema sin preguntarte nada. Todos los tickets de <b>todas las apps del negocio</b> (promociones, stock, dashboard, etc.) se guardan en un <b>único lugar</b> del backend (tabla <code>tickets</code> de Supabase), cada uno marcado con la app de origen. Abajo está el <b>embudo</b>: por defecto ves los abiertos de esta app, ordenados por prioridad y después por antigüedad; con "Alcance" podés ver los de todas las apps, y las tarjetas de arriba filtran por estado. Al abrir un ticket ves su <b>historial completo</b> (quién lo creó, cada cambio de estado o prioridad, comentarios y cierre): ese historial lo escribe la base de datos sola y no se puede editar ni borrar. Solo los usuarios con permiso de gestión pueden cambiar estado, prioridad y cerrar tickets (al resolver o rechazar hay que escribir la resolución); el resto puede crear y comentar. "Exportar lote para Claude" arma un markdown con todos los abiertos para resolverlos en tanda en una conversación.</p>
     <p><b>Capturas:</b> podés adjuntar hasta 3 capturas de pantalla por ticket (5 MB cada una), eligiendo el archivo o pegándola con Ctrl+V dentro del detalle. Se guardan en un espacio privado: solo las ven los usuarios habilitados de la app, al abrir el ticket (📎 en la lista indica que tiene capturas). En Gráfica Límite, la cuenta de <b>Gerencia</b> es la que gestiona (cambia estado, prioridad y escribe la resolución); Stock crea, comenta y sigue el estado y la respuesta de sus tickets.</p>
@@ -1962,7 +1971,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-12-09.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-09.2";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -7686,6 +7695,7 @@
      mismo SKU (se puede apagar, y cada una se puede sacar con ✕). Siempre "revisar y confirmar" antes de aplicar.
      Quién: ven todos los usuarios activos; cambian Gerencia y el usuario Stock (permiso editar_stock, lo controla el servidor).
      Backend: Edge Functions ml-stock y tn-stock (estado / catalogo / vivo / preview / aplicar / historial).
+     v2026-12-09.2: ⏸ Pausar / ▶ Reactivar publicaciones de ML (ml-stock v2: preview_estado / aplicar_estado).
      Estructura: CONFIG → columnas (registro) → estado → utilidades → servidor → carga → filtros/orden → render →
                  edición → revisar/aplicar → historial → arranque.
      PARA CRECER: una columna nueva = una entrada en STOCK_COLUMNAS; otro canal = otra clave en STOCK_URL/STOCK_COLUMNAS
@@ -7704,6 +7714,7 @@
     esperaTipeoMs: 650,
     previewTanda: { ml: 800, tn: 2000 },   // = máximos del servidor
     tanda: { ml: 10, tn: 12 },              // = máximos del servidor por "aplicar"
+    tandaEstado: 10,                        // ML: publicaciones por "aplicar_estado" (pausar / reactivar, v2026-12-09.2)
     contextoMax: 1500,                      // ML: publicaciones extra para detectar stock compartido
     stockMax: { ml: 99999, tn: 999999 },
     confirmarDesde: 50,                     // a partir de N cambios se pide una confirmación extra
@@ -7714,6 +7725,17 @@
   var STOCK_LS = TICKETS_APP_ID + ":stock:";   // preferencias de la planilla (solo este navegador)
   var STOCK_NOMBRE = { ml: "Mercado Libre", tn: "Tienda Nube" };
   var STOCK_ESTADOS_ML = { active: ["Activa", "ok"], paused: ["Pausada", "alerta"], closed: ["Finalizada", "err"], under_review: ["En revisión", "err"], inactive: ["Inactiva", "err"] };
+  // v2026-12-09.2: pausar / reactivar publicaciones de ML (pedido de Gerencia, 09/12). El estado es de la publicación entera.
+  var ST_ACCION_ESTADO = {
+    paused: { verbo: "pausar", hecho: "Pausada", hechas: "pausadas", icono: "⏸️", titulo: "⏸️ Pausar publicaciones" },
+    active: { verbo: "reactivar", hecho: "Reactivada", hechas: "reactivadas", icono: "▶️", titulo: "▶️ Reactivar publicaciones" },
+  };
+  var ST_HIST_ACCION = { pausar: ["⏸️ Pausar", "alerta"], activar: ["▶️ Reactivar", "ok"] };
+  function stEstadoChip(status, sub) {
+    if (!status) return '<span class="hp-dim">—</span>';
+    var e = stEstadoMl({ status: status, sub_status: sub || [] });
+    return '<span class="st-chip ' + e[1] + '">' + escapeHtml(e[0]) + "</span>";
+  }
   var STOCK_RES = {   // estados de un cambio (revisión, resultado e historial)
     OK: ["A cambiar", "info"], SIN_CAMBIOS: ["Sin cambios", ""], NO_EDITABLE: ["No se puede cambiar", "full"], INVALIDO: ["Con problema", "err"],
     NO_ENCONTRADA: ["No existe", "err"], ERROR: ["Con error", "err"], APLICADO: ["Aplicado", "ok"], SIN_CONFIRMAR: ["Sin confirmar", "alerta"],
@@ -8272,6 +8294,9 @@
         '<button class="chico secondary" type="button" data-st="mas-cero" title="Pone stock 0 a las seleccionadas">Agotar (0)</button>' +
         '<button class="chico secondary" type="button" data-st="mas-reponer" title="Pone ' + stFmtNum(STOCK_CFG.reponer) + ' a las seleccionadas">Reponer (' + stFmtNum(STOCK_CFG.reponer) + ")</button>" +
         (canal === "tn" ? '<button class="chico secondary" type="button" data-st="mas-inf" title="Stock infinito (sin límite)">∞ Infinito</button>' : "") +
+        (canal === "ml" ? '<span class="st-sep"></span>' +
+          '<button class="chico secondary st-btn-pausar" type="button" data-st="pub-pausar" id="stmlPausar" title="Pausa en Mercado Libre las publicaciones de las filas seleccionadas. Antes de aplicar se revisa en vivo y se confirma.">⏸️ Pausar</button>' +
+          '<button class="chico secondary st-btn-activar" type="button" data-st="pub-activar" id="stmlActivar" title="Reactiva en Mercado Libre las publicaciones pausadas de las filas seleccionadas. Antes de aplicar se revisa en vivo y se confirma.">▶️ Reactivar</button>' : "") +
         '<span class="st-sep"></span>' +
         '<button class="chico secondary" type="button" data-st="sel-filtradas" id="st' + canal + 'SelFiltradas" title="Selecciona todas las filas que dejan ver los filtros (todas las páginas)">Seleccionar las filtradas</button>' +
         '<button class="chico secondary" type="button" data-st="sel-ninguna" id="st' + canal + 'SelNinguna">Quitar selección</button>';
@@ -8504,6 +8529,17 @@
     mostrarToast(hechas + (hechas === 1 ? " fila cargada." : " filas cargadas.") + (salteadas ? " " + salteadas + " no se pueden cambiar (Full, finalizadas…) y se saltearon." : "") +
       (sinBase ? " " + sinBase + " sin stock actual conocido (o infinito): no se puede sumar." : "") + " Revisá y confirmá con \"Revisar cambios\".", 6000);
   }
+  /** v2026-12-09.2: ⏸ Pausar / ▶ Reactivar las publicaciones de las filas seleccionadas (una vez cada publicación). */
+  function stPubEstado(canal, status) {
+    var s = stk[canal], a = ST_ACCION_ESTADO[status];
+    if (canal !== "ml" || !a) return;
+    if (!s.puedeEditar) { mostrarAviso("Tu usuario puede ver pero no " + a.verbo + " publicaciones. Si lo necesitás, pedile a Gerencia el permiso \"editar_stock\"."); return; }
+    var sel = stFilasSeleccionadas(canal);
+    if (!sel.length) { mostrarAviso("Primero seleccioná con la casilla de la izquierda las publicaciones que querés " + a.verbo + "."); return; }
+    var vistos = {}, pubs = [];
+    sel.forEach(function (r) { if (!vistos[r.item_id]) { vistos[r.item_id] = true; pubs.push({ item_id: r.item_id, sku: r.sku, titulo: r.titulo }); } });
+    srAbrirEstado(canal, status, pubs);
+  }
   function stDeshacer(canal) {
     var s = stk[canal];
     var pend = s.filas.filter(function (r) { return r.nuevo; });
@@ -8589,6 +8625,8 @@
         v.forEach(function (r) { if (todas) delete s.sel[r.clave]; else s.sel[r.clave] = true; });
         stRender(canal, true);
       }
+      else if (accion === "pub-pausar") stPubEstado(canal, "paused");
+      else if (accion === "pub-activar") stPubEstado(canal, "active");
       else if (accion.indexOf("mas-") === 0) stMasivo(canal, accion.slice(4));
     });
     raiz.addEventListener("change", function (e) {
@@ -8661,7 +8699,8 @@
     if (stk.rev && stk.rev.fase === "aplicando") { elSr.classList.remove("oculto"); mostrarToast("Esperá a que termine de aplicar la tanda anterior."); return; }
     var pend = s.filas.filter(function (r) { return r.nuevo && stEditable(r); });
     if (!pend.length) { mostrarAviso("No hay stock nuevo cargado para revisar."); return; }
-    stk.rev = { canal: canal, filas: [], fase: "revisando", filtro: null, lote: stUuid(), contexto: [], hechos: 0, total: 0, error: null };
+    stk.rev = { canal: canal, modo: "stock", filas: [], fase: "revisando", filtro: null, lote: stUuid(), contexto: [], hechos: 0, total: 0, error: null };
+    document.getElementById("srProgreso").classList.add("oculto");
     document.getElementById("srTitulo").textContent = "🔍 Revisar cambios de stock — " + STOCK_NOMBRE[canal];
     document.getElementById("srIntro").textContent = canal === "ml"
       ? "La app leyó en vivo cada publicación en Mercado Libre: esto es lo que va a cambiar. Todavía NO se tocó nada. Revisá los avisos (pausas, stock compartido) y confirmá abajo."
@@ -8711,6 +8750,53 @@
       srRender();
     });
   }
+  /** v2026-12-09.2: revisar en vivo antes de pausar / reactivar (mismo modal que el stock, modo "estado"). */
+  function srAbrirEstado(canal, status, pubs) {
+    var s = stk[canal], a = ST_ACCION_ESTADO[status];
+    if (stk.rev && stk.rev.fase === "aplicando") { elSr.classList.remove("oculto"); mostrarToast("Esperá a que termine de aplicar la tanda anterior."); return; }
+    stk.rev = { canal: canal, modo: "estado", status: status, filas: [], fase: "revisando", filtro: null, lote: stUuid(), contexto: [], hechos: 0, total: 0, error: null };
+    document.getElementById("srProgreso").classList.add("oculto");
+    document.getElementById("srTitulo").textContent = a.titulo + " — " + STOCK_NOMBRE[canal];
+    document.getElementById("srIntro").textContent = "La app leyó en vivo cada publicación en Mercado Libre: esto es lo que va a pasar si confirmás. Todavía NO se tocó nada. " +
+      "El estado es de la publicación entera (si tiene variaciones, " + (status === "paused" ? "se pausan" : "se reactivan") + " todas juntas). Revisá los avisos y confirmá abajo.";
+    elSr.classList.remove("oculto");
+    srRender();
+    srSetEstado("Leyendo en vivo " + pubs.length + (pubs.length === 1 ? " publicación…" : " publicaciones…"));
+    var trozos = [];
+    for (var i = 0; i < pubs.length; i += STOCK_CFG.previewTanda.ml) trozos.push(pubs.slice(i, i + STOCK_CFG.previewTanda.ml));
+    var filas = [], rev = stk.rev;
+    function sig(k) {
+      if (k >= trozos.length) return Promise.resolve();
+      return stockPedir(canal, { accion: "preview_estado", status: status, pubs: trozos[k] }, STOCK_CFG.timeout.preview, function (n, ms) { srSetEstado("El servidor tardó en responder; reintento " + n + " en " + Math.round(ms / 1000) + " s…"); })
+        .then(function (d) { filas = filas.concat(d.filas || []); return sig(k + 1); });
+    }
+    sig(0).then(function () {
+      if (stk.rev !== rev) return;
+      rev.filas = filas;
+      rev.fase = "preview";
+      srSetEstado("");
+      filas.forEach(function (f) { if (f.status) srEstadoAPlanilla(canal, f.item_id, f.status, f.sub_status, null); });   // el estado en vivo se refleja en la planilla
+      srRender();
+    }).catch(function (e) {
+      if (stk.rev !== rev) return;
+      rev.fase = "error";
+      srSetEstado("No se pudo revisar: " + e.message, "err");
+      srRender();
+    });
+  }
+  /** Pone el estado (y el resultado) en TODAS las filas de una publicación (sus variaciones). No toca el stock nuevo escrito. */
+  function srEstadoAPlanilla(canal, itemId, status, sub, resultado) {
+    var s = stk[canal], tabla = stEl(canal, "Tabla");
+    s.filas.forEach(function (r) {
+      if (r.item_id !== itemId) return;
+      r.status = status; r.sub_status = sub || [];
+      if (resultado) r.resultado = resultado;
+      stPintarFila(canal, r);
+      var tr = tabla && tabla.querySelector('tr[data-clave="' + cssEscape(r.clave) + '"]');
+      if (tr && resultado && resultado.estado === "APLICADO") { tr.classList.remove("st-flash"); void tr.offsetWidth; tr.classList.add("st-flash"); }
+    });
+    s.vistaCache = null;
+  }
   function srSetEstado(txt, tipo) {
     var el = document.getElementById("srEstado");
     el.textContent = txt || "";
@@ -8723,6 +8809,24 @@
     if (!rev || rev.fase === "revisando") { el.innerHTML = ""; return; }
     var k = rev.filtro, html = "";
     var kp = function (help, label, n, clave, clase) { return stKpi(help, label, stFmtNum(n), { kpi: clave, activo: k === clave, clase: clase }); };
+    if (rev.modo === "estado") {   // v2026-12-09.2: pausar / reactivar
+      var ae = ST_ACCION_ESTADO[rev.status];
+      if (rev.resultados) {
+        var rese = function (e) { return srCuenta(function (f) { var l = srEstadoDe(f); return l && l.estado === e; }); };
+        html = kp("Publicaciones que Mercado Libre " + (rev.status === "paused" ? "pausó" : "reactivó") + " y que la app verificó leyéndolas de nuevo en vivo. Quedan en el historial.", ae.hechas.charAt(0).toUpperCase() + ae.hechas.slice(1), rese("APLICADO"), "r:APLICADO") +
+          kp("Mercado Libre aceptó el cambio, pero al releer todavía se ve el estado anterior (a veces tarda). Revisalas en unos minutos.", "Sin confirmar", rese("SIN_CONFIRMAR"), "r:SIN_CONFIRMAR") +
+          kp("Publicaciones que no se pudieron " + ae.verbo + " (el motivo está en la fila).", "Con error", rese("ERROR"), "r:ERROR") +
+          kp("Al momento de aplicar ya estaban así: no se tocaron.", "Sin cambios", rese("SIN_CAMBIOS"), "r:SIN_CAMBIOS");
+      } else {
+        html = kp("Publicaciones que van a quedar " + (rev.status === "paused" ? "pausadas" : "activas") + " al confirmar (leídas en vivo). Cuenta publicaciones, no filas: las variaciones van juntas.", "A " + ae.verbo, srCuenta(function (f) { return f.estado === "OK"; }), "OK") +
+          kp("Ya están " + (rev.status === "paused" ? "pausadas" : "activas") + ": no se tocan.", "Ya estaban", srCuenta(function (f) { return f.estado === "SIN_CAMBIOS"; }), "SIN_CAMBIOS") +
+          kp("Finalizadas, en revisión de ML o inactivas: Mercado Libre no deja pausarlas ni reactivarlas.", "No se pueden", srCuenta(function (f) { return f.estado === "NO_EDITABLE"; }), "NO_EDITABLE") +
+          kp("Con algún problema (sin stock para reactivar, publicación que ya no existe o número inválido). No se tocan.", "Con problema", srCuenta(function (f) { return ["INVALIDO", "ERROR", "NO_ENCONTRADA"].indexOf(f.estado) >= 0; }), "problema") +
+          kp("A " + ae.verbo + " con algún aviso para leer antes de confirmar (Full, variaciones, pausada por falta de stock…).", "Con avisos", srCuenta(function (f) { return f.estado === "OK" && f.avisos; }), "avisos");
+      }
+      el.innerHTML = html;
+      return;
+    }
     if (rev.resultados) {
       var res = function (e) { return srCuenta(function (f) { var l = srEstadoDe(f); return l && l.estado === e; }); };
       html = kp("Cambios que Mercado Libre / Tienda Nube aceptó y que la app verificó leyendo de nuevo en vivo. Quedan en el historial de stock.", "Aplicados", res("APLICADO"), "r:APLICADO") +
@@ -8763,6 +8867,7 @@
     var rev = stk.rev;
     if (!rev) return;
     srRenderKpis();
+    if (rev.modo === "estado") { srRenderEstado(); return; }
     var tabla = document.getElementById("srTabla");
     var esML = rev.canal === "ml";
     var orden = { OK: 0, INVALIDO: 1, ERROR: 1, NO_ENCONTRADA: 1, NO_EDITABLE: 2, SIN_CAMBIOS: 3 };
@@ -8806,6 +8911,43 @@
         : ok ? "✅ Confirmar y aplicar " + stFmtNum(ok) + (ok === 1 ? " cambio" : " cambios") : "No hay nada para cambiar";
     }
   }
+  /** v2026-12-09.2: tabla y botones del modal en modo "pausar / reactivar". */
+  function srRenderEstado() {
+    var rev = stk.rev, a = ST_ACCION_ESTADO[rev.status];
+    var tabla = document.getElementById("srTabla");
+    var orden = { OK: 0, INVALIDO: 1, ERROR: 1, NO_ENCONTRADA: 1, NO_EDITABLE: 2, SIN_CAMBIOS: 3 };
+    var filas = rev.filas.filter(srPasa).slice().sort(function (x, y) { return (orden[x.estado] || 0) - (orden[y.estado] || 0) || String(x.sku || "").localeCompare(String(y.sku || ""), "es", { numeric: true }); });
+    var cab = '<thead><tr><th>SKU</th><th>Publicación</th><th>Estado actual → nuevo</th><th class="num">Stock</th><th>Qué pasa</th></tr></thead>';
+    var cuerpo = rev.fase === "revisando" ? '<tr><td colspan="5" class="st-vacio">Leyendo en vivo…</td></tr>'
+      : !filas.length ? '<tr><td colspan="5" class="st-vacio">' + (rev.filas.length ? "Ninguna publicación con este filtro." : "Sin publicaciones.") + "</td></tr>"
+      : filas.map(function (f) {
+        var l = srEstadoDe(f);
+        var est = l ? l.estado : f.estado, info = est === "OK" ? ["A " + a.verbo, "info"] : (STOCK_RES[est] || [est, ""]);
+        var quedo = l && (l.estado === "APLICADO" || l.estado === "SIN_CONFIRMAR") && l.status_despues ? ' <span class="st-flecha-stock">· quedó</span> ' + stEstadoChip(l.status_despues, l.sub_status_despues) : "";
+        var detalle = (l && l.detalle) || f.detalle, avisos = (l && l.avisos) || f.avisos;
+        var pub = stLinkMla(f.item_id) + (f.es_full ? ' <span class="st-chip full">Full</span>' : "") + (f.variaciones > 1 ? ' <span class="st-chip">' + f.variaciones + " variaciones</span>" : "") +
+          '<div class="hp-tit">' + escapeHtml(String(f.titulo || "").slice(0, 90)) + "</div>";
+        return "<tr>" +
+          '<td data-l="SKU"><span class="st-sku">' + escapeHtml(f.sku || "—") + "</span></td>" +
+          '<td data-l="Publicación">' + pub + "</td>" +
+          '<td data-l="Estado">' + stEstadoChip(f.status, f.sub_status) + (f.estado === "OK" ? ' <span class="st-flecha-stock">→</span> ' + stEstadoChip(f.status_nuevo || rev.status, []) : "") + quedo + "</td>" +
+          '<td class="num" data-l="Stock">' + (f.stock == null ? "—" : stFmtNum(f.stock)) + "</td>" +
+          '<td data-l="Qué pasa"><span class="st-chip ' + info[1] + '">' + escapeHtml(info[0]) + "</span>" +
+            (detalle ? '<div class="' + (est === "SIN_CAMBIOS" || est === "NO_EDITABLE" ? "hp-dim" : "st-detalle") + '">' + escapeHtml(detalle) + "</div>" : "") +
+            (avisos ? '<div class="st-aviso">⚠️ ' + escapeHtml(avisos) + "</div>" : "") + "</td></tr>";
+      }).join("");
+    tabla.innerHTML = cab + "<tbody>" + cuerpo + "</tbody>";
+    document.getElementById("srContador").textContent = rev.filas.length ? filas.length + " de " + rev.filas.length + " publicaciones" : "";
+    var ok = srCuenta(function (f) { return f.estado === "OK"; });
+    var btn = document.getElementById("btnSrAplicar"), canc = document.getElementById("btnSrCancelar");
+    var puede = stk[rev.canal].puedeEditar;
+    if (rev.fase === "hecho" || rev.fase === "error") { btn.classList.add("oculto"); canc.textContent = "Cerrar"; return; }
+    btn.classList.remove("oculto");
+    canc.textContent = rev.fase === "aplicando" ? "Cerrar (sigue aplicando)" : "Cancelar";
+    btn.disabled = rev.fase !== "preview" || !ok || !puede;
+    btn.textContent = !puede ? "Tu usuario no puede aplicar" : rev.fase === "revisando" ? "Leyendo en vivo…" : rev.fase === "aplicando" ? "Aplicando…"
+      : ok ? "✅ Confirmar y " + a.verbo + " " + stFmtNum(ok) + (ok === 1 ? " publicación" : " publicaciones") : "No hay nada para " + a.verbo;
+  }
   /** Tandas para "aplicar": las filas que comparten stock en ML van juntas (se escribe una sola vez). */
   function srTandas(canal, filas) {
     var grupos = {}, ordenG = [];
@@ -8829,6 +8971,12 @@
     if (!rev || rev.fase !== "preview") return;
     var ok = rev.filas.filter(function (f) { return f.estado === "OK"; });
     if (!ok.length) return;
+    if (rev.modo === "estado") {   // v2026-12-09.2
+      var ae = ST_ACCION_ESTADO[rev.status], goE = function () { srAplicarEstado(ok); };
+      if (ok.length >= STOCK_CFG.confirmarDesde) pedirConfirmacion("Vas a " + ae.verbo + " " + ok.length + " publicaciones en Mercado Libre. Se aplica en tandas y queda en el historial.", goE, { titulo: "¿Confirmás " + ae.verbo + " " + ok.length + " publicaciones?", si: "Sí, " + ae.verbo });
+      else goE();
+      return;
+    }
     var go = function () { srAplicar(ok); };
     if (ok.length >= STOCK_CFG.confirmarDesde) {
       pedirConfirmacion("Vas a cambiar el stock de " + ok.length + (rev.canal === "ml" ? " publicaciones en Mercado Libre." : " variantes en Tienda Nube.") + " Se aplica en tandas y queda en el historial.", go, { titulo: "¿Confirmás " + ok.length + " cambios de stock?", si: "Sí, aplicar" });
@@ -8886,6 +9034,58 @@
       }
     });
   }
+  /** v2026-12-09.2: pausar / reactivar en tandas (ml-stock "aplicar_estado"). El resultado vuelve a todas las filas de la publicación. */
+  function srAplicarEstado(filasOk) {
+    var rev = stk.rev, canal = rev.canal, a = ST_ACCION_ESTADO[rev.status];
+    rev.fase = "aplicando"; rev.resultados = rev.resultados || {}; rev.filtro = null;
+    rev.total = filasOk.length; rev.hechos = 0;
+    var tandas = [];
+    for (var i = 0; i < filasOk.length; i += STOCK_CFG.tandaEstado) tandas.push(filasOk.slice(i, i + STOCK_CFG.tandaEstado));
+    var prog = document.getElementById("srProgreso");
+    prog.classList.remove("oculto");
+    var fallasHist = 0;
+    function progreso(txt) {
+      document.getElementById("srProgresoTxt").textContent = txt || ((a.verbo.charAt(0).toUpperCase() + a.verbo.slice(1)) + "ndo " + rev.hechos + " de " + rev.total + "…");
+      document.getElementById("srBarra").style.width = (rev.total ? Math.round(rev.hechos / rev.total * 100) : 0) + "%";
+    }
+    progreso();
+    srRender();
+    function sig(k) {
+      if (k >= tandas.length) return Promise.resolve();
+      var pubs = tandas[k].map(function (f) { return { item_id: f.item_id, sku: f.sku, titulo: f.titulo }; });
+      return stockPedir(canal, { accion: "aplicar_estado", status: rev.status, lote: rev.lote, pubs: pubs }, STOCK_CFG.timeout.tanda, function (n, ms) { progreso("El servidor tardó en responder; reintento " + n + " en " + Math.round(ms / 1000) + " s…"); })
+        .then(function (d) {
+          var ahora = new Date().toISOString();
+          (d.log || []).forEach(function (l) {
+            rev.resultados[srClave(canal, l)] = l;
+            var res = { estado: l.estado, detalle: l.estado === "APLICADO" ? a.hecho + " a las " + stHora(ahora) : (l.detalle || null), at: ahora };
+            var r0 = stk[canal].filas.filter(function (r) { return r.item_id === l.item_id; })[0];
+            var st = l.estado === "APLICADO" || l.estado === "SIN_CONFIRMAR" ? (l.status_despues || (r0 && r0.status)) : (r0 && r0.status);
+            srEstadoAPlanilla(canal, l.item_id, st, l.estado === "APLICADO" ? l.sub_status_despues : (r0 && r0.sub_status), res);
+          });
+          if (d.historial && d.historial.fallas) fallasHist += d.historial.fallas;
+          rev.hechos += tandas[k].length;
+          progreso();
+          srRender();
+          return sig(k + 1);
+        });
+    }
+    sig(0).then(function () {
+      rev.fase = "hecho";
+      var n = function (e) { return Object.keys(rev.resultados).filter(function (x) { return rev.resultados[x].estado === e; }).length; };
+      progreso("Listo: " + n("APLICADO") + " " + a.hechas + (n("SIN_CONFIRMAR") ? ", " + n("SIN_CONFIRMAR") + " sin confirmar" : "") + (n("ERROR") ? ", " + n("ERROR") + " con error" : "") + ".");
+      srSetEstado(fallasHist ? "⚠️ " + fallasHist + " cambios no quedaron guardados en el historial (en Mercado Libre sí se hicieron). Bajá el CSV para tener el registro." : "", fallasHist ? "err" : "ok");
+      mostrarToast("Mercado Libre: " + n("APLICADO") + " publicaciones " + a.hechas + (n("ERROR") ? ", " + n("ERROR") + " con error" : "") + ".", 6000);
+    }).catch(function (e) {
+      rev.fase = "error";
+      progreso("Se cortó en " + rev.hechos + " de " + rev.total + ".");
+      srSetEstado("No se pudo terminar: " + e.message + ". Volvé a seleccionarlas y tocá \"" + a.titulo.replace(/^\S+\s/, "") + "\" otra vez (las que ya cambiaron quedan como \"Ya estaban\").", "err");
+    }).then(function () {
+      srRender();
+      stRender(canal, true);
+      stLeerVivo(canal, filasOk.map(function (f) { return f.item_id; }).slice(0, STOCK_CFG.vivoTanda), true);   // relee lo tocado
+    });
+  }
   /** El resultado de cada cambio vuelve a la planilla: aplicado = stock nuevo y se limpia; error = queda cargado. */
   function srAPlanilla(canal, l) {
     var s = stk[canal], r = s.porClave[srClave(canal, l)];
@@ -8910,6 +9110,17 @@
     var rev = stk.rev;
     if (!rev || !rev.filas.length) { mostrarAviso("No hay nada para exportar todavía."); return; }
     var esML = rev.canal === "ml";
+    if (rev.modo === "estado") {   // v2026-12-09.2
+      var ae = ST_ACCION_ESTADO[rev.status];
+      stCsv(ae.verbo + "_publicaciones_ml_" + (rev.resultados ? "resultado" : "revision") + "_" + new Date().toISOString().slice(0, 10) + ".csv",
+        ["sku", "publicacion", "titulo", "variaciones", "estado_actual", "estado_pedido", "estado_quedo", "stock", "resultado", "detalle", "avisos"],
+        rev.filas.map(function (f) {
+          var l = srEstadoDe(f) || {};
+          return [f.sku, f.item_id, f.titulo, f.variaciones || 0, f.status || "", f.status_nuevo || rev.status, l.status_despues || "", f.stock == null ? "" : f.stock,
+            (STOCK_RES[l.estado || f.estado] || [l.estado || f.estado])[0], l.detalle || f.detalle || "", l.avisos || f.avisos || ""];
+        }));
+      return;
+    }
     stCsv("stock_" + rev.canal + "_" + (rev.resultados ? "resultado" : "revision") + "_" + new Date().toISOString().slice(0, 10) + ".csv",
       ["sku", esML ? "publicacion" : "producto_variante", "variacion", "titulo", "stock_antes", "stock_nuevo", "stock_quedo", "estado", "detalle", "avisos", esML ? "comparte_con" : "publicado"],
       rev.filas.map(function (f) {
@@ -8994,16 +9205,20 @@
       stKpi("Cambios que no se pudieron hacer; el motivo está en la fila.", "Con error", stFmtNum(c.ERROR || 0), { kpi: "ERROR", activo: h.estado === "ERROR" }) +
       stKpi("Al aplicar ya tenían ese stock: no se tocaron.", "Sin cambios", stFmtNum(c.SIN_CAMBIOS || 0), { kpi: "SIN_CAMBIOS", activo: h.estado === "SIN_CAMBIOS" }) +
       stKpi("Publicaciones (o variantes) distintas en lo filtrado.", h.canal === "ml" ? "Publicaciones" : "Variantes", stFmtNum(h.datos.publicaciones || 0)) +
-      stKpi("Veces que alguien confirmó cambios de stock (cada \"Confirmar y aplicar\" es una aplicación, con varias filas).", "Aplicaciones", stFmtNum(h.datos.aplicaciones || 0)) : "";
+      stKpi("Veces que alguien confirmó cambios (de stock, o pausas / reactivaciones en ML). Cada \"Confirmar\" es una aplicación, con varias filas.", "Aplicaciones", stFmtNum(h.datos.aplicaciones || 0)) : "";
     var body = document.getElementById("shBody");
     if (!h.filas.length) body.innerHTML = '<tr><td colspan="5" class="hp-vacio">' + (h.cargando ? "Buscando…" : "No hay cambios de stock con estos filtros.") + "</td></tr>";
     else body.innerHTML = h.filas.map(function (f) {
       var info = STOCK_RES[f.estado] || [f.estado, ""];
       var pub = h.canal === "ml" ? stLinkMla(f.item_id) + (f.variation_id ? ' <span class="st-chip">var. ' + escapeHtml(f.variation_id) + "</span>" : "") : '<span class="hp-dim">' + escapeHtml(f.item_id) + "</span>";
+      var ha = ST_HIST_ACCION[f.accion];   // v2026-12-09.2: pausas y reactivaciones
+      var cambio = ha
+        ? '<span class="st-chip ' + ha[1] + '">' + escapeHtml(ha[0]) + "</span> " + stEstadoChip(f.status_antes, []) + ' <span class="st-flecha-stock">→</span> ' + (f.estado === "ERROR" ? "—" : stEstadoChip(f.status_despues, []))
+        : shStock(f.stock_antes, f.antes_infinito) + ' <span class="st-flecha-stock">→</span> ' + shStock(f.stock_pedido, f.pedido_infinito) + ' <span class="st-flecha-stock">→</span> <b>' + (f.estado === "ERROR" ? "—" : shStock(f.stock_despues, f.despues_infinito)) + "</b>";
       return '<tr class="hp-fila' + (f.estado === "ERROR" ? " hp-error" : "") + '">' +
         '<td class="hp-fecha" data-l="Fecha">' + escapeHtml(fechaCorta(f.creado_at)) + "<small>" + escapeHtml(stHora(f.creado_at)) + "</small></td>" +
         '<td data-l="Publicación"><span class="hp-sku">' + escapeHtml(f.sku || "—") + "</span> " + pub + '<div class="hp-tit">' + escapeHtml(String(f.titulo || "").slice(0, 90)) + "</div></td>" +
-        '<td class="num" data-l="Stock">' + shStock(f.stock_antes, f.antes_infinito) + ' <span class="st-flecha-stock">→</span> ' + shStock(f.stock_pedido, f.pedido_infinito) + ' <span class="st-flecha-stock">→</span> <b>' + (f.estado === "ERROR" ? "—" : shStock(f.stock_despues, f.despues_infinito)) + "</b></td>" +
+        '<td class="' + (ha ? "" : "num") + '" data-l="' + (ha ? "Estado" : "Stock") + '">' + cambio + "</td>" +
         '<td data-l="Resultado"><span class="st-chip ' + info[1] + '">' + escapeHtml(info[0]) + "</span>" +
           (f.detalle ? '<div class="' + (f.estado === "ERROR" ? "hp-detalle" : "hp-aviso") + '">' + escapeHtml(f.detalle) + "</div>" : "") +
           (f.avisos ? '<div class="hp-aviso">⚠️ ' + escapeHtml(f.avisos) + "</div>" : "") +
@@ -9019,10 +9234,12 @@
     var h = stk.hist;
     if (!h || !h.filas.length) { mostrarAviso("No hay filas para exportar."); return; }
     stCsv("historial_stock_" + h.canal + "_" + new Date().toISOString().slice(0, 10) + ".csv",
-      ["fecha", "quien", "sku", "publicacion", "variacion", "titulo", "stock_antes", "stock_pedido", "stock_quedo", "estado", "detalle", "avisos", "metodo", "aplicacion"],
+      ["fecha", "quien", "accion", "sku", "publicacion", "variacion", "titulo", "stock_antes", "stock_pedido", "stock_quedo", "estado_pub_antes", "estado_pub_pedido", "estado_pub_quedo", "resultado", "detalle", "avisos", "metodo", "aplicacion"],
       h.filas.map(function (f) {
-        return [f.creado_at, hpQuien(f.usuario), f.sku, f.item_id, f.variation_id || "", f.titulo, shStock(f.stock_antes, f.antes_infinito), shStock(f.stock_pedido, f.pedido_infinito),
-          shStock(f.stock_despues, f.despues_infinito), (STOCK_RES[f.estado] || [f.estado])[0], f.detalle || "", f.avisos || "", f.metodo || "", f.lote || ""];
+        var ha = ST_HIST_ACCION[f.accion];
+        return [f.creado_at, hpQuien(f.usuario), ha ? ha[0].replace(/^\S+\s/, "") : "Stock", f.sku, f.item_id, f.variation_id || "", f.titulo,
+          ha ? "" : shStock(f.stock_antes, f.antes_infinito), ha ? "" : shStock(f.stock_pedido, f.pedido_infinito), ha ? "" : shStock(f.stock_despues, f.despues_infinito),
+          f.status_antes || "", f.status_pedido || "", f.status_despues || "", (STOCK_RES[f.estado] || [f.estado])[0], f.detalle || "", f.avisos || "", f.metodo || "", f.lote || ""];
       }));
   }
   function shCerrar() { elSh.classList.add("oculto"); stk.hist = null; }
