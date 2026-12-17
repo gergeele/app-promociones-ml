@@ -904,6 +904,95 @@
     }
   </style>
 
+  <style>
+    /* ============================================================
+       ÁRBOL DE CATEGORÍAS DE TIENDA NUBE (.ct-*, v2026-12-11.1)
+       Computadora (> 900 px): panel lateral fijo a la izquierda (se puede plegar con ‹).
+       Celular / ventana angosta: un botón "📂 Categoría: …" que despliega el árbol arriba de la planilla.
+       ============================================================ */
+    .ct-layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:16px;align-items:start;margin-top:12px;}
+    .ct-layout.ct-plegado{grid-template-columns:40px minmax(0,1fr);}
+    .ct-main{min-width:0;}
+    .ct-main > .st-filtros:first-child{margin-top:0;}
+    .ct-panel{position:sticky;top:10px;max-height:calc(100vh - 20px);display:flex;flex-direction:column;border:1px solid var(--panel-border);border-radius:12px;background:var(--panel);overflow:hidden;box-shadow:0 1px 2px rgba(32,37,36,.04);}
+    .ct-panel button.ct-desplegar{display:none;}
+    .ct-plegado .ct-panel{border:none;background:transparent;box-shadow:none;overflow:visible;}
+    .ct-plegado .ct-panel .ct-cab,.ct-plegado .ct-panel .ct-cuerpo{display:none;}
+    .ct-plegado .ct-panel button.ct-desplegar{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;font-size:1.05rem;background:var(--panel);border:1px solid var(--panel-border);border-radius:10px;color:var(--text);}
+    .ct-plegado .ct-panel button.ct-desplegar:hover{border-color:var(--amber);background:var(--amber-soft);}
+    .ct-titulo{display:flex;align-items:center;gap:6px;padding:9px 8px 9px 12px;background:var(--panel-2);border-bottom:1px solid var(--panel-border);font-size:0.82rem;font-weight:700;color:var(--teal);}
+    .ct-titulo-acc{margin-left:auto;display:flex;gap:2px;}
+    .ct-panel button.ct-mini{background:transparent;border:1px solid transparent;color:var(--text-dim);padding:3px 7px;font-size:0.82rem;line-height:1.1;border-radius:6px;font-weight:600;}
+    .ct-panel button.ct-mini:hover{background:var(--panel);border-color:var(--panel-border);color:var(--text);}
+    .ct-panel button.ct-mini:disabled{background:transparent;opacity:.45;}
+    .ct-panel button.ct-toggle{display:none;}
+    .ct-cuerpo{display:flex;flex-direction:column;min-height:0;flex:1;}
+    .ct-herr{display:flex;gap:2px;align-items:center;padding:8px 8px 4px;}
+    .ct-herr .ct-buscar{flex:1;min-width:0;padding:6px 9px;font-size:0.8rem;}
+    .ct-arbol{overflow:auto;padding:2px 6px 10px;flex:1;min-height:140px;overscroll-behavior:contain;}
+    .ct-fila{display:flex;align-items:center;gap:1px;padding-left:calc(var(--nivel,0) * 14px);border-radius:7px;margin:1px 0;min-height:30px;}
+    .ct-fila:hover{background:var(--panel-2);}
+    .ct-fila.activo{background:var(--amber-soft);box-shadow:inset 3px 0 0 var(--amber);}
+    .ct-fila.activo .ct-nombre{color:#7A3A00;font-weight:700;}
+    .ct-fila.vacia .ct-nombre{color:var(--text-dim);}
+    .ct-panel button.ct-flecha{flex:0 0 22px;width:22px;height:24px;padding:0;background:transparent;color:var(--text-dim);font-size:0.78rem;border-radius:5px;}
+    .ct-panel button.ct-flecha:hover{background:var(--panel-border);color:var(--text);}
+    .ct-flecha-vacia{flex:0 0 22px;}
+    .ct-panel button.ct-nombre{flex:1;min-width:0;text-align:left;background:transparent;color:var(--text);padding:6px 4px;font-size:0.8rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:5px;}
+    .ct-panel button.ct-nombre:hover{background:transparent;color:var(--amber-dim);}
+    .ct-panel button.ct-nombre:focus-visible,.ct-panel button.ct-flecha:focus-visible{outline:2px solid var(--amber);outline-offset:-2px;}
+    .ct-nombre mark{background:#FFE08A;color:inherit;border-radius:2px;padding:0 1px;}
+    .ct-fila.ct-todas .ct-nombre{font-weight:700;}
+    .ct-fila.ct-sin{margin-top:6px;border-top:1px dashed var(--panel-border);border-radius:0 0 7px 7px;padding-top:2px;}
+    .ct-fila.ct-sin .ct-nombre{font-style:italic;}
+    .ct-n{flex:0 0 auto;font-size:0.7rem;font-variant-numeric:tabular-nums;color:var(--text-dim);background:var(--panel-2);border-radius:999px;padding:1px 7px;margin-right:2px;}
+    .ct-fila.activo .ct-n{background:var(--amber);color:#201200;font-weight:700;}
+    .ct-oculta{flex:0 0 auto;font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--text-dim);border:1px solid var(--panel-border);border-radius:4px;padding:0 4px;margin-right:4px;}
+    .ct-msg{font-size:0.78rem;color:var(--text-dim);padding:10px 6px;line-height:1.45;}
+    .ct-msg.err{color:var(--err);}
+    .ct-msg button{margin-top:6px;}
+    .ct-esqueleto{display:block;height:12px;border-radius:6px;margin:0 0 9px;background:linear-gradient(90deg,var(--panel-2),var(--panel-border),var(--panel-2));background-size:200% 100%;animation:ctBrillo 1.2s linear infinite;}
+    .ct-esqueleto.corto{width:60%;}
+    @keyframes ctBrillo{from{background-position:200% 0;}to{background-position:-200% 0;}}
+    .ct-pie-movil{display:none;}
+    .ct-ayuda-movil{display:none;}
+    /* chip de la categoría elegida (junto a los filtros) */
+    .ct-chip{display:inline-flex;align-items:center;gap:6px;background:var(--amber-soft);color:#7A3A00;border:1px solid #F7C9A4;border-radius:999px;padding:2px 4px 2px 10px;font-size:0.74rem;font-weight:600;max-width:100%;}
+    .ct-chip button{background:transparent;color:#7A3A00;padding:0 6px;font-size:0.78rem;border-radius:999px;line-height:1.5;}
+    .ct-chip button:hover{background:#F7C9A4;}
+    .ct-chip-lugar:empty{display:none;}
+    /* Precios Tienda Nube: categoría elegida + acciones */
+    .tn-cat-acciones{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:9px 12px;margin:0 0 10px;border-radius:10px;background:var(--amber-soft);border:1px solid #F7C9A4;font-size:0.8rem;color:#7A3A00;}
+    .tn-cat-n{color:var(--text-dim);font-size:0.76rem;margin-left:4px;}
+    .tn-cat-botones{display:flex;gap:6px;flex-wrap:wrap;}
+    .tn-grilla .tn-prod{font-size:0.68rem;color:var(--text-dim);padding:0 8px 5px;margin-top:-3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .tn-grilla .tn-prod:empty{display:none;}
+    .tn-grilla .tn-prod.no-esta{color:var(--err);font-weight:600;}
+    #vistaTN .ct-layout{margin-top:8px;}
+    #vistaTN .ct-main .caja-scroll{max-width:760px;}
+    @media (max-width:900px){
+      .ct-layout,.ct-layout.ct-plegado{grid-template-columns:minmax(0,1fr);gap:10px;}
+      .ct-panel,.ct-plegado .ct-panel{position:static;max-height:none;border:1px solid var(--panel-border);background:var(--panel);overflow:hidden;}
+      .ct-plegado .ct-panel button.ct-desplegar{display:none;}
+      .ct-plegado .ct-panel .ct-cab{display:block;}
+      .ct-titulo{display:none;}
+      .ct-panel button.ct-toggle{display:flex;width:100%;align-items:center;gap:8px;background:var(--panel);color:var(--text);padding:11px 12px;font-size:0.84rem;font-weight:500;text-align:left;border-radius:0;}
+      .ct-panel button.ct-toggle:hover{background:var(--panel-2);}
+      .ct-toggle-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+      .ct-toggle-txt small{color:var(--text-dim);}
+      .ct-caret{color:var(--text-dim);}
+      .ct-cuerpo,.ct-plegado .ct-panel .ct-cuerpo{display:none;border-top:1px solid var(--panel-border);}
+      .ct-panel.ct-abierto .ct-cuerpo{display:flex;}
+      .ct-arbol{max-height:55vh;}
+      .ct-fila{min-height:38px;}
+      .ct-panel button.ct-nombre{padding:9px 4px;font-size:0.86rem;}
+      .ct-panel button.ct-flecha{flex-basis:32px;width:32px;height:34px;font-size:0.9rem;}
+      .ct-flecha-vacia{flex-basis:32px;}
+      .ct-ayuda-movil{display:inline-flex;align-items:center;gap:2px;margin-left:2px;}
+      .ct-pie-movil{display:flex;justify-content:flex-end;padding:8px;border-top:1px solid var(--panel-border);background:var(--panel-2);}
+      #vistaTN .ct-main .caja-scroll{max-width:none;}
+    }
+  </style>
   <nav class="tabs-nav">
     <button class="tab-btn activa" id="tabPromos">🏷️ Promociones</button>
     <button class="tab-btn" id="tabPrecios">💲 Actualizar precios</button>
@@ -1103,7 +1192,7 @@
         </span>
       </div>
       <div id="tnConexion" class="tn-conexion">Revisando la conexión con Tienda Nube…</div>
-      <p class="tk-ayuda" style="margin:8px 0 4px;">Precio <b>propio</b> de la tienda online: no se copia de Mercado Libre y se carga aparte. Pegá desde Excel <b>SKU · Precio · Precio promocional</b> en la primera celda. Se aplica a <b>todas las variantes</b> de la tienda con ese SKU.</p>
+      <p class="tk-ayuda" style="margin:8px 0 4px;">Precio <b>propio</b> de la tienda online: no se copia de Mercado Libre y se carga aparte. Pegá desde Excel <b>SKU · Precio · Precio promocional</b> en la primera celda, o elegí una <b>categoría</b> en el árbol y pasá sus SKU a la tabla con el precio actual. Se aplica a <b>todas las variantes</b> de la tienda con ese SKU.</p>
       <details class="ayuda-plegable"><summary>Cómo se carga (detalle)</summary>
         <p style="font-size:0.8rem;color:var(--text-dim);margin:6px 0 10px;">
           <b>Precio</b>: el precio normal de la variante. Vacío = no se cambia. <b>Precio promocional</b> (opcional): el precio tachado que ve el comprador. Un número = se pone o se cambia (tiene que ser menor al precio); <b>"quitar"</b> = se saca el que tenga. <b>Vacío</b> = lo que diga "Promocional vacío", abajo de la tabla: por defecto <b>se quita</b> el que tenga; con "No tocarlo" queda como está.
@@ -1111,7 +1200,9 @@
           Tip: "⬇️ Precios actuales (CSV)" baja la lista completa de la tienda; editala en Excel y pegá las tres primeras columnas acá.
         </p>
       </details>
-      <div class="caja-scroll baja" style="max-width:720px;">
+      <div class="ct-layout"><aside class="ct-panel" id="tnCat"></aside><div class="ct-main">
+      <div id="tnCatAcciones" class="tn-cat-acciones oculto"></div>
+      <div class="caja-scroll baja">
         <table class="grilla-entrada tn-grilla" id="tnGrilla">
           <thead><tr><th>SKU</th><th class="th-esc">Precio</th><th class="th-esc" title="Precio promocional (precio tachado), opcional">Promocional</th><th></th></tr></thead>
           <tbody id="tnGrillaBody"></tbody>
@@ -1126,6 +1217,7 @@
         <span id="tnContador" class="contador-filas"></span>
         <span id="tnEstadoCarga" class="estado" style="margin:0;"></span>
       </div>
+      </div></div>
     </div>
 
     <div id="tnPanelResultado" class="panel oculto">
@@ -1688,7 +1780,8 @@
     <h3>Pestaña "🛍️ Precios Tienda Nube" (desde el 03/12)</h3>
     <p>Sirve para cambiar los precios de la <b>tienda online</b> (Tienda Nube). Es un precio <b>propio</b>: no se copia de Mercado Libre y se maneja siempre por separado (actualizar ML no toca Tienda Nube ni al revés). Cargás o pegás desde Excel <b>SKU · Precio · Precio promocional</b>. Los SKU son los mismos que en ML. Si un SKU está en varias variantes de la tienda, se cambian todas.</p>
     <p><b>Precio promocional</b> (precio tachado que ve el comprador): es opcional. Un número = se pone o se cambia (tiene que ser menor al precio); <b>"quitar"</b> = se saca el que tenga. <b>Si la columna queda vacía, por defecto se quita</b> el precio promocional que tenga la variante (pedido de Gerencia, 04/12; igual que los escalones mayoristas de ML). En el preview se ve en rojo <b>"Se quita"</b>. Para cambiar solo el precio <b>conservando</b> los promocionales, elegí <b>"No tocarlo"</b> en "Promocional vacío", abajo de la tabla. Con "No tocarlo", si una variante tiene precio promocional y le bajás el precio por debajo de ese promocional, la app no la aplica y te pide cargarle uno menor o quitarlo.</p>
-    <p><b>Cómo se usa:</b> 1) <b>Previsualizar</b>: lee el catálogo completo de la tienda en ese momento y te muestra cada variante con el precio antes → después, el % de cambio y el precio promocional. No toca nada. Las tarjetas de arriba (A actualizar, Sin cambios, No están en TN, Con problema, Cambio ≥ 40 %, Cambia el promocional) filtran la tabla; cada una tiene su "?". 2) <b>Aplicar en Tienda Nube</b>: confirmás escribiendo "APLICAR TN". Se aplica de a 12 variantes; antes de cambiar cada una se vuelve a leer en vivo y se controla de nuevo, y después se verifica con lo que devolvió la tienda. Los cambios se ven en la tienda <b>al instante</b>. 3) Al terminar, "🕘 Ver en el historial" muestra lo que acabás de hacer.</p>
+    <p><b>Cómo se usa:</b> 1) <b>Previsualizar</b>: lee el catálogo completo de la tienda en ese momento y te muestra cada variante con el precio antes → después, el % de cambio y el precio promocional. No toca nada. Las tarjetas de arriba (A actualizar, Sin cambios, No están en TN, Con problema, Cambio ≥ 40 %, Cambia el promocional) filtran la tabla; cada una tiene su "?". <b>Filas con problema (desde el 15/12):</b> un precio en 0, vacío o con error de Excel (#N/A) ya no frena al resto. Si el SKU no está en la tienda, se ignora ("No están en TN"); si <b>sí está</b>, queda en "Con problema" para que lo corrijas, y no se cambia. 2) <b>Aplicar en Tienda Nube</b>: confirmás escribiendo "APLICAR TN". Se aplica de a 12 variantes; antes de cambiar cada una se vuelve a leer en vivo y se controla de nuevo, y después se verifica con lo que devolvió la tienda. Los cambios se ven en la tienda <b>al instante</b>. 3) Al terminar, "🕘 Ver en el historial" muestra lo que acabás de hacer.</p>
+    <p><b>📂 Árbol de categorías (desde el 11/12):</b> a la izquierda de la tabla (en el celular, en el botón "📂 Categoría") están las categorías de la tienda con sus subcategorías (la rama <b>Marcas</b> no se muestra). <b>▸</b> abre una rama; tocando el nombre la elegís (incluye <b>todas sus subcategorías</b>). Con "Buscar categoría" la encontrás por nombre. El número al lado de cada una = SKU distintos que tiene (con sus subcategorías). Las marcadas <b>"oculta"</b> no se ven en la tienda. Al elegir una aparecen dos botones: <b>"📋 Pasar a la tabla"</b> suma a la tabla sus SKU con el <b>precio y promocional actuales</b> (los SKU que ya estaban no se tocan): cambiás solo los que quieras y previsualizás; los que quedan igual salen "Sin cambios". <b>"⬇️ CSV de la categoría"</b> baja sus variantes con precio actual. Debajo de cada SKU de la tabla se ve el producto de la tienda, o <b>"No está en la tienda"</b> si el SKU no existe. Las categorías y precios se leen en vivo al entrar a la pestaña; 🔄 los vuelve a leer.</p>
     <p><b>"⬇️ Precios actuales (CSV)"</b> baja el SKU, precio, precio promocional y si está publicado, de todas las variantes de la tienda. Sirve para armar la lista en Excel y pegarla de vuelta (las tres primeras columnas van tal cual). <b>"🕘 Historial de cambios"</b> es la misma pantalla que la de Mercado Libre, pero solo con lo de Tienda Nube.</p>
     <p><b>Conexión y permisos:</b> la app usa la misma conexión con Tienda Nube que trae los pedidos a Rotación (el permiso queda guardado en el servidor, nunca en el navegador). Arriba de la pestaña se ve si está conectada y si puede cambiar precios. Si dice que <b>falta permiso</b>: en el Portal de Partners de Tienda Nube, en la app de Gráfica Límite, hay que sumar el permiso de <b>Productos (leer y escribir)</b>, volver a instalar la app en la tienda para aceptar el permiso nuevo y tocar "🔄 Revisar conexión".</p>
     <h3>📦 Pestañas "Stock ML" y "Stock Tienda Nube" (desde el 04/12)</h3>
@@ -1698,16 +1791,18 @@
     <p><b>Ordenar y columnas:</b> clic en el título de una columna ordena por ella (primero de menor a mayor, otro clic de mayor a menor, otro clic la saca). Con <b>Shift + clic</b> sumás otro nivel (ej. SKU y después Stock actual). Desde el celular, o para armar varios niveles, usá <b>"⇅ Orden"</b>. Con <b>"☰ Columnas"</b> elegís qué columnas ver (Comparte stock, Precio y Dato vienen ocultas). Tu orden y tus columnas quedan guardados en este navegador.</p>
     <p><b>Cambiar el stock:</b> escribís el número en <b>"Stock nuevo"</b> (Enter o ↓ pasa a la fila de abajo; podés pegar una columna de Excel y se reparte hacia abajo). Con <b>"cargarlo en todas las publicaciones del mismo SKU"</b> prendido (viene prendido), el número se copia a <b>todas</b> las publicaciones y variaciones de ese SKU. Si en alguna <b>no</b> lo querés, tocá la <b>✕</b> de esa fila. Apagado, solo cambia la fila donde escribís. También podés seleccionar filas (casilla de la izquierda) y usar la barra: <b>Poner</b> un número, <b>Sumar</b> (o restar con signo -) al stock actual, <b>Agotar (0)</b>, <b>Reponer (9.999)</b> y, en Tienda Nube, <b>∞ Infinito</b>. Nada se aplica todavía: las filas cargadas quedan en naranja.</p>
     <p><b>Revisar y confirmar:</b> con <b>"🔍 Revisar cambios"</b> la app lee <b>en vivo</b> cada fila y te muestra stock actual → nuevo, qué no se puede cambiar y los avisos. Recién con <b>"✅ Confirmar y aplicar"</b> se cambia (en tandas de 10 en ML y 12 en la tienda). Después de cada cambio la app <b>vuelve a leer</b> el stock y lo compara: <b>Aplicado</b> = verificado; <b>Sin confirmar</b> = lo aceptaron pero todavía se ve el anterior (revisalo en unos minutos); <b>Con error</b> = no se pudo, el motivo está en la fila y el número queda cargado para reintentar. A partir de 50 cambios se pide una confirmación extra.</p>
-    <p><b>Lo que Mercado Libre no deja (y la app te avisa):</b> las publicaciones en <b>Full</b> no se pueden cambiar (el stock lo maneja ML; se repone mandando mercadería a Full): aparecen con el casillero gris y no se tocan aunque cargues el SKU. Las finalizadas o en revisión tampoco. Si una publicación activa queda con <b>stock 0, ML la pausa</b> sola, y si estaba pausada por falta de stock y le cargás stock, <b>ML la reactiva</b>; una pausada a mano sigue pausada. Algunas publicaciones <b>comparten el stock</b> en ML (mismo producto, por ejemplo la de catálogo y la tradicional; se ven con 🔗): si cambiás una, ML cambia la otra. Por eso, si cargás números distintos en dos que comparten stock, la revisión las marca con problema.</p>
+    <p><b>Lo que Mercado Libre no deja (y la app te avisa):</b> las publicaciones en <b>Full</b> no se pueden cambiar (el stock lo maneja ML; se repone mandando mercadería a Full): aparecen con el casillero gris y no se tocan aunque cargues el SKU. Las finalizadas o en revisión tampoco. Si una publicación activa queda con <b>stock 0, ML la pausa</b> sola. Algunas publicaciones <b>comparten el stock</b> en ML (mismo producto, por ejemplo la de catálogo y la tradicional; se ven con 🔗): si cambiás una, ML cambia la otra. Por eso, si cargás números distintos en dos que comparten stock, la revisión las marca con problema.</p>
+    <p><b>▶️ Cargar stock reactiva la publicación (Stock ML, desde el 17/12):</b> cuando le cargás stock (escribiendo el número, pegando, o con Poner, Sumar o Reponer) a una publicación <b>pausada</b>, la app además la <b>reactiva</b> en Mercado Libre, esté pausada por falta de stock o a mano. Si ya tenía ese stock, solo la reactiva. En la revisión cada una lleva el cartelito <b>"▶️ Se reactiva"</b> y la tarjeta "Se reactivan" las cuenta: si alguna tiene que seguir pausada, cancelá y sacala con la <b>✕</b> de su fila en la planilla. Después de aplicar, la app la lee de nuevo: <b>Reactivada</b> = quedó activa; <b>Sigue pausada</b> = el stock se cargó pero Mercado Libre no la reactivó, y el motivo está en la fila. Con stock 0 no se reactiva nada.</p>
     <p><b>⏸️ Pausar y ▶️ Reactivar publicaciones (solo Stock ML, desde el 09/12):</b> tildá las filas con la casilla de la izquierda y tocá <b>"⏸️ Pausar"</b> o <b>"▶️ Reactivar"</b> en la barra de selección. Igual que con el stock, primero se abre la revisión: la app lee <b>en vivo</b> cada publicación y te muestra estado actual → nuevo, cuáles ya estaban así, cuáles no se pueden y los avisos. Recién con <b>"✅ Confirmar"</b> se cambia en Mercado Libre, y se verifica leyendo de nuevo. Para tener en cuenta:</p>
     <ul>
       <li>El estado es de la <b>publicación entera</b>: si tiene variaciones, se pausan (o reactivan) todas juntas. Si tildás dos variaciones de la misma publicación, cuenta como una.</li>
-      <li>Una publicación pausada <b>por falta de stock</b> se reactiva sola cuando le cargás stock. Si la pausás a mano, queda pausada <b>aunque le cargues stock</b>, hasta que la reactives.</li>
-      <li>Para <b>reactivar</b>, la publicación tiene que tener stock: si tiene 0, primero cargale stock (y si estaba pausada por falta de stock, se reactiva sola).</li>
+      <li>Si pausás una publicación, queda pausada hasta que la reactives <b>o le cargues stock desde esta app</b> (eso también la reactiva).</li>
+      <li>Para <b>reactivar</b> con el botón, la publicación tiene que tener stock: si tiene 0, cargale stock directamente y se reactiva en el mismo paso.</li>
       <li>Las de <b>Full</b> se pueden pausar: pausadas no se venden, pero la mercadería sigue en el depósito de Mercado Libre.</li>
       <li>Las finalizadas, en revisión de ML o inactivas no se pueden pausar ni reactivar.</li>
       <li>Cada pausa y reactivación queda en el <b>"🕘 Historial de stock"</b> con quién, cuándo y estado antes → después.</li>
     </ul>
+    <p><b>📂 Categorías en Stock Tienda Nube (desde el 11/12):</b> a la izquierda de la planilla está el <b>árbol de categorías</b> de la tienda (en el celular, en el botón "📂 Categoría" arriba de los filtros). <b>▸</b> abre una rama para ver sus subcategorías; tocando el nombre de una categoría la planilla muestra solo las variantes de <b>esa categoría y todas sus subcategorías</b> (se combina con la búsqueda y los demás filtros). "Todas" vuelve a mostrar todo; también la ✕ del cartelito naranja que aparece junto a los filtros. "Buscar categoría" la encuentra por nombre; ⊞ / ⊟ abren o cierran todas las ramas; ‹ pliega el panel para ganar espacio (📂 lo vuelve a abrir). El número de cada categoría = variantes que tiene contando sus subcategorías. Las marcadas <b>"oculta"</b> no se ven en la tienda. <b>"Sin categoría"</b> junta los productos que no están en ninguna (aparece solo si hay). La rama <b>Marcas</b> no se muestra (decisión de Gerencia). El mismo árbol está en "🛍️ Precios Tienda Nube".</p>
     <p><b>Tienda Nube:</b> el stock puede ser un número o <b>∞</b> (infinito: la tienda no controla stock y siempre se puede comprar). Escribí "∞" o "inf" en la celda. Con stock 0 la variante se muestra sin stock.</p>
     <p><b>Quién puede:</b> todos los usuarios de la app <b>ven</b> el stock y el historial. <b>Cambiarlo</b> pueden Gerencia y el usuario del sector <b>Stock</b> (permiso "editar_stock"; lo controla el servidor, no esta página). Hoy el usuario Stock tiene acceso completo a la app, igual que Gerencia (salvo gestionar tickets). Si más adelante se suma un usuario que no sea de Gerencia, entra directo a "📦 Stock ML" y no ve las pestañas de promociones y precios.</p>
     <p><b>"🕘 Historial de stock":</b> cada cambio aplicado queda guardado con fecha, quién, SKU, publicación, stock <b>antes → pedido → lo que quedó</b> (o, en las pausas y reactivaciones, el estado antes → después), resultado y avisos. Se busca por SKU, MLA o título, por fechas y por quién; se baja a CSV. No se puede editar ni borrar desde la app. Arranca el 04/12/2026. <b>"⬇️ CSV de la vista"</b> baja la planilla filtrada con las columnas que estás viendo.</p>
@@ -1971,7 +2066,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-12-09.2";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-17.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -6840,7 +6935,7 @@
   }
 
   // ---------- conexión ----------
-  function tnAlEntrar() { if (!tn.consultado) tnCargarConexion(); }
+  function tnAlEntrar() { if (!tn.consultado) tnCargarConexion(); ctTnAlEntrar(); }   // ctTnAlEntrar: árbol de categorías (v2026-12-11.1)
   function tnCargarConexion() {
     tn.consultado = true;
     var el = document.getElementById("tnConexion");
@@ -6887,7 +6982,7 @@
   function tnCrearFila(v) {
     v = v || {};
     var tr = document.createElement("tr");
-    tr.innerHTML = '<td><input class="tn-sku" type="text" placeholder="SKU" spellcheck="false" aria-label="SKU"></td>' +
+    tr.innerHTML = '<td><input class="tn-sku" type="text" placeholder="SKU" spellcheck="false" aria-label="SKU"><div class="tn-prod"></div></td>' +   // tn-prod: v2026-12-11.1
       '<td><input class="tn-precio" type="text" inputmode="decimal" placeholder="Precio" aria-label="Precio"></td>' +
       '<td><input class="tn-promo" type="text" inputmode="decimal" placeholder="opcional" aria-label="Precio promocional"></td>' +
       '<td class="acc"><button type="button" class="btn-x" title="Quitar fila" aria-label="Quitar fila">✕</button></td>';
@@ -6915,6 +7010,7 @@
     var n = 0;
     Array.prototype.forEach.call(document.getElementById("tnGrillaBody").rows, function (tr) { if (tr.querySelector(".tn-sku").value.trim()) n++; });
     document.getElementById("tnContador").textContent = n ? n + " SKU cargado" + (n === 1 ? "" : "s") : "";
+    ctTnPintarProductos();   // v2026-12-11.1: producto de la tienda debajo de cada SKU
   }
   // Pega un bloque de Excel (SKU · Precio · Precio promocional) desde la celda donde estás, hacia abajo.
   function tnPegar(e, trInicio, colInicio) {
@@ -6958,9 +7054,41 @@
       else if (promo !== null && !(isFinite(promo) && promo >= 0)) error = "precio promocional inválido (para quitarlo escribí \"quitar\")";
       else if (pr === "" && po === "") error = "no hay nada para cambiar: cargá el precio, o escribí \"quitar\" en Promocional";
       else if (precio !== null && promo > 0 && !(promo < precio)) error = "el precio promocional tiene que ser menor al precio";
-      out.push({ sku: sku, precio: precio === null ? null : Math.round(precio * 100) / 100, promo: promo === null ? null : Math.round(promo * 100) / 100, error: error });
+      out.push({ sku: sku, precio: precio === null ? null : Math.round(precio * 100) / 100, promo: promo === null ? null : Math.round(promo * 100) / 100, error: error, precioTexto: pr });
     });
     return out;
+  }
+
+  // ---------- filas con problema (v2026-12-15.1, pedido de Gerencia 15/12) ----------
+  // Una fila mala (precio en 0, vacío o con error de Excel, promocional >= precio…) ya no frena la vista previa: se saltea.
+  //   SKU que NO está en la tienda  -> "No está en TN": se ignora, no hay nada para corregir.
+  //   SKU que SÍ está en la tienda  -> "Con problema": no se cambia y se avisa, para que no pase inadvertido.
+  //   No se pudo leer el catálogo   -> "Con problema", aclarando que no se pudo revisar.
+  function tnClaveSku(s) { return String(s || "").replace(/\s+/g, " ").trim().toUpperCase(); }   // misma regla que claveSku de tn-precios
+  function tnLeerCatalogoParaRevisar() {
+    if (ctDatos) return Promise.resolve();
+    return ctCargar().catch(function () { /* sin catálogo: tnClasificarMalas lo aclara en cada fila */ });
+  }
+  function tnClasificarMalas(malas) {
+    var enTienda = null;   // null = no se sabe (catálogo sin leer o vacío): nunca se da por "no está"
+    if (ctDatos && ctDatos.filas.length) {
+      enTienda = {};
+      ctDatos.filas.forEach(function (v) { var k = tnClaveSku(v.sku); if (k && !enTienda[k]) enTienda[k] = v; });
+    }
+    return malas.map(function (f) {
+      var motivo = f.error + (f.error === "precio inválido" && f.precioTexto ? ' ("' + f.precioTexto.slice(0, 40) + '")' : "");
+      if (!f.sku) return { sku: "(sin SKU)", estado: "INVALIDO", salteada: true, detalle: motivo };
+      var v = enTienda ? enTienda[tnClaveSku(f.sku)] : null;
+      if (v) return { sku: f.sku, estado: "INVALIDO", salteada: true, titulo: v.producto + (v.variante ? " · " + v.variante : ""), publicado: v.publicado, precio_antes: v.precio, promo_antes: v.promo,
+        detalle: motivo + ". Está en la tienda: no se cambia hasta que lo corrijas." };
+      if (enTienda) return { sku: f.sku, estado: "SKU_NO_ENCONTRADO", salteada: true, detalle: "no está en la tienda: se ignora (" + motivo + ")" };
+      return { sku: f.sku, estado: "INVALIDO", salteada: true, detalle: motivo + ". No se pudo revisar si está en la tienda." };
+    });
+  }
+  function tnTextoSalteadas(salteadas) {
+    var fuera = salteadas.filter(function (f) { return f.estado === "SKU_NO_ENCONTRADO"; }).length, revisar = salteadas.length - fuera;
+    return (fuera ? " Se ignoraron " + fuera + " fila(s) con problema de SKU que no están en la tienda." : "") +
+      (revisar ? " ⚠️ " + revisar + " fila(s) con problema para revisar: no se cambian (tocá \"Con problema\" para verlas)." : "");
   }
 
   // ---------- preview ----------
@@ -6968,17 +7096,21 @@
     var filas = tnLeerGrilla();
     if (!filas.length) { tnSetEstado("tnEstadoCarga", "Cargá al menos un SKU y su precio.", "err"); return; }
     var malas = filas.filter(function (f) { return f.error; });
-    if (malas.length) { tnSetEstado("tnEstadoCarga", malas.length + " fila(s) con problemas: " + malas.slice(0, 3).map(function (f) { return (f.sku || "(sin SKU)") + ": " + f.error; }).join(" · ") + ". Corregilas o borralas.", "err"); return; }
+    filas = filas.filter(function (f) { return !f.error; });
+    if (!filas.length) { tnSetEstado("tnEstadoCarga", "Ninguna fila se puede previsualizar. " + malas.length + " con problemas: " + malas.slice(0, 3).map(function (f) { return (f.sku || "(sin SKU)") + ": " + f.error; }).join(" · ") + ".", "err"); return; }
     if (filas.length > TN_MAX_SKUS) { tnSetEstado("tnEstadoCarga", "Máximo " + TN_MAX_SKUS + " SKU por vez.", "err"); return; }
     tn.trabajando = true; tn.resultado = null; tn.filtro = null; tn.preview = [];
     tnActualizarBotones();
     tnSetEstado("tnEstadoCarga", "Leyendo el catálogo de Tienda Nube y armando la vista previa…");
+    var catalogoListo = malas.length ? tnLeerCatalogoParaRevisar() : Promise.resolve();   // en paralelo con el preview
     tnPedir({ accion: "preview", skus: filas.map(function (f) { return { sku: f.sku, precio: f.precio, promo: f.promo }; }) }, TN_TIMEOUT_PREVIEW_MS,
       function (n, espera) { tnSetEstado("tnEstadoCarga", "Falló la conexión, reintento " + n + " en " + Math.round(espera / 1000) + " s…"); })
+      .then(function (d) { return catalogoListo.then(function () { return d; }); })
       .then(function (d) {
-        tn.preview = d.filas || [];
+        var salteadas = tnClasificarMalas(malas);
+        tn.preview = (d.filas || []).concat(salteadas);
         var r = d.resumen || {};
-        tnSetEstado("tnEstadoCarga", "Vista previa lista: " + (r.a_actualizar || 0) + " variante(s) a actualizar. No se cambió nada todavía.", "ok");
+        tnSetEstado("tnEstadoCarga", "Vista previa lista: " + (r.a_actualizar || 0) + " variante(s) a actualizar. No se cambió nada todavía." + tnTextoSalteadas(salteadas), "ok");
         document.getElementById("tnPanelResultado").classList.remove("oculto");
         tnRender();
       })
@@ -7011,9 +7143,9 @@
         : "Variantes de Tienda Nube a las que se les va a cambiar el precio y/o el precio promocional. Sale de comparar lo que cargaste con el catálogo de la tienda leído recién. Un SKU que está en varias variantes cuenta una vez por variante. Clic para filtrar.",
         res ? "Aplicadas" : "A actualizar", n("OK")) +
       tnKpi("SIN_CAMBIOS", "Variantes que ya tienen ese precio (y ese precio promocional): no se tocan. Clic para filtrar.", "Sin cambios", n("SIN_CAMBIOS")) +
-      tnKpi("NO_ENCONTRADO", "SKU que no tiene ninguna variante de Tienda Nube. Se busca exacto y, si no aparece, sin importar mayúsculas ni espacios de más. Revisá cómo está escrito en la tienda. Clic para filtrar.", "No están en TN", n("NO_ENCONTRADO")) +
-      tnKpi("PROBLEMA", res ? "Variantes que no se pudieron cambiar: Tienda Nube lo rechazó, la variante ya no existe o el precio promocional quedaba por encima del precio. El motivo está en la fila. Clic para filtrar."
-        : "Filas que no se van a aplicar: precio inválido o un precio promocional que queda igual o por encima del precio. El motivo está en la fila. Clic para filtrar.", "Con problema", n("PROBLEMA")) +
+      tnKpi("NO_ENCONTRADO", "SKU que no tiene ninguna variante de Tienda Nube. Se busca exacto y, si no aparece, sin importar mayúsculas ni espacios de más. Revisá cómo está escrito en la tienda. Incluye las filas sin precio válido cuyo SKU no está en la tienda: se ignoran. Clic para filtrar.", "No están en TN", n("NO_ENCONTRADO")) +
+      tnKpi("PROBLEMA", res ? "Variantes que no se pudieron cambiar: Tienda Nube lo rechazó, la variante ya no existe, el precio promocional quedaba por encima del precio o la fila vino con un precio inválido. El motivo está en la fila. Clic para filtrar."
+        : "Filas que no se van a aplicar aunque el SKU esté en la tienda: precio inválido, vacío o en 0, o un precio promocional que queda igual o por encima del precio. No frenan al resto. El motivo está en la fila. Clic para filtrar.", "Con problema", n("PROBLEMA")) +
       tnKpi("GRANDE", "Variantes cuyo precio cambia 40 % o más (para o arriba o para abajo). Suele ser un error de tipeo: revisalas antes de aplicar. Clic para filtrar.", "Cambio ≥ 40 %", n("GRANDE")) +
       tnKpi("PROMO", "Variantes a las que se les pone, cambia o quita el precio promocional (precio tachado). Incluye las que tenían uno y lo pierden porque la columna Promocional quedó vacía con \"Promocional vacío: Quitar el que tenga\". Clic para filtrar.", "Cambia el promocional", n("PROMO"));
     var el = document.getElementById("tnResumen");
@@ -7818,7 +7950,8 @@
   function stNuevoEstado(canal) {
     return {
       canal: canal, filas: [], porClave: {}, porItem: {}, cargado: false, cargando: false, info: null, puedeEditar: false, esAdmin: null,
-      filtro: { q: "", exacto: false, enTitulo: false, estado: "todas", logistica: "todas", mostrar: "todas", kpi: null },
+      filtro: { q: "", exacto: false, enTitulo: false, estado: "todas", logistica: "todas", mostrar: "todas", kpi: null, cat: null },  // cat: v2026-12-11.1 (solo TN)
+      catSet: null,   // v2026-12-11.1: { product_id: true } de la categoría elegida (null = todas)
       orden: STOCK_ORDEN_DEFAULT[canal].slice(), ocultas: null, pagina: 0, porPagina: STOCK_CFG.porPagina, propagar: true,
       sel: {}, vistaCache: null, vivoEnCurso: false, timerFiltro: null, panel: null, ultimaCarga: null,
     };
@@ -7953,6 +8086,7 @@
     var s = stk[canal];
     if (s.cargando) return Promise.resolve();
     s.cargando = true;
+    if (canal === "tn") ctEstadoCarga("stocktn", true, null);
     stSetInfo(canal, canal === "ml" ? "Cargando el catálogo de publicaciones…" : "Leyendo el catálogo de la tienda…");
     var pEstado = stockPedir(canal, { accion: "estado" }, STOCK_CFG.timeout.estado);
     var pCat = stockPedir(canal, { accion: "catalogo" }, STOCK_CFG.timeout.catalogo);
@@ -7965,6 +8099,7 @@
       stConservar(s, filas);
       s.filas = filas;
       stIndexar(s);
+      if (canal === "tn") ctActualizar(cat);   // v2026-12-11.1: árbol de categorías (compartido con Precios TN)
       s.cargado = true;
       s.ultimaCarga = new Date().toISOString();
       s.vistaCache = null;
@@ -7973,8 +8108,9 @@
       if (canal === "ml") stVivoAutomatico(canal);
     }).catch(function (e) {
       stSetInfo(canal, "No se pudo cargar: " + escapeHtml(e.message) + ' <button class="chico secondary" type="button" data-st="recargar">Reintentar</button>', "err");
+      if (canal === "tn") ctEstadoCarga("stocktn", false, e.message);
       if (s.cargado) stRender(canal);
-    }).then(function () { s.cargando = false; });
+    }).then(function () { s.cargando = false; if (canal === "tn") ctEstadoCarga("stocktn", false); });
   }
   function stFilasMl(cat) {
     var col = {};
@@ -8109,6 +8245,21 @@
       (viejos.length ? ' <button class="chico secondary" type="button" data-st="vivo"' + (s.vivoEnCurso ? " disabled" : "") + ">🔄 Leer en vivo (" + stFmtNum(viejos.length) + ")</button>" : "");
   }
 
+  // ---------- CATEGORÍAS (v2026-12-11.1, solo Tienda Nube) ----------
+  // El árbol lo dibuja el módulo "Árbol de categorías" (ct*). Acá: qué cuenta (variantes) y cómo filtra la planilla.
+  function stRegistrarCategorias() {
+    var s = stk.tn;
+    ctRegistrar("stocktn", {
+      el: document.getElementById("sttnCat"), unidad: "variantes",
+      ayuda: "Árbol de categorías de la tienda online (sin la rama Marcas). Tocá una categoría y la planilla muestra solo sus variantes y las de todas sus subcategorías; ▸ abre la rama. " +
+        "El número de cada categoría = variantes que hay en ella y en sus subcategorías (todas, sin contar los otros filtros). Datos: catálogo de Tienda Nube leído en vivo (🔄 o Recargar lo vuelve a leer). Las marcadas \"oculta\" no se ven en la tienda.",
+      filas: function () { return s.filas; },
+      alElegir: function (sel) { s.filtro.cat = sel; s.catSet = ctProductos(sel); s.filtro.kpi = null; stCambioFiltro("tn", true); },
+      alActualizar: function () { var v = ctVistas.stocktn; s.filtro.cat = v ? v.sel : null; s.catSet = ctProductos(s.filtro.cat); s.vistaCache = null; },
+      recargar: function () { stCargar("tn"); },
+    });
+  }
+
   // ---------- FILTROS / ORDEN ----------
   function stCoincide(r, terminos, f) {
     if (!terminos.length) return true;
@@ -8144,6 +8295,7 @@
         if (f.logistica === "propio" && r.es_full) return false;
         if (f.logistica === "full" && !r.es_full) return false;
       } else {
+        if (f.cat != null && !(s.catSet && s.catSet[r.product_id])) return false;   // v2026-12-11.1: categoría + subcategorías
         if (f.estado === "publicado" && !r.publicado) return false;
         if (f.estado === "nopub" && r.publicado) return false;
         if (f.logistica === "inf" && !r.infinito) return false;
@@ -8219,6 +8371,7 @@
           '<button class="chico secondary" type="button" data-st="historial" title="Qué stock se cambió, cuándo y quién">🕘 Historial de stock</button>' +
         "</span></div>" +
       '<div class="st-info" id="' + p + 'Info">Cargando…</div>' +
+      (esML ? "" : '<div class="ct-layout"><aside class="ct-panel" id="sttnCat"></aside><div class="ct-main">') +   // v2026-12-11.1: árbol de categorías
       '<div class="st-filtros">' +
         '<div class="st-f st-f-buscar"><label for="' + p + 'Buscar">Buscar SKU</label><input type="search" id="' + p + 'Buscar" data-st-f="q" autocomplete="off" placeholder="Ej. 128 - I A 0.35mm (varios: separalos con coma)"></div>' +
         '<div class="st-f"><label for="' + p + 'Estado">' + (esML ? "Estado" : "Publicación") + '</label><select id="' + p + 'Estado" data-st-f="estado">' + selEstado + "</select></div>" +
@@ -8228,6 +8381,7 @@
       '<div class="st-f-checks">' +
         '<label><input type="checkbox" id="' + p + 'Exacto" data-st-f="exacto"> SKU exacto</label>' +
         '<label><input type="checkbox" id="' + p + 'EnTitulo" data-st-f="enTitulo"> Buscar también en ' + (esML ? "título, MLA y variación" : "producto y variante") + "</label>" +
+        (esML ? "" : '<span class="ct-chip-lugar" id="sttnCatChip"></span>') +
       "</div>" +
       '<div class="st-kpis" id="' + p + 'Kpis"></div>' +
       '<div id="' + p + 'Edicion">' +
@@ -8246,6 +8400,7 @@
       '<div class="caja-scroll st-scroll"><table class="st-tabla" id="' + p + 'Tabla"></table></div>' +
       '<div class="st-pie"><span class="contador-filas" id="' + p + 'Contador"></span><span class="st-paginas" id="' + p + 'Paginas"></span></div>' +
       '<div class="st-aplicar-barra" id="' + p + 'Aplicar"></div>' +
+      (esML ? "" : "</div></div>") +
     "</div>";
   }
   function stKpi(help, label, valor, extra) {
@@ -8292,7 +8447,7 @@
         '<input type="text" inputmode="numeric" id="st' + canal + 'MasSumar" placeholder="+/- N" aria-label="Sumar o restar a las seleccionadas"> <button class="chico secondary" type="button" data-st="mas-sumar" title="Suma (o resta, con signo -) al stock actual">Sumar</button>' +
         '<span class="st-sep"></span>' +
         '<button class="chico secondary" type="button" data-st="mas-cero" title="Pone stock 0 a las seleccionadas">Agotar (0)</button>' +
-        '<button class="chico secondary" type="button" data-st="mas-reponer" title="Pone ' + stFmtNum(STOCK_CFG.reponer) + ' a las seleccionadas">Reponer (' + stFmtNum(STOCK_CFG.reponer) + ")</button>" +
+        '<button class="chico secondary" type="button" data-st="mas-reponer" title="Pone ' + stFmtNum(STOCK_CFG.reponer) + ' a las seleccionadas' + (canal === "ml" ? ". Las que estén pausadas, además se reactivan" : "") + '">Reponer (' + stFmtNum(STOCK_CFG.reponer) + ")</button>" +
         (canal === "tn" ? '<button class="chico secondary" type="button" data-st="mas-inf" title="Stock infinito (sin límite)">∞ Infinito</button>' : "") +
         (canal === "ml" ? '<span class="st-sep"></span>' +
           '<button class="chico secondary st-btn-pausar" type="button" data-st="pub-pausar" id="stmlPausar" title="Pausa en Mercado Libre las publicaciones de las filas seleccionadas. Antes de aplicar se revisa en vivo y se confirma.">⏸️ Pausar</button>' +
@@ -8425,6 +8580,7 @@
       stEl(canal, "Propagar").checked = s.propagar;
     }
     s.vistaCache = soloDatos ? null : s.vistaCache;
+    if (canal === "tn") { var chip = stEl("tn", "CatChip"); if (chip) chip.innerHTML = ctChip("stocktn"); }
     stRenderKpis(canal);
     stRenderMasivo(canal);
     stRenderHerr(canal);
@@ -8585,6 +8741,7 @@
     var raiz = document.getElementById(canal === "ml" ? "vistaStockML" : "vistaStockTN");
     raiz.innerHTML = stSkeleton(canal);
     var s = stk[canal];
+    if (canal === "tn") stRegistrarCategorias();
     raiz.addEventListener("click", function (e) {
       var t = e.target;
       var b = t.closest ? t.closest("[data-st]") : null;
@@ -8703,7 +8860,7 @@
     document.getElementById("srProgreso").classList.add("oculto");
     document.getElementById("srTitulo").textContent = "🔍 Revisar cambios de stock — " + STOCK_NOMBRE[canal];
     document.getElementById("srIntro").textContent = canal === "ml"
-      ? "La app leyó en vivo cada publicación en Mercado Libre: esto es lo que va a cambiar. Todavía NO se tocó nada. Revisá los avisos (pausas, stock compartido) y confirmá abajo."
+      ? "La app leyó en vivo cada publicación en Mercado Libre: esto es lo que va a cambiar. Todavía NO se tocó nada. Las pausadas que reciben stock también se reactivan (si alguna no querés, cancelá y sacala con ✕ en la planilla). Revisá los avisos y confirmá abajo."
       : "La app leyó en vivo la tienda: esto es lo que va a cambiar. Todavía NO se tocó nada. Confirmá abajo.";
     elSr.classList.remove("oculto");
     srRender();
@@ -8804,6 +8961,18 @@
   }
   function srCuenta(fn) { return (stk.rev ? stk.rev.filas : []).filter(fn).length; }
   function srEstadoDe(f) { return stk.rev && stk.rev.resultados && stk.rev.resultados[srClave(stk.rev.canal, f)] ? stk.rev.resultados[srClave(stk.rev.canal, f)] : null; }
+  /** v2026-12-17.1: cargar stock reactiva las pausadas. El estado es de la publicación: se cuentan publicaciones, no filas. */
+  function srSeReactiva(f) { return f.estado === "OK" && !!f.se_reactiva; }
+  function srReactivadas() {   // { MLA: true (quedó activa) | false (sigue pausada) } según el resultado de cada fila
+    var out = {}, res = (stk.rev && stk.rev.resultados) || {};
+    Object.keys(res).forEach(function (k) {
+      var l = res[k];
+      if (l.reactivada === true) out[l.item_id] = true;
+      else if (l.reactivada === false && out[l.item_id] !== true) out[l.item_id] = false;
+    });
+    return out;
+  }
+  function srCuentaPubs(fn) { var v = {}; (stk.rev ? stk.rev.filas : []).forEach(function (f) { if (fn(f)) v[f.item_id] = true; }); return Object.keys(v).length; }
   function srRenderKpis() {
     var rev = stk.rev, el = document.getElementById("srKpis");
     if (!rev || rev.fase === "revisando") { el.innerHTML = ""; return; }
@@ -8833,12 +9002,18 @@
         kp("El cambio se mandó y lo aceptaron, pero al releer todavía se ve el stock anterior (a veces tarda en reflejarse). Revisalas en unos minutos.", "Sin confirmar", res("SIN_CONFIRMAR"), "r:SIN_CONFIRMAR") +
         kp("Cambios que no se pudieron hacer (el detalle está en la fila). Quedan cargados en la planilla para volver a intentar.", "Con error", res("ERROR"), "r:ERROR") +
         kp("Al momento de aplicar ya tenían ese stock: no se tocaron.", "Sin cambios", res("SIN_CAMBIOS"), "r:SIN_CAMBIOS");
+      if (rev.canal === "ml") {
+        var rx = srReactivadas(), rOk = Object.keys(rx).filter(function (id) { return rx[id]; }).length, rNo = Object.keys(rx).length - rOk;
+        if (rOk) html += kp("Publicaciones que estaban pausadas y quedaron activas al cargarles stock, verificado leyéndolas de nuevo en vivo. Cuenta publicaciones, no filas.", "Reactivadas", rOk, "reactivadas");
+        if (rNo) html += kp("El stock quedó cargado, pero la publicación sigue pausada: Mercado Libre no la reactivó. El motivo está en la fila.", "Siguen pausadas", rNo, "noreactivadas", "pend");
+      }
     } else {
       html = kp("Filas que van a cambiar al confirmar: el stock actual (leído en vivo) es distinto del nuevo.", "A cambiar", srCuenta(function (f) { return f.estado === "OK"; }), "OK") +
         kp("Ya tienen ese stock: no se tocan.", "Sin cambios", srCuenta(function (f) { return f.estado === "SIN_CAMBIOS"; }), "SIN_CAMBIOS");
       if (rev.canal === "ml") {
         html += kp("Publicaciones en Full, finalizadas o en revisión de ML: Mercado Libre no deja cambiarles el stock. No se tocan.", "No se pueden cambiar", srCuenta(function (f) { return f.estado === "NO_EDITABLE"; }), "NO_EDITABLE") +
           kp("Filas con algún problema (número inválido, publicación que ya no existe, o dos publicaciones que comparten stock con números distintos). No se tocan: corregilas en la planilla.", "Con problema", srCuenta(function (f) { return ["INVALIDO", "ERROR", "NO_ENCONTRADA"].indexOf(f.estado) >= 0; }), "problema") +
+          kp("Publicaciones que hoy están pausadas (por falta de stock o a mano) y que al cargarles stock se van a reactivar en Mercado Libre. Cuenta publicaciones, no filas. Si alguna tiene que seguir pausada, cancelá y sacala con la ✕ de su fila en la planilla.", "Se reactivan", srCuentaPubs(srSeReactiva), "reactiva") +
           kp("Publicaciones activas que van a stock 0: Mercado Libre las pausa solas (vuelven a activarse cuando les cargás stock).", "Se pausan", srCuenta(function (f) { return f.estado === "OK" && f.stock_nuevo === 0 && f.status === "active"; }), "pausa") +
           kp("Comparten el stock con otra publicación (mismo producto en ML): el cambio se ve también en esa otra. El detalle dice con cuál.", "Comparten stock", srCuenta(function (f) { return f.estado === "OK" && f.comparte_con && f.comparte_con.length; }), "comparte");
       } else {
@@ -8855,6 +9030,8 @@
     if (!k) return true;
     if (k.indexOf("r:") === 0) { var l = srEstadoDe(f); return !!l && l.estado === k.slice(2); }
     if (k === "problema") return ["INVALIDO", "ERROR", "NO_ENCONTRADA"].indexOf(f.estado) >= 0;
+    if (k === "reactiva") return srSeReactiva(f);
+    if (k === "reactivadas" || k === "noreactivadas") return srReactivadas()[f.item_id] === (k === "reactivadas");
     if (k === "pausa") return f.estado === "OK" && f.stock_nuevo === 0 && f.status === "active";
     if (k === "comparte") return f.estado === "OK" && f.comparte_con && f.comparte_con.length;
     if (k === "cero") return f.estado === "OK" && !f.nuevo_infinito && f.stock_nuevo === 0;
@@ -8883,24 +9060,26 @@
         var quedo = l && (l.estado === "APLICADO" || l.estado === "SIN_CONFIRMAR") ? ' <span class="st-flecha-stock">· quedó</span> <b>' + srStock(l.stock_despues, l.despues_infinito) + "</b>" : "";
         var d = !f.nuevo_infinito && !f.antes_infinito && f.stock_antes != null && f.stock_nuevo != null ? f.stock_nuevo - f.stock_antes : null;
         var detalle = (l && l.detalle) || f.detalle;
-        var avisos = (l && l.avisos) || f.avisos;
+        var avisos = l && l.avisos !== undefined ? l.avisos : f.avisos;
         var pub = esML ? stLinkMla(f.item_id) + (f.variation_id ? ' <span class="st-chip">' + escapeHtml(f.variacion || "var. " + f.variation_id) + "</span>" : "") + (f.es_full ? ' <span class="st-chip full">Full</span>' : "") +
           '<div class="hp-tit">' + escapeHtml(String(f.titulo || "").slice(0, 90)) + "</div>"
           : '<div class="st-tit">' + escapeHtml(f.titulo || "") + "</div>" + (f.publicado === false ? ' <span class="st-chip alerta">No publicado</span>' : "");
+        var chipR = !esML ? "" : l ? (l.reactivada === true ? ' <span class="st-chip ok">▶️ Reactivada</span>' : l.reactivada === false ? ' <span class="st-chip alerta">⏸️ Sigue pausada</span>' : "")
+          : srSeReactiva(f) ? ' <span class="st-chip ok">▶️ Se reactiva</span>' : "";
         return "<tr>" +
           '<td data-l="SKU"><span class="st-sku">' + escapeHtml(f.sku || "—") + "</span></td>" +
           '<td data-l="' + (esML ? "Publicación" : "Producto") + '">' + pub + "</td>" +
           '<td class="num" data-l="Stock">' + antes + ' <span class="st-flecha-stock">→</span> <b>' + nuevo + "</b>" + quedo + "</td>" +
           '<td class="num" data-l="Dif.">' + stDeltaHtml(d) + "</td>" +
-          '<td data-l="Qué pasa"><span class="st-chip ' + info[1] + '">' + escapeHtml(info[0]) + "</span>" +
-            (detalle ? '<div class="' + (est === "SIN_CAMBIOS" || est === "NO_EDITABLE" ? "hp-dim" : "st-detalle") + '">' + escapeHtml(detalle) + "</div>" : "") +
+          '<td data-l="Qué pasa"><span class="st-chip ' + info[1] + '">' + escapeHtml(info[0]) + "</span>" + chipR +
+            (detalle ? '<div class="' + (est === "SIN_CAMBIOS" || est === "NO_EDITABLE" || est === "OK" || (l && l.reactivada === true) ? "hp-dim" : "st-detalle") + '">' + escapeHtml(detalle) + "</div>" : "") +
             (avisos ? '<div class="st-aviso">⚠️ ' + escapeHtml(avisos) + "</div>" : "") + "</td></tr>";
       }).join("");
     tabla.innerHTML = cab + "<tbody>" + cuerpo + "</tbody>";
     document.getElementById("srContador").textContent = rev.filas.length ? filas.length + " de " + rev.filas.length + " filas" : "";
     var ok = srCuenta(function (f) { return f.estado === "OK"; });
     var btn = document.getElementById("btnSrAplicar"), canc = document.getElementById("btnSrCancelar");
-    var puede = stk[rev.canal].puedeEditar;
+    var puede = stk[rev.canal].puedeEditar, nReac = srCuentaPubs(srSeReactiva);
     if (rev.fase === "hecho" || rev.fase === "error") {
       btn.classList.add("oculto"); canc.textContent = "Cerrar";
     } else {
@@ -8908,7 +9087,7 @@
       canc.textContent = rev.fase === "aplicando" ? "Cerrar (sigue aplicando)" : "Cancelar";
       btn.disabled = rev.fase !== "preview" || !ok || !puede;
       btn.textContent = !puede ? "Tu usuario no puede aplicar" : rev.fase === "revisando" ? "Leyendo en vivo…" : rev.fase === "aplicando" ? "Aplicando…"
-        : ok ? "✅ Confirmar y aplicar " + stFmtNum(ok) + (ok === 1 ? " cambio" : " cambios") : "No hay nada para cambiar";
+        : ok ? "✅ Confirmar y aplicar " + stFmtNum(ok) + (ok === 1 ? " cambio" : " cambios") + (nReac ? " (" + stFmtNum(nReac) + (nReac === 1 ? " se reactiva)" : " se reactivan)") : "") : "No hay nada para cambiar";
     }
   }
   /** v2026-12-09.2: tabla y botones del modal en modo "pausar / reactivar". */
@@ -8977,9 +9156,9 @@
       else goE();
       return;
     }
-    var go = function () { srAplicar(ok); };
+    var go = function () { srAplicar(ok); }, nReac = srCuentaPubs(srSeReactiva);
     if (ok.length >= STOCK_CFG.confirmarDesde) {
-      pedirConfirmacion("Vas a cambiar el stock de " + ok.length + (rev.canal === "ml" ? " publicaciones en Mercado Libre." : " variantes en Tienda Nube.") + " Se aplica en tandas y queda en el historial.", go, { titulo: "¿Confirmás " + ok.length + " cambios de stock?", si: "Sí, aplicar" });
+      pedirConfirmacion("Vas a cambiar el stock de " + ok.length + (rev.canal === "ml" ? " publicaciones en Mercado Libre." : " variantes en Tienda Nube.") + (nReac ? " Además, " + nReac + (nReac === 1 ? " publicación pausada se va a reactivar." : " publicaciones pausadas se van a reactivar.") : "") + " Se aplica en tandas y queda en el historial.", go, { titulo: "¿Confirmás " + ok.length + " cambios de stock?", si: "Sí, aplicar" });
     } else go();
   }
   function srAplicar(filasOk) {
@@ -9015,9 +9194,10 @@
     sig(0).then(function () {
       rev.fase = "hecho";
       var n = function (e) { return Object.keys(rev.resultados).filter(function (k) { return rev.resultados[k].estado === e; }).length; };
-      progreso("Listo: " + n("APLICADO") + " aplicados" + (n("SIN_CONFIRMAR") ? ", " + n("SIN_CONFIRMAR") + " sin confirmar" : "") + (n("ERROR") ? ", " + n("ERROR") + " con error" : "") + ".");
-      srSetEstado(fallasHist ? "⚠️ " + fallasHist + " cambios no quedaron guardados en el historial (el stock sí se cambió). Bajá el CSV para tener el registro." : (n("ERROR") ? "Las filas con error siguen cargadas en la planilla para volver a intentar." : ""), fallasHist || n("ERROR") ? "err" : "ok");
-      mostrarToast("Stock " + STOCK_NOMBRE[canal] + ": " + n("APLICADO") + " aplicados" + (n("ERROR") ? ", " + n("ERROR") + " con error" : "") + ".", 6000);
+      var rx = srReactivadas(), rOk = Object.keys(rx).filter(function (id) { return rx[id]; }).length, rNo = Object.keys(rx).length - rOk;
+      progreso("Listo: " + n("APLICADO") + " aplicados" + (rOk ? ", " + rOk + (rOk === 1 ? " publicación reactivada" : " publicaciones reactivadas") : "") + (rNo ? ", " + rNo + (rNo === 1 ? " sigue pausada" : " siguen pausadas") : "") + (n("SIN_CONFIRMAR") ? ", " + n("SIN_CONFIRMAR") + " sin confirmar" : "") + (n("ERROR") ? ", " + n("ERROR") + " con error" : "") + ".");
+      srSetEstado(fallasHist ? "⚠️ " + fallasHist + " cambios no quedaron guardados en el historial (el stock sí se cambió). Bajá el CSV para tener el registro." : (n("ERROR") ? "Las filas con error siguen cargadas en la planilla para volver a intentar." : rNo ? "Hay publicaciones con stock que siguen pausadas: tocá \"Siguen pausadas\" para ver el motivo." : ""), fallasHist || n("ERROR") || rNo ? "err" : "ok");
+      mostrarToast("Stock " + STOCK_NOMBRE[canal] + ": " + n("APLICADO") + " aplicados" + (rOk ? ", " + rOk + (rOk === 1 ? " reactivada" : " reactivadas") : "") + (n("ERROR") ? ", " + n("ERROR") + " con error" : "") + ".", 6000);
     }).catch(function (e) {
       rev.fase = "error";
       progreso("Se cortó en " + rev.hechos + " de " + rev.total + ".");
@@ -9093,12 +9273,13 @@
     var ahora = new Date().toISOString();
     if (l.estado === "APLICADO" || l.estado === "SIN_CONFIRMAR" || l.estado === "SIN_CAMBIOS") {
       if (l.stock_despues !== undefined && l.estado !== "SIN_CONFIRMAR") { r.stock = l.stock_despues; if (canal === "tn") r.infinito = !!l.despues_infinito; }
-      if (l.status_despues) { r.status = l.status_despues; r.sub_status = l.status_despues === "paused" ? ["out_of_stock"] : []; }
+      if (l.status_despues) { r.status = l.status_despues; r.sub_status = l.sub_status_despues || (l.status_despues === "paused" ? ["out_of_stock"] : []); }
       if (canal === "ml" && l.estado === "APLICADO") r.vivo_at = ahora;
       r.nuevo = null; r.origen = null;
     }
-    r.resultado = { estado: l.estado, detalle: l.estado === "APLICADO" ? "a las " + stHora(ahora) : (l.detalle || null), at: ahora };
+    r.resultado = { estado: l.estado, detalle: l.estado === "APLICADO" ? "a las " + stHora(ahora) + (l.reactivada === true ? " · reactivada" : l.reactivada === false ? " · sigue pausada" : "") : (l.detalle || null), at: ahora };
     stPintarFila(canal, r);
+    if (canal === "ml" && l.reactivada !== undefined && l.status_despues) srEstadoAPlanilla(canal, l.item_id, l.status_despues, l.sub_status_despues, null);   // el estado es de todas sus variaciones
     var tabla = stEl(canal, "Tabla"), tr = tabla && tabla.querySelector('tr[data-clave="' + cssEscape(r.clave) + '"]');
     if (tr && l.estado === "APLICADO") { tr.classList.remove("st-flash"); void tr.offsetWidth; tr.classList.add("st-flash"); }
   }
@@ -9122,12 +9303,13 @@
       return;
     }
     stCsv("stock_" + rev.canal + "_" + (rev.resultados ? "resultado" : "revision") + "_" + new Date().toISOString().slice(0, 10) + ".csv",
-      ["sku", esML ? "publicacion" : "producto_variante", "variacion", "titulo", "stock_antes", "stock_nuevo", "stock_quedo", "estado", "detalle", "avisos", esML ? "comparte_con" : "publicado"],
+      ["sku", esML ? "publicacion" : "producto_variante", "variacion", "titulo", "stock_antes", "stock_nuevo", "stock_quedo", "estado", "detalle", "avisos", esML ? "comparte_con" : "publicado"].concat(esML ? ["reactivacion"] : []),
       rev.filas.map(function (f) {
         var l = srEstadoDe(f) || {};
         return [f.sku, esML ? f.item_id : f.product_id + "/" + f.variant_id, esML ? (f.variacion || f.variation_id || "") : "", f.titulo,
           srStock(f.stock_antes, f.antes_infinito), srStock(f.stock_nuevo, f.nuevo_infinito), l.stock_despues !== undefined ? srStock(l.stock_despues, l.despues_infinito) : "",
-          (STOCK_RES[l.estado || f.estado] || [l.estado || f.estado])[0], l.detalle || f.detalle || "", l.avisos || f.avisos || "", esML ? (f.comparte_con || []).join(" ") : (f.publicado === false ? "no" : "si")];
+          (STOCK_RES[l.estado || f.estado] || [l.estado || f.estado])[0], l.detalle || f.detalle || "", l.avisos || f.avisos || "", esML ? (f.comparte_con || []).join(" ") : (f.publicado === false ? "no" : "si")]
+          .concat(esML ? [l.reactivada === true ? "reactivada" : l.reactivada === false ? "sigue pausada" : srSeReactiva(f) && !l.estado ? "se reactiva" : ""] : []);
       }));
   }
   document.getElementById("btnSrAplicar").addEventListener("click", srConfirmar);
@@ -9302,6 +9484,403 @@
     var s = stk[canal];
     if (!s.cargado && !s.cargando) { stRender(canal); stCargar(canal); }
     else if (canal === "ml") stVivoAutomatico(canal);
+  }
+
+  /* ============================================================
+     MÓDULO: Árbol de categorías de Tienda Nube (v2026-12-11.1)
+     Pedido de Gerencia (11/12): navegar por categorías y subcategorías en "📦 Stock Tienda Nube" y en
+     "🛍️ Precios Tienda Nube". Elegir una categoría = esa categoría + TODAS sus subcategorías.
+     Datos: tn-stock v2, acción "catalogo" (categorias[] + producto_categorias { product_id: [ids] }).
+     Un solo catálogo para las dos pestañas (ctDatos): lo carga la primera que lo necesita; "Recargar" lo actualiza.
+     La rama "Marcas" no se muestra (CT_CFG.raicesOcultas, decisión de Gerencia 11/12).
+     Cada pestaña registra su "vista" (ctRegistrar): dónde se dibuja, qué cuenta (variantes o SKU) y qué hace al elegir.
+     PARA CRECER: otra rama oculta = sumar su id en raicesOcultas. Otra pestaña con árbol = otro ctRegistrar.
+     ============================================================ */
+  var CT_CFG = {
+    raicesOcultas: [40836844],        // "Marcas" (Gerencia 11/12: no la necesita)
+    idSin: "sin",                     // nodo virtual: productos sin ninguna categoría (fuera de las ramas ocultas)
+    lsPlegado: "gl_ct_plegado_",      // + vista: panel lateral plegado (solo computadora), por navegador
+    maxProfundidad: 12,               // corte de seguridad ante datos raros (ciclos)
+  };
+  var ctDatos = null;                 // { leido_at, filas: [variantes de tn-stock], arbol }
+  var ctCargando = null;              // promesa de la carga en curso (para no pedir dos veces)
+  var ctVistas = {};                  // vista -> estado de esa pestaña (ver ctRegistrar)
+
+  // ---------- datos ----------
+  /** Arma el árbol a partir de la respuesta de tn-stock "catalogo". Saca las ramas ocultas (Marcas). */
+  function ctArmarArbol(cat) {
+    var nodos = {}, raices = [], ocultas = {};
+    CT_CFG.raicesOcultas.forEach(function (id) { ocultas[id] = true; });
+    (cat.categorias || []).forEach(function (c) {
+      var id = Number(c.id);
+      if (!(id > 0)) return;
+      nodos[id] = { id: id, nombre: String(c.nombre || ("Categoría " + id)), parent: c.parent == null ? null : Number(c.parent), visible: c.visible !== false, hijos: [] };
+    });
+    // ¿la categoría o algún antecesor está en una rama oculta?
+    function enRamaOculta(id) {
+      var n = nodos[id], vueltas = 0;
+      while (n && vueltas++ < CT_CFG.maxProfundidad) { if (ocultas[n.id]) return true; n = n.parent != null ? nodos[n.parent] : null; }
+      return false;
+    }
+    Object.keys(nodos).forEach(function (k) { if (enRamaOculta(Number(k))) delete nodos[k]; });
+    Object.keys(nodos).forEach(function (k) {
+      var n = nodos[k], padre = n.parent != null ? nodos[n.parent] : null;
+      if (padre && padre !== n) padre.hijos.push(n.id); else raices.push(n.id);   // huérfana -> raíz (no se pierde)
+    });
+    function porNombre(a, b) { return nodos[a].nombre.localeCompare(nodos[b].nombre, "es", { numeric: true, sensitivity: "base" }); }
+    raices.sort(porNombre);
+    Object.keys(nodos).forEach(function (k) { nodos[k].hijos.sort(porNombre); });
+    // Categorías de cada producto + sus antecesores (así "esa categoría" = estar en ella o en una subcategoría)
+    var prodCats = {};
+    var pc = cat.producto_categorias || {};
+    Object.keys(pc).forEach(function (pid) {
+      var set = {};
+      (pc[pid] || []).forEach(function (id) {
+        var n = nodos[id], vueltas = 0;
+        while (n && vueltas++ < CT_CFG.maxProfundidad) { set[n.id] = true; n = n.parent != null ? nodos[n.parent] : null; }
+      });
+      prodCats[pid] = Object.keys(set).map(Number);
+    });
+    return { nodos: nodos, raices: raices, prodCats: prodCats, error: cat.categorias_error || null, total: Object.keys(nodos).length };
+  }
+  /** Guarda el catálogo compartido y redibuja los árboles. Lo llama Stock TN al cargar y Precios TN al pedirlo. */
+  function ctActualizar(cat) {
+    ctDatos = { leido_at: cat.leido_at || new Date().toISOString(), filas: cat.filas || [], arbol: ctArmarArbol(cat) };
+    Object.keys(ctVistas).forEach(function (k) {
+      var v = ctVistas[k];
+      if (v.sel != null && v.sel !== CT_CFG.idSin && !ctDatos.arbol.nodos[v.sel]) v.sel = null;   // la categoría ya no existe
+      if (v.alActualizar) v.alActualizar();
+      ctRender(k);
+    });
+  }
+  /** Lee el catálogo de la tienda (tn-stock) para una pestaña que no tiene sus propias filas (Precios TN). */
+  function ctCargar() {
+    if (ctCargando) return ctCargando;
+    Object.keys(ctVistas).forEach(function (k) { ctVistas[k].cargando = true; ctVistas[k].errorCarga = null; ctRender(k); });
+    ctCargando = stockPedir("tn", { accion: "catalogo" }, STOCK_CFG.timeout.catalogo).then(function (cat) {
+      ctActualizar(cat);
+    }).catch(function (e) {
+      Object.keys(ctVistas).forEach(function (k) { ctVistas[k].errorCarga = e.message; });
+      throw e;
+    }).then(function () {
+      ctCargando = null;
+      Object.keys(ctVistas).forEach(function (k) { ctVistas[k].cargando = false; ctRender(k); });
+    }, function (e) {
+      ctCargando = null;
+      Object.keys(ctVistas).forEach(function (k) { ctVistas[k].cargando = false; ctRender(k); });
+      throw e;
+    });
+    return ctCargando;
+  }
+  /** Estado de carga de una vista cuya pestaña lee el catálogo por su cuenta (Stock TN). error undefined = no cambia. */
+  function ctEstadoCarga(vista, cargando, error) {
+    var v = ctVistas[vista];
+    if (!v) return;
+    v.cargando = cargando;
+    if (error !== undefined) v.errorCarga = error;
+    ctRender(vista);
+  }
+  /** Categorías (con antecesores) de un producto. [] = sin categoría. */
+  function ctCatsDe(pid) { return (ctDatos && ctDatos.arbol.prodCats[pid]) || []; }
+  /** ¿El producto está en la categoría elegida (o en alguna subcategoría)? sel null = todas. */
+  function ctPertenece(pid, sel) {
+    if (sel == null) return true;
+    var cats = ctCatsDe(pid);
+    if (sel === CT_CFG.idSin) return !cats.length;
+    return cats.indexOf(Number(sel)) >= 0;
+  }
+  /** Conjunto { product_id: true } de la categoría elegida (para filtrar rápido). */
+  function ctProductos(sel) {
+    var out = {};
+    if (!ctDatos || sel == null) return null;
+    ctDatos.filas.forEach(function (f) { if (ctPertenece(f.product_id, sel)) out[f.product_id] = true; });
+    return out;
+  }
+  /** Cuenta por categoría (con subcategorías): variantes o SKU distintos. Devuelve { id: n, "": total, sin: n }. */
+  function ctContar(filas, unidad) {
+    var sets = { "": {} };
+    sets[CT_CFG.idSin] = {};
+    (filas || []).forEach(function (f) {
+      var clave = unidad === "sku" ? String(f.sku || "").trim() : f.product_id + "/" + f.variant_id;
+      if (!clave) return;
+      sets[""][clave] = true;
+      var cats = ctCatsDe(f.product_id);
+      if (!cats.length) { sets[CT_CFG.idSin][clave] = true; return; }
+      cats.forEach(function (id) { (sets[id] = sets[id] || {})[clave] = true; });
+    });
+    var out = {};
+    Object.keys(sets).forEach(function (k) { out[k] = Object.keys(sets[k]).length; });
+    return out;
+  }
+  /** "Insumos › Papeles › Fotográfico" */
+  function ctRuta(sel) {
+    if (sel == null) return "Todas";
+    if (sel === CT_CFG.idSin) return "Sin categoría";
+    if (!ctDatos) return "";
+    var partes = [], n = ctDatos.arbol.nodos[sel], vueltas = 0;
+    while (n && vueltas++ < CT_CFG.maxProfundidad) { partes.unshift(n.nombre); n = n.parent != null ? ctDatos.arbol.nodos[n.parent] : null; }
+    return partes.join(" › ") || "—";
+  }
+
+  // ---------- vistas (una por pestaña) ----------
+  /**
+   * opciones: { el: <aside>, unidad: "variantes"|"sku", filas: fn -> filas a contar, alElegir: fn(sel),
+   *             recargar: fn, alActualizar: fn (opcional), ayuda: texto del "?" }
+   */
+  function ctRegistrar(vista, opciones) {
+    var v = ctVistas[vista];
+    if (v) return v;
+    v = ctVistas[vista] = { el: opciones.el, unidad: opciones.unidad, filas: opciones.filas, alElegir: opciones.alElegir, recargar: opciones.recargar,
+      alActualizar: opciones.alActualizar, ayuda: opciones.ayuda, sel: null, abiertos: {}, q: "", abiertoMovil: false, plegado: false, cargando: false, errorCarga: null };
+    try { v.plegado = localStorage.getItem(CT_CFG.lsPlegado + vista) === "1"; } catch (e) { /* sin almacenamiento */ }
+    ctCablear(vista);
+    ctRender(vista);
+    return v;
+  }
+  function ctElegir(vista, sel) {
+    var v = ctVistas[vista];
+    if (!v) return;
+    v.sel = sel === "" || sel == null ? null : (sel === CT_CFG.idSin ? CT_CFG.idSin : Number(sel));
+    if (v.sel != null && v.sel !== CT_CFG.idSin) {   // al elegir, se abre (se ven sus subcategorías) y se abren sus antecesores
+      var n = ctDatos && ctDatos.arbol.nodos[v.sel], vueltas = 0;
+      while (n && vueltas++ < CT_CFG.maxProfundidad) { v.abiertos[n.id] = true; n = n.parent != null ? ctDatos.arbol.nodos[n.parent] : null; }
+    }
+    ctRender(vista);
+    if (v.alElegir) v.alElegir(v.sel);
+  }
+  function ctCablear(vista) {
+    var v = ctVistas[vista];
+    v.el.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t.closest || t.closest(".kpi-help")) return;
+      var b = t.closest("[data-ct-abrir]");
+      if (b) { var id = b.getAttribute("data-ct-abrir"); v.abiertos[id] = !v.abiertos[id]; ctRenderArbol(vista); return; }
+      b = t.closest("[data-ct-sel]");
+      if (b) { ctElegir(vista, b.getAttribute("data-ct-sel")); return; }
+      b = t.closest("[data-ct]");
+      if (!b) return;
+      var acc = b.getAttribute("data-ct");
+      if (acc === "toggle" || acc === "listo") { v.abiertoMovil = acc === "toggle" ? !v.abiertoMovil : false; ctRender(vista); }
+      else if (acc === "plegar" || acc === "desplegar") {
+        v.plegado = acc === "plegar";
+        try { localStorage.setItem(CT_CFG.lsPlegado + vista, v.plegado ? "1" : "0"); } catch (e2) { /* sin almacenamiento */ }
+        ctRender(vista);
+      }
+      else if (acc === "recargar" && v.recargar) v.recargar();
+      else if (acc === "abrir-todo" || acc === "cerrar-todo") {
+        v.abiertos = {};
+        if (acc === "abrir-todo" && ctDatos) Object.keys(ctDatos.arbol.nodos).forEach(function (k) { if (ctDatos.arbol.nodos[k].hijos.length) v.abiertos[k] = true; });
+        ctRenderArbol(vista);
+      }
+    });
+    v.el.addEventListener("input", function (e) {
+      if (!e.target.matches || !e.target.matches("[data-ct-q]")) return;
+      v.q = e.target.value;
+      ctRenderArbol(vista);     // solo la lista: el cuadro de búsqueda no pierde el foco
+    });
+  }
+  /** Marco del panel (se redibuja entero). La lista se dibuja aparte en ctRenderArbol. */
+  function ctRender(vista) {
+    var v = ctVistas[vista];
+    if (!v || !v.el) return;
+    var layout = v.el.closest(".ct-layout");
+    if (layout) layout.classList.toggle("ct-plegado", v.plegado);
+    v.el.classList.toggle("ct-abierto", v.abiertoMovil);
+    var cuentas = ctDatos ? ctContar(v.filas ? v.filas() : [], v.unidad) : null;
+    v.cuentas = cuentas;
+    var nSel = cuentas ? (cuentas[v.sel == null ? "" : v.sel] || 0) : null;
+    var unidadTxt = v.unidad === "sku" ? "SKU" : "variantes";
+    var hayQ = document.activeElement && v.el.contains(document.activeElement) && document.activeElement.matches("[data-ct-q]");
+    if (hayQ) { ctRenderArbol(vista); ctRenderCabecera(vista, nSel, unidadTxt); return; }
+    v.el.innerHTML =
+      '<button type="button" class="ct-desplegar" data-ct="desplegar" title="Mostrar el árbol de categorías" aria-label="Mostrar el árbol de categorías">📂</button>' +
+      '<div class="ct-cab"></div>' +
+      '<div class="ct-cuerpo">' +
+        '<div class="ct-herr"><input type="search" class="ct-buscar" data-ct-q placeholder="Buscar categoría…" aria-label="Buscar categoría" value="' + escapeHtml(v.q) + '">' +
+          '<button type="button" class="ct-mini" data-ct="abrir-todo" title="Abrir todas las ramas">⊞</button><button type="button" class="ct-mini" data-ct="cerrar-todo" title="Cerrar todas las ramas">⊟</button>' +
+          '<span class="ct-ayuda-movil"><button type="button" class="ct-mini" data-ct="recargar" title="Volver a leer las categorías y el catálogo de la tienda"' + (v.cargando ? " disabled" : "") + ">🔄</button>" + kpiHelp(v.ayuda || "") + "</span></div>" +
+        '<div class="ct-arbol" role="tree" aria-label="Categorías de Tienda Nube"></div>' +
+        '<div class="ct-pie-movil"><button type="button" class="chico" data-ct="listo">Listo ✓</button></div>' +
+      "</div>";
+    ctRenderCabecera(vista, nSel, unidadTxt);
+    ctRenderArbol(vista);
+  }
+  function ctRenderCabecera(vista, nSel, unidadTxt) {
+    var v = ctVistas[vista], cab = v.el.querySelector(".ct-cab");
+    if (!cab) return;
+    cab.innerHTML =
+      '<button type="button" class="ct-toggle" data-ct="toggle" aria-expanded="' + (v.abiertoMovil ? "true" : "false") + '">' +
+        '<span class="ct-toggle-ico">📂</span><span class="ct-toggle-txt">Categoría: <b>' + escapeHtml(ctRuta(v.sel)) + "</b>" +
+        (nSel != null ? ' <small>(' + stFmtNum(nSel) + " " + unidadTxt + ")</small>" : "") + '</span><span class="ct-caret">' + (v.abiertoMovil ? "▴" : "▾") + "</span></button>" +
+      '<div class="ct-titulo"><span>📂 Categorías</span>' + kpiHelp(v.ayuda || "") +
+        '<span class="ct-titulo-acc"><button type="button" class="ct-mini" data-ct="recargar" title="Volver a leer las categorías y el catálogo de la tienda"' + (v.cargando ? " disabled" : "") + ">🔄</button>" +
+        '<button type="button" class="ct-mini" data-ct="plegar" title="Ocultar el panel de categorías" aria-label="Ocultar el panel de categorías">‹</button></span></div>';
+  }
+  /** La lista del árbol (con búsqueda). */
+  function ctRenderArbol(vista) {
+    var v = ctVistas[vista], el = v && v.el.querySelector(".ct-arbol");
+    if (!el) return;
+    if (!ctDatos) {
+      el.innerHTML = v.errorCarga
+        ? '<div class="ct-msg err">No se pudieron leer las categorías: ' + escapeHtml(v.errorCarga) + '<br><button type="button" class="chico secondary" data-ct="recargar">Reintentar</button></div>'
+        : '<div class="ct-msg"><span class="ct-esqueleto"></span><span class="ct-esqueleto"></span><span class="ct-esqueleto corto"></span>Leyendo las categorías de la tienda…</div>';
+      return;
+    }
+    var a = ctDatos.arbol, cuentas = v.cuentas || {};
+    var q = stNorm(v.q);
+    var html = "";
+    if (a.error) html += '<div class="ct-msg err">No se pudieron leer las categorías: ' + escapeHtml(a.error) + '<br><button type="button" class="chico secondary" data-ct="recargar">Reintentar</button></div>';
+    else if (!a.total) html += '<div class="ct-msg">La tienda no tiene categorías cargadas (fuera de Marcas).</div>';
+    // ¿qué nodos se ven con la búsqueda? (el que coincide + sus antecesores; sus hijos también, para seguir navegando)
+    var visibles = null;
+    if (q) {
+      visibles = {};
+      Object.keys(a.nodos).forEach(function (k) {
+        if (stNorm(a.nodos[k].nombre).indexOf(q) < 0) return;
+        var n = a.nodos[k], vueltas = 0;
+        while (n && vueltas++ < CT_CFG.maxProfundidad) { visibles[n.id] = true; n = n.parent != null ? a.nodos[n.parent] : null; }
+      });
+    }
+    function fila(id, nivel) {
+      var n = a.nodos[id];
+      if (visibles && !visibles[id]) return "";
+      var abierto = q ? true : !!v.abiertos[id], tieneHijos = n.hijos.length > 0, activo = v.sel === id, cuenta = cuentas[id] || 0;
+      var nombre = escapeHtml(n.nombre);
+      if (q) { var i = stNorm(n.nombre).indexOf(q); if (i >= 0) nombre = escapeHtml(n.nombre.slice(0, i)) + "<mark>" + escapeHtml(n.nombre.slice(i, i + q.length)) + "</mark>" + escapeHtml(n.nombre.slice(i + q.length)); }
+      var out = '<div class="ct-fila' + (activo ? " activo" : "") + (cuenta ? "" : " vacia") + '" role="treeitem" aria-level="' + (nivel + 1) + '" aria-selected="' + activo + '"' + (tieneHijos ? ' aria-expanded="' + abierto + '"' : "") + ' style="--nivel:' + nivel + '">' +
+        (tieneHijos ? '<button type="button" class="ct-flecha" data-ct-abrir="' + id + '" aria-label="' + (abierto ? "Cerrar " : "Abrir ") + escapeHtml(n.nombre) + '">' + (abierto ? "▾" : "▸") + "</button>" : '<span class="ct-flecha-vacia"></span>') +
+        '<button type="button" class="ct-nombre" data-ct-sel="' + id + '" title="' + escapeHtml(ctRuta(id)) + (n.visible ? "" : " (oculta en la tienda)") + '">' + nombre + "</button>" +
+        (n.visible ? "" : '<span class="ct-oculta" title="Esta categoría está oculta en la tienda online">oculta</span>') +
+        '<span class="ct-n">' + stFmtNum(cuenta) + "</span></div>";
+      if (tieneHijos && abierto) out += n.hijos.map(function (h) { return fila(h, nivel + 1); }).join("");
+      return out;
+    }
+    if (!q) html += '<div class="ct-fila ct-todas' + (v.sel == null ? " activo" : "") + '" role="treeitem" aria-level="1" aria-selected="' + (v.sel == null) + '" style="--nivel:0"><span class="ct-flecha-vacia"></span><button type="button" class="ct-nombre" data-ct-sel="">Todas</button><span class="ct-n">' + stFmtNum(cuentas[""] || 0) + "</span></div>";
+    var cuerpo = a.raices.map(function (id) { return fila(id, 0); }).join("");
+    if (q && !cuerpo) cuerpo = '<div class="ct-msg">Ninguna categoría coincide con "' + escapeHtml(v.q) + '".</div>';
+    html += cuerpo;
+    if (!q && (cuentas[CT_CFG.idSin] || v.sel === CT_CFG.idSin)) html += '<div class="ct-fila ct-sin' + (v.sel === CT_CFG.idSin ? " activo" : "") + '" role="treeitem" aria-level="1" aria-selected="' + (v.sel === CT_CFG.idSin) + '" style="--nivel:0"><span class="ct-flecha-vacia"></span><button type="button" class="ct-nombre" data-ct-sel="' + CT_CFG.idSin + '" title="Productos que no están en ninguna categoría (o solo en Marcas)">Sin categoría</button><span class="ct-n">' + stFmtNum(cuentas[CT_CFG.idSin] || 0) + "</span></div>";
+    el.innerHTML = html;
+  }
+  /** Chip "📂 Insumos › Papeles ✕" para mostrar la categoría elegida junto a los filtros. */
+  function ctChip(vista) {
+    var v = ctVistas[vista];
+    if (!v || v.sel == null) return "";
+    return '<span class="ct-chip">📂 ' + escapeHtml(ctRuta(v.sel)) + ' <button type="button" data-ct-quitar="' + vista + '" title="Ver todas las categorías" aria-label="Quitar el filtro de categoría">✕</button></span>';
+  }
+  // El ✕ del chip puede estar fuera del panel (junto a los filtros): se escucha en todo el documento.
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-ct-quitar]") : null;
+    if (b) ctElegir(b.getAttribute("data-ct-quitar"), null);
+  });
+
+  // ---------- Precios Tienda Nube: árbol + "Pasar a la tabla" + CSV de la categoría ----------
+  var CT_TN_AYUDA = "Árbol de categorías de la tienda online (sin la rama Marcas). El número de cada categoría = SKU distintos que hay en ella y en todas sus subcategorías. " +
+    "Al elegir una categoría podés pasar sus SKU a la tabla con el precio actual (para editarlos) o bajarlos a CSV. Datos: catálogo de Tienda Nube leído en vivo (🔄 lo vuelve a leer). " +
+    "Las categorías marcadas \"oculta\" no se ven en la tienda.";
+  function ctTnAlEntrar() {
+    var el = document.getElementById("tnCat");
+    if (!el) return;
+    ctRegistrar("tn", { el: el, unidad: "sku", ayuda: CT_TN_AYUDA, filas: function () { return ctDatos ? ctDatos.filas : []; },
+      alElegir: ctTnRenderAcciones, alActualizar: function () { ctTnRenderAcciones(); tnContador(); }, recargar: function () { ctCargar().catch(function () { /* el panel muestra el error */ }); } });
+    if (!ctDatos && !ctCargando) ctCargar().catch(function () { /* el panel muestra el error */ });
+    else { ctRender("tn"); ctTnRenderAcciones(); }
+  }
+  /** Variantes de la categoría elegida en Precios TN. */
+  function ctTnFilasSel() {
+    var v = ctVistas.tn;
+    if (!v || !ctDatos || v.sel == null) return [];
+    return ctDatos.filas.filter(function (f) { return ctPertenece(f.product_id, v.sel); });
+  }
+  function ctTnRenderAcciones() {
+    var box = document.getElementById("tnCatAcciones"), v = ctVistas.tn;
+    if (!box) return;
+    if (!v || v.sel == null || !ctDatos) { box.classList.add("oculto"); box.innerHTML = ""; return; }
+    var filas = ctTnFilasSel(), skus = {}, sinSku = 0;
+    filas.forEach(function (f) { if (String(f.sku || "").trim()) skus[f.sku.trim()] = true; else sinSku++; });
+    var n = Object.keys(skus).length;
+    box.classList.remove("oculto");
+    box.innerHTML = '<div class="tn-cat-txt">📂 <b>' + escapeHtml(ctRuta(v.sel)) + "</b>" +
+      ' <span class="tn-cat-n">' + kpiHelp("SKU distintos de esta categoría y sus subcategorías (variantes con SKU). Las variantes sin SKU no se pueden cargar por SKU: hay que ponerles SKU en Tienda Nube.") +
+      stFmtNum(n) + " SKU · " + stFmtNum(filas.length) + " variantes" + (sinSku ? " · <b>" + stFmtNum(sinSku) + " sin SKU</b>" : "") + "</span></div>" +
+      '<div class="tn-cat-botones"><button type="button" class="chico" id="btnTnCatPasar"' + (n ? "" : " disabled") + ' title="Agrega a la tabla los SKU de esta categoría con su precio y precio promocional actuales, para que edites solo lo que quieras cambiar">📋 Pasar a la tabla (' + stFmtNum(n) + ")</button>" +
+      '<button type="button" class="chico secondary" id="btnTnCatCsv"' + (filas.length ? "" : " disabled") + ' title="Baja a CSV las variantes de esta categoría con su precio actual">⬇️ CSV de la categoría</button>' +
+      '<button type="button" class="chico secondary" data-ct-quitar="tn">✕ Todas</button></div>';
+    document.getElementById("btnTnCatPasar").addEventListener("click", ctTnPasarATabla);
+    document.getElementById("btnTnCatCsv").addEventListener("click", ctTnCsv);
+  }
+  /** Suma a la tabla los SKU de la categoría (los que no estén) con precio y promocional actuales. */
+  function ctTnPasarATabla() {
+    var filas = ctTnFilasSel().slice().sort(function (a, b) {
+      return String(a.producto).localeCompare(String(b.producto), "es", { numeric: true, sensitivity: "base" }) || String(a.sku).localeCompare(String(b.sku), "es", { numeric: true });
+    });
+    var porSku = {}, orden = [], distintos = 0;
+    filas.forEach(function (f) {
+      var sku = String(f.sku || "").trim();
+      if (!sku) return;
+      if (!porSku[sku]) { porSku[sku] = f; orden.push(sku); }
+      else if (porSku[sku].precio !== f.precio || porSku[sku].promo !== f.promo) porSku[sku].distinto = true;
+    });
+    var body = document.getElementById("tnGrillaBody"), yaEsta = {};
+    Array.prototype.forEach.call(body.rows, function (tr) { var s = tr.querySelector(".tn-sku").value.trim(); if (s) yaEsta[s.toLowerCase()] = true; });
+    var nuevos = orden.filter(function (sku) { return !yaEsta[sku.toLowerCase()]; });
+    var lugar = Array.prototype.filter.call(body.rows, function (tr) { return !tr.querySelector(".tn-sku").value.trim() && !tr.querySelector(".tn-precio").value.trim() && !tr.querySelector(".tn-promo").value.trim(); });
+    if (Array.prototype.filter.call(body.rows, function (tr) { return tr.querySelector(".tn-sku").value.trim(); }).length + nuevos.length > TN_MAX_SKUS) {
+      tnSetEstado("tnEstadoCarga", "Son demasiados SKU para una sola carga (máximo " + stFmtNum(TN_MAX_SKUS) + "). Elegí una subcategoría o limpiá la tabla.", "err");
+      return;
+    }
+    nuevos.forEach(function (sku) {
+      var f = porSku[sku];
+      if (f.distinto) distintos++;
+      var v = { sku: sku, precio: f.precio == null ? "" : tnTextoPrecio(f.precio), promo: f.promo == null ? "" : tnTextoPrecio(f.promo) };
+      var tr = lugar.shift();
+      if (tr) { tr.querySelector(".tn-sku").value = v.sku; tr.querySelector(".tn-precio").value = v.precio; tr.querySelector(".tn-promo").value = v.promo; }
+      else tnAgregarFila(v);
+    });
+    tnContador();
+    var msg = nuevos.length ? "Se pasaron " + stFmtNum(nuevos.length) + " SKU de \"" + ctRuta(ctVistas.tn.sel) + "\" con su precio actual. Cambiá solo los que quieras y previsualizá (los que queden igual salen \"Sin cambios\")."
+      : "Los SKU de esta categoría ya estaban en la tabla.";
+    if (orden.length > nuevos.length && nuevos.length) msg += " " + stFmtNum(orden.length - nuevos.length) + " ya estaban y no se tocaron.";
+    if (distintos) msg += " Ojo: " + stFmtNum(distintos) + " SKU tienen precios distintos entre sus variantes; se cargó el de la primera y al aplicar quedan todas iguales.";
+    tnSetEstado("tnEstadoCarga", msg, nuevos.length ? "ok" : "");
+    var primera = Array.prototype.filter.call(body.rows, function (tr) { return tr.querySelector(".tn-sku").value.trim(); })[0];
+    if (primera && primera.scrollIntoView) primera.scrollIntoView({ block: "nearest" });
+  }
+  /** Precio en formato AR para la grilla: 12500 · 12500,5 (sin puntos de miles, así se edita fácil). */
+  function tnTextoPrecio(n) { return Number.isInteger(Number(n)) ? String(Number(n)) : String(Number(n).toFixed(2)).replace(".", ","); }
+  function ctTnCsv() {
+    var filas = ctTnFilasSel().slice().sort(function (a, b) { return String(a.sku).localeCompare(String(b.sku), "es", { numeric: true }); });
+    if (!filas.length) return;
+    var nombre = ctRuta(ctVistas.tn.sel).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "categoria";
+    tnCsv("tiendanube_precios_" + nombre + "_" + new Date().toISOString().slice(0, 10) + ".csv",
+      ["sku", "precio", "precio_promocional", "producto", "variante", "publicado", "categoria", "product_id", "variant_id"],
+      filas.map(function (f) { return [f.sku, f.precio, f.promo == null ? "" : f.promo, f.producto, f.variante, f.publicado ? "si" : "no", ctRuta(ctVistas.tn.sel), f.product_id, f.variant_id]; }));
+  }
+  /** Debajo de cada SKU de la grilla: el producto de la tienda (o "no está en la tienda"). Solo si el catálogo ya se leyó. */
+  function ctTnPintarProductos() {
+    if (!ctDatos) return;
+    if (!ctDatos.porSku) {
+      ctDatos.porSku = {};
+      ctDatos.filas.forEach(function (f) {
+        var k = String(f.sku || "").trim().toLowerCase();
+        if (!k) return;
+        var x = ctDatos.porSku[k] = ctDatos.porSku[k] || { nombres: [], n: 0 };
+        x.n++;
+        var nom = f.producto + (f.variante ? " · " + f.variante : "");
+        if (x.nombres.indexOf(nom) < 0) x.nombres.push(nom);
+      });
+    }
+    var body = document.getElementById("tnGrillaBody");
+    if (!body) return;
+    Array.prototype.forEach.call(body.rows, function (tr) {
+      var cel = tr.querySelector(".tn-prod");
+      if (!cel) return;
+      var sku = tr.querySelector(".tn-sku").value.trim().toLowerCase();
+      var x = sku ? ctDatos.porSku[sku] : null;
+      cel.classList.toggle("no-esta", !!sku && !x);
+      cel.textContent = !sku ? "" : x ? x.nombres[0] + (x.nombres.length > 1 ? " (+" + (x.nombres.length - 1) + ")" : "") : "No está en la tienda";
+      cel.title = x ? x.nombres.join("\n") : "";
+    });
   }
 })();
 </script>
