@@ -50,7 +50,7 @@
   #gate .sub { text-align: center; color: var(--text-dim); font-size: 0.8rem; margin-bottom: 24px; }
 
   /* -------------------- Layout general -------------------- */
-  #app { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+  #app { max-width: 1400px; margin: 0 auto; padding: 20px 16px 60px; } /* v2026-12-18.1: mismo ancho en todas las solapas (antes 980 y la barra se corría al cambiar) */
   header.top {
     display: flex; justify-content: space-between; align-items: center;
     margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
@@ -737,7 +737,6 @@
        Planilla: búsqueda por SKU, orden por cualquier columna, columnas a elección, edición de stock.
        Mobile (≤ 720 px): cada fila pasa a ser una tarjeta; el orden se elige desde "⇅ Orden".
        ============================================================ */
-    #app.app-ancho{max-width:1400px;}
     .st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
     .st-head h2{margin:0;font-size:1.05rem;color:var(--amber);}
     .st-head .st-sub{font-size:0.78rem;color:var(--text-dim);margin-top:2px;}
@@ -780,6 +779,7 @@
     .st-herr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0 8px;}
     .st-herr-izq,.st-herr-der{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
     .st-orden-txt{font-size:0.74rem;color:var(--text-dim);}
+    .st-precio-antes{color:var(--text-dim);font-size:0.72rem;white-space:nowrap;}
     .st-desplegable{position:relative;}
     .st-panel{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:260px;background:#FFFFFF;border:1px solid var(--amber-dim);border-radius:10px;padding:12px;box-shadow:0 10px 28px rgba(0,0,0,0.14);font-size:0.8rem;}
     .st-panel h4{margin:0 0 8px;font-size:0.82rem;color:var(--text);}
@@ -889,18 +889,26 @@
       table.st-rev-tabla td[data-l]::before,table.sh-tabla td[data-l]::before{content:attr(data-l) ": ";color:var(--text-dim);font-size:0.7rem;font-weight:600;}
     }
     /* ============================================================
-       BARRA DE PESTAÑAS (v2026-12-09.1): nunca esconde pestañas.
-       Si no entran en una fila, bajan a la siguiente (antes quedaban ocultas con scroll lateral).
-       Tickets y Notificaciones son herramientas de la app: van juntas, a la derecha (.tabs-util).
-       Mobile (≤ 600 px): grilla de 2 columnas, todas a la vista.
-       Para sumar una pestaña nueva: agregar el botón en <nav class="tabs-nav"> (antes de .tabs-util) y su entrada en VISTAS.
+       NAVEGACIÓN (v2026-12-18.1): dos APARTADOS arriba (🛒 Mercado Libre / 🛍️ Tienda online) y, abajo, las solapas
+       del apartado elegido (.subtabs). Antes eran 5 solapas sueltas (pedido de Gerencia, 18/12).
+       Tickets y Notificaciones son herramientas de la app: van juntas, a la derecha (.tabs-util), sin solapas abajo.
+       Nunca se esconde un botón: si no entran en una fila, bajan a la siguiente. Mobile (≤ 600 px): grilla de 2 columnas.
+       Solapa nueva = botón en el <nav class="subtabs"> de su apartado + entrada en VISTAS (con su "ap").
+       Apartado nuevo (otro canal) = botón .ap-btn + su <nav class="subtabs"> + entrada en APARTADOS.
        ============================================================ */
     .tabs-nav{flex-wrap:wrap;overflow:visible;row-gap:2px;align-items:flex-end;}
     .tabs-util{display:flex;gap:4px;margin-left:auto;}
+    .tab-btn.ap-btn{font-size:1.02rem;padding:10px 16px;}
+    .tab-btn:focus-visible,.subtab-btn:focus-visible{outline:2px solid var(--amber);outline-offset:-2px;}
+    .subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px;}
+    .subtab-btn{background:var(--panel);border:1px solid var(--panel-border);color:var(--text-dim);font-weight:600;font-size:0.86rem;padding:8px 16px;border-radius:999px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s;}
+    .subtab-btn:hover{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-dim);}
+    .subtab-btn.activa,.subtab-btn.activa:hover{background:var(--amber);border-color:var(--amber);color:#201200;}
     @media (max-width:600px){
       .tabs-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px;}
       .tabs-util{display:contents;}
-      .tab-btn{padding:9px 8px;font-size:0.85rem;text-align:left;white-space:normal;}
+      .tab-btn,.tab-btn.ap-btn{padding:9px 8px;font-size:0.88rem;text-align:left;white-space:normal;}
+      .subtab-btn{flex:1 1 auto;padding:9px 8px;font-size:0.82rem;text-align:center;}
     }
   </style>
 
@@ -993,16 +1001,22 @@
       #vistaTN .ct-main .caja-scroll{max-width:none;}
     }
   </style>
-  <nav class="tabs-nav">
-    <button class="tab-btn activa" id="tabPromos">🏷️ Promociones</button>
-    <button class="tab-btn" id="tabPrecios">💲 Actualizar precios</button>
-    <button class="tab-btn" id="tabTiendaNube">🛍️ Precios Tienda Nube</button>
-    <button class="tab-btn" id="tabStockML">📦 Stock ML</button>
-    <button class="tab-btn" id="tabStockTN">📦 Stock Tienda Nube</button>
+  <nav class="tabs-nav" aria-label="Apartados">
+    <button class="tab-btn ap-btn activa" type="button" id="apML">🛒 Mercado Libre</button>
+    <button class="tab-btn ap-btn" type="button" id="apTN">🛍️ Tienda online</button>
     <span class="tabs-util">
       <button class="tab-btn" id="tabTickets">🎫 Tickets</button>
       <button class="tab-btn" id="tabNotif">🔔 Notificaciones <span class="notif-badge oculto" id="notifBadge">0</span></button>
     </span>
+  </nav>
+  <nav class="subtabs" id="subML" aria-label="Mercado Libre">
+    <button class="subtab-btn activa" type="button" id="tabPromos">🏷️ Promociones</button>
+    <button class="subtab-btn" type="button" id="tabPrecios">💲 Precios</button>
+    <button class="subtab-btn" type="button" id="tabStockML">📦 Stock</button>
+  </nav>
+  <nav class="subtabs oculto" id="subTN" aria-label="Tienda online">
+    <button class="subtab-btn" type="button" id="tabTiendaNube">💲 Precios</button>
+    <button class="subtab-btn" type="button" id="tabStockTN">📦 Stock</button>
   </nav>
 
   <div id="vistaPromos">
@@ -1476,7 +1490,7 @@
     <section class="pxq-sec" id="pxqSecUso" data-titulo="Cómo se usa">
       <h3>4 · Cómo se usa en la app</h3>
       <ol class="pxq-pasos">
-        <li>En <b>Actualizar precios</b> cargás SKU y precio de lista, como siempre. Abajo de la tabla, <b>"Precio mayorista"</b>: <b>Cargar / actualizar el %</b> (por defecto), <b>No tocarlo</b> o <b>Quitarlo</b>.</li>
+        <li>En <b>🛒 Mercado Libre → 💲 Precios</b> cargás SKU y precio de lista, como siempre. Abajo de la tabla, <b>"Precio mayorista"</b>: <b>Cargar / actualizar el %</b> (por defecto), <b>No tocarlo</b> o <b>Quitarlo</b>.</li>
         <li><b>Previsualizar</b>: por publicación ves el mayorista actual y el nuevo, tramo por tramo, con su origen (<span class="pxq-fuente envio">envío</span> o <span class="pxq-fuente propio">propio</span>) y el precio por unidad estimado. Podés cambiar la opción fila por fila.</li>
         <li><b>Aplicar en ML</b>: el servidor vuelve a calcular en vivo con la lista nueva y confirma en ML lo que quedó. Todo queda en el 🕘 Historial.</li>
         <li>Las unidades de cada tramo y el % propio los cambia <b>Gerencia</b> con "✏️ Editar tramos y %".</li>
@@ -1571,7 +1585,7 @@
       <h2 id="hpTitulo">🕘 Historial de cambios de precios</h2>
       <button class="secondary chico" id="btnHpCerrarX" type="button" aria-label="Cerrar el historial">✕</button>
     </div>
-    <p class="hp-intro" id="hpIntro">Todo lo que se aplicó desde "Actualizar precios" y desde la cola automática: qué publicación, cuándo, quién, la lista antes → después, el precio mayorista y qué pasó con las promos. Registra desde el 03/12/2026.</p>
+    <p class="hp-intro" id="hpIntro">Todo lo que se aplicó desde Mercado Libre → Precios y desde la cola automática: qué publicación, cuándo, quién, la lista antes → después, el precio mayorista y qué pasó con las promos. Registra desde el 03/12/2026.</p>
     <div class="hp-filtros">
       <div class="hp-f hp-f-buscar"><label for="hpBuscar">Buscar</label><input type="search" id="hpBuscar" maxlength="120" placeholder="SKU, MLA o parte del título (ej. opp a4)" autocomplete="off"></div>
       <div class="hp-f"><label for="hpDesde">Desde</label><input type="date" id="hpDesde"></div>
@@ -1631,7 +1645,7 @@
      MODAL: Funcionamiento de la app
      ============================================================ -->
 <!-- ============================================================
-     MODAL: Revisar y aplicar cambios de stock (v2026-12-04.4) — lo usan "📦 Stock ML" y "📦 Stock Tienda Nube".
+     MODAL: Revisar y aplicar cambios de stock (v2026-12-04.4) — lo usan las solapas 📦 Stock de los dos apartados.
      Backend: ml-stock / tn-stock (acciones preview y aplicar).
      ============================================================ -->
 <div id="modalStockRevisar" class="modal-fondo oculto" role="dialog" aria-modal="true" aria-labelledby="srTitulo">
@@ -1706,7 +1720,14 @@
 <div id="modalFuncionamiento" class="modal-fondo oculto">
   <div class="modal-caja">
     <h2>Funcionamiento de la app</h2>
-    <p>Gestiona las promociones de Mercado Libre de Gráfica Límite sin entrar publicación por publicación.</p>
+    <p>Gestiona las promociones, los precios y el stock de Gráfica Límite en Mercado Libre y en la tienda online, sin entrar publicación por publicación.</p>
+    <h3>Cómo está organizada (desde el 18/12)</h3>
+    <p>Arriba hay <b>dos apartados</b>, uno por canal de venta. Al elegir uno aparecen abajo sus solapas:</p>
+    <ul>
+      <li><b>🛒 Mercado Libre</b>: 🏷️ Promociones · 💲 Precios (precio de lista y mayorista) · 📦 Stock.</li>
+      <li><b>🛍️ Tienda online</b> (Tienda Nube): 💲 Precios · 📦 Stock. Las dos con el árbol de categorías de la tienda.</li>
+    </ul>
+    <p>Al volver a un apartado se abre la última solapa que usaste ahí (queda guardado en este navegador). <b>🎫 Tickets</b> y <b>🔔 Notificaciones</b> están a la derecha y sirven para toda la app.</p>
     <h3>De dónde salen los datos</h3>
     <p>Se consulta en vivo la API de Mercado Libre (recurso <code>seller-promotions</code>) usando el token de la app de Mercado Libre de Gráfica Límite (guardado en el backend, nunca en esta página). No hay copia local de las promociones — lo que ves es el estado real en ML en el momento de cargar la página.</p>
     <h3>Los 12 tipos de promoción</h3>
@@ -1726,7 +1747,7 @@
     <b>2) Tope sobre nuestra parte.</b> Ninguna acción puede poner más que el tope (hoy 11 %) de lo que ponemos <b>nosotros</b>. En las compartidas con ML cuenta solo nuestra parte; si ML no informa el reparto, se toma todo el descuento como nuestro. Lo que pasa el tope queda en <b>REVISAR</b> ("Frenado por el tope") y no se manda. Gerencia puede exceptuar campañas puntuales (ej. una liquidación de stock), con motivo, <b>% máximo propio</b> y registro de quién la aprobó. Las Ofertas del día y Relámpago no se pueden exceptuar.<br>
     <b>3) Control después de aplicar.</b> Se relee lo que quedó en ML y se calcula el % real contra la lista real. Si la promo quedó por encima del tope, <b>se retira sola</b> y aparece como crítica en Notificaciones. Si quedó otro precio dentro del tope, queda en ERROR para revisar.<br>
     <b>3b) Precio meli+.</b> También tiene que quedar dentro del tope; si no, se retira la promo.<br>
-    <b>3c) Cambio de lista.</b> Al subir la lista desde "Actualizar precios", las promos de precio fijo (Deal, Campaña propia, Oferta del día) aumentan su % real: después de cada cambio se controlan y las que pasen su tope se retiran solas. El preview avisa antes.<br>
+    <b>3c) Cambio de lista.</b> Al subir la lista desde Mercado Libre → Precios, las promos de precio fijo (Deal, Campaña propia, Oferta del día) aumentan su % real: después de cada cambio se controlan y las que pasen su tope se retiran solas. El preview avisa antes.<br>
     <b>4) Respaldo de Bajar TODAS.</b> Si una publicación tenía un % por encima del tope, queda marcada y Subir TODAS no lo vuelve a aplicar.<br>
     <b>5) Registro.</b> Cada alta o baja guarda quién la hizo, desde qué IP y navegador, con qué lista y qué quedó en ML.</p>
     <p>La pestaña <b>🔔 Notificaciones</b> junta todos los avisos (con un contador en la pestaña que se actualiza cada 2 minutos), el <b>control de descuentos</b> (tope y excepciones; solo Gerencia los cambia) y la <b>auditoría diaria</b>: todos los días de 6:00 a 8:00, antes de la jornada, el servidor revisa en vivo todas las publicaciones y sus promos y avisa lo que esté fuera de tope, calculado sobre una lista vieja o con la lista dudosa. La auditoría <b>no toca nada en ML</b>; los avisos que dejan de aparecer se resuelven solos. Cada aviso se marca como leído (✓) y Gerencia lo cierra con "Resolver" dejando qué se hizo.</p>
@@ -1751,11 +1772,11 @@
     <h3>📝 Notas por campaña</h3>
     <p>Con el lápiz ✏️ de cada campaña podés dejar una <b>nota del equipo</b> (hasta 1000 caracteres): se ve en la card para todos los usuarios. Sirve para recordatorios ("no sumar las planchas de imán", "revisar el % el 1° de cada mes"). Se guarda en la base junto con el nombre público y el link.</p>
     <h3>Bajar TODAS / Subir TODAS (para actualizar precios masivo) — corren en el servidor</h3>
-    <p>Flujo típico: <b>⬇️ Bajar TODAS</b> → actualizar precios (pestaña 💲) → <b>⬆️ Subir TODAS (con los % guardados)</b>. Los dos botones <b>no trabajan en tu navegador</b>: crean un proceso que ejecuta el servidor (Supabase, función <i>ml-procesos</i>) en vueltas cada 15 segundos. Podés cerrar la pestaña, apagar la compu o abrir la app desde otro usuario: el avance se ve igual en "Acciones globales". Los pueden lanzar Stock y Gerencia; corre <b>un solo proceso a la vez</b> y lo demás espera su turno en la cola.</p>
+    <p>Flujo típico: <b>⬇️ Bajar TODAS</b> → actualizar precios (solapa <b>💲 Precios</b>) → <b>⬆️ Subir TODAS (con los % guardados)</b>. Los dos botones <b>no trabajan en tu navegador</b>: crean un proceso que ejecuta el servidor (Supabase, función <i>ml-procesos</i>) en vueltas cada 15 segundos. Podés cerrar la pestaña, apagar la compu o abrir la app desde otro usuario: el avance se ve igual en "Acciones globales". Los pueden lanzar Stock y Gerencia; corre <b>un solo proceso a la vez</b> y lo demás espera su turno en la cola.</p>
     <p><b>Bajar TODAS:</b> el servidor lee EN VIVO todas las campañas activas de Mercado Libre (no depende de lo que tengas cargado en las cards) y además revisa una por una las publicaciones <b>pausadas</b>, porque ML no las muestra en el listado de las campañas. Antes de bajar guarda en el <b>respaldo</b> el % de Campaña propia y Deal; después saca cada publicación de todas sus promos de una sola vez. Las que ML fija el precio (co-financiadas, con aporte de ML, volumen, etc.) se bajan igual, pero se vuelven a sumar a mano desde su card. Oferta del día y Relámpago no se pueden bajar por API: se informan aparte.</p>
     <p><b>Subir TODAS (con los % guardados):</b> recorre el respaldo; si una publicación ya está activa en su campaña se da por hecha; si es candidata, se sube con su % calculado sobre el precio de lista ACTUAL y se verifica en ML el precio que quedó. Lo que sale bien se borra del respaldo; lo que ML deja <b>en revisión</b> (pide otro %) o con error queda para el próximo intento. Si ML ya no la ofrece como candidata (campaña terminada, publicación en revisión), queda como <b>omitida</b>.</p>
     <p><b>💡 Subir las que quedaron con el precio sugerido de ML:</b> para lo que sigue en el respaldo (normalmente las "en revisión"), aplica el precio que sugiere ML, con un <b>tope de %</b> que elegís: si el sugerido implica más descuento que el tope, no se toca. <b>✋ Cancelar proceso</b> lo frena en segundos; lo ya hecho queda hecho. Al terminar, <b>📋 Ver detalle</b> lista solo lo que hay que mirar (con link a cada publicación, SKU y qué pasó) y se puede bajar en CSV; <b>🕘 Procesos anteriores</b> muestra los últimos 8 con quién los lanzó. <b>🗑️ Descartar respaldo</b> borra la cola de % guardados sin tocar Mercado Libre.</p>
-    <h3>Pestaña "Actualizar precios"</h3>
+    <h3>🛒 Mercado Libre → 💲 Precios</h3>
     <p>Sirve para actualizar el <b>precio de lista</b> (no el de promo) de muchas publicaciones de una. Cargás <b>SKU y precio</b> en la tabla (podés copiar las columnas de Excel y pegarlas en la primera celda: se completa sola); abajo de la tabla elegís qué hacer con el <b>precio mayorista por %</b> (ver más abajo; por defecto se carga o actualiza). Como un mismo SKU suele estar en varias publicaciones, el precio se aplica a <b>todas las publicaciones activas y pausadas</b> de ese SKU (a la pausada le queda listo para cuando la reactivés; las cerradas se omiten). El flujo es en dos pasos: primero <b>Previsualizar</b> (no toca nada: trae de ML el precio actual de cada publicación y te muestra antes → después → Δ%, con un tiempo estimado mientras corre), y recién después <b>Aplicar en ML</b> (con confirmación escribiendo "APLICAR PRECIOS"). En el preview podés <b>editar el precio de cualquier fila</b> a mano antes de aplicar, y <b>clickear las tarjetas</b> de arriba (A actualizar / A revisar / Omitidas / Con problema) para filtrar la tabla por ese estado. <b>Publicaciones con variaciones</b> (ej. una tinta con 6 colores, cada color con su SKU): Mercado Libre usa un solo precio de lista y el mismo precio mayorista para toda la publicación. Si todas las variaciones tienen el mismo precio, la app la actualiza entera (avisa "🎨 N variaciones: valen para todas"). Si cargás varios SKU de la misma publicación, tienen que tener los mismos valores: con valores distintos quedan en "Conflicto entre variaciones" y no se toca nada; con valores iguales se aplica una sola vez. Si las variaciones tienen precios distintos entre sí, quedan "a revisar" y se editan a mano en ML. Podés exportar todo a CSV. Encaja con el flujo masivo: bajás las promos, actualizás precios acá, y volvés a subir las promos.</p>
     <h3>🏷️ Publicaciones en promoción al actualizar precios (desde el 26/11)</h3>
     <p>El preview lee <b>en vivo</b> las promociones de cada publicación (la tarjeta <b>"En promociones"</b> las cuenta y en cada fila ves el chip 🏷️ con la promo y su % actual). Al tocar <b>Aplicar en ML</b>, si al menos una de las publicaciones a las que les cambia el precio de lista está en una promo, el cartel te muestra <b>cuántas de cuántas</b> están en promo y <b>en cuáles</b>, y te pide elegir una de tres opciones para toda la tanda:</p>
@@ -1768,7 +1789,7 @@
     <p><b>Cómo buscar:</b> escribí un SKU, un MLA o palabras del título (tienen que aparecer todas, sin importar mayúsculas: "opp a4" encuentra "Papel OPP A4"). Elegí el rango de fechas (o tocá Hoy / 7 / 30 / 90 días) y, si querés, quién lo hizo. Las tarjetas <b>Aplicados / Con error / Sin cambios</b> filtran al tocarlas; cada número tiene su "?". La tabla viene agrupada por <b>actualización</b> (cada vez que se usó Aplicar en ML, aunque vaya en varias tandas): "Ver solo esta" muestra únicamente esa. Al terminar de aplicar, el botón <b>"🕘 Ver en el historial"</b> te lleva directo a lo que acabás de hacer. <b>Exportar CSV</b> baja todo lo filtrado (hasta 10.000 filas), no solo lo que se ve.</p>
     <p><b>Para tener en cuenta:</b> el historial arranca el <b>03/12/2026</b>; lo anterior no quedó guardado. Si el servidor no pudiera guardar alguna fila, el precio se aplica igual y la app te avisa al terminar ("N cambios no quedaron en el historial"): en ese caso bajá el CSV de la pantalla de resultados para tener el registro. El historial no se puede editar ni borrar desde la app.</p>
     <h3>📦 Precio mayorista por % (desde el 04/12)</h3>
-    <p>En Mercado Libre, el "precio por cantidad" (mayorista) es un descuento cuando alguien compra <b>desde N unidades</b>, y <b>solo lo ven los compradores empresa</b>. Desde la migración obligatoria de ML (plazo 27/10/2026) <b>ya no se puede cargar como monto fijo</b>: va como <b>% de descuento</b> que ML aplica sobre el <b>precio vigente</b> (si la publicación está en promo, sobre el precio con promo: los dos descuentos se suman). Hasta <b>5 tramos</b>, de 2 a 100 unidades, y el % tiene que crecer con la cantidad. El detalle completo, con un ejemplo real en pesos, está en el botón <b>"📦 Nuevo: precio mayorista por %"</b> de la pestaña Actualizar precios.</p>
+    <p>En Mercado Libre, el "precio por cantidad" (mayorista) es un descuento cuando alguien compra <b>desde N unidades</b>, y <b>solo lo ven los compradores empresa</b>. Desde la migración obligatoria de ML (plazo 27/10/2026) <b>ya no se puede cargar como monto fijo</b>: va como <b>% de descuento</b> que ML aplica sobre el <b>precio vigente</b> (si la publicación está en promo, sobre el precio con promo: los dos descuentos se suman). Hasta <b>5 tramos</b>, de 2 a 100 unidades, y el % tiene que crecer con la cantidad. El detalle completo, con un ejemplo real en pesos, está en el botón <b>"📦 Nuevo: precio mayorista por %"</b> de la solapa Mercado Libre → Precios.</p>
     <p><b>Qué % va en cada publicación (regla de Gerencia, 04/12):</b> por cada tramo, la app le pregunta a ML el <b>mínimo</b> que exige. Ese mínimo es el <b>ahorro de envío</b> de mandar las unidades juntas, que ML obliga a trasladar entero al comprador (por unidad, vos cobrás lo mismo que vendiendo de a una). <b>Si ML exige un mínimo, va exactamente ese mínimo.</b> <b>Si no exige nada</b> (en general, cuando el envío lo paga el comprador), va el <b>% propio</b> de Gerencia: hoy <b>1,25 % desde 5 u.</b> y <b>2,5 % desde 10 u.</b> Si con esa mezcla un tramo quedara con menos % que el anterior, se sube apenas (0,01) para cumplir la regla de ML.</p>
     <p><b>Quién define qué:</b> <b>Gerencia</b> define con "✏️ Editar tramos y %" las <b>unidades</b> de cada tramo y el <b>% propio</b> (iguales para todos los SKU). Se guarda en la base y lo usa todo el equipo y el servidor. El <b>% de la promo general</b> queda solo como referencia para los ejemplos.</p>
     <p><b>Cómo se carga:</b> en la tabla van solo <b>SKU y precio de lista</b>. Abajo, <b>"Precio mayorista"</b>: <b>Cargar / actualizar el %</b> (por defecto) · <b>No tocarlo</b> · <b>Quitarlo</b> (borra todo, también los montos fijos viejos). Una fila con solo el SKU sirve para cargar o recalcular el mayorista sin tocar la lista. En el preview cambiás la opción fila por fila.</p>
@@ -1777,23 +1798,24 @@
     <h3>Catálogo de publicaciones: cómo encuentra cada SKU</h3>
     <p>Para saber a qué publicaciones aplicar un precio, la app usa un <b>catálogo</b> guardado en la base con el SKU de cada publicación (y de cada variación). Ese catálogo <b>se actualiza solo todas las mañanas</b>, entre las 5 y las 8: recorre todas las publicaciones activas y pausadas de Mercado Libre, suma las nuevas y saca las cerradas o las que cambiaron de SKU. Si necesitás que tome algo recién publicado, tocá <b>"🔄 Actualizar catálogo ahora"</b> en esta pestaña (tarda alrededor de un minuto).</p>
     <p>Si al previsualizar un SKU <b>no está en el catálogo</b>, la app lo <b>busca en vivo en Mercado Libre</b> y, si lo encuentra, lo usa y lo guarda para la próxima; el mensaje del preview te avisa cuáles se encontraron así. El mensaje del preview muestra también el número de publicación (MLA) con link, para abrirla directo. Si ni así aparece, el SKU no coincide <b>exacto</b> con el de la publicación: revisá mayúsculas, espacios y puntos contra lo cargado en ML. Un mismo SKU puede estar en varias publicaciones (por ejemplo, la misma plancha publicada varias veces): el precio se aplica a <b>todas</b>. Las publicaciones sin SKU cargado en ML no se pueden actualizar desde acá; el indicador "Sin SKU" te dice cuántas son y el botón <b>"🔎 Publicaciones sin SKU"</b> las lista con título, estado, precio y link (leídos en el momento de ML). <b>Si no las encontrás en el panel de Publicaciones de ML, son links de pago / links de envío</b> (cobros creados por fuera del carrito): no llevan SKU y no hace falta cargárselo. Si alguna está activa y ya no se usa, conviene pausarla.</p>
-    <h3>Pestaña "🛍️ Precios Tienda Nube" (desde el 03/12)</h3>
+    <h3>🛍️ Tienda online → 💲 Precios (desde el 03/12)</h3>
     <p>Sirve para cambiar los precios de la <b>tienda online</b> (Tienda Nube). Es un precio <b>propio</b>: no se copia de Mercado Libre y se maneja siempre por separado (actualizar ML no toca Tienda Nube ni al revés). Cargás o pegás desde Excel <b>SKU · Precio · Precio promocional</b>. Los SKU son los mismos que en ML. Si un SKU está en varias variantes de la tienda, se cambian todas.</p>
     <p><b>Precio promocional</b> (precio tachado que ve el comprador): es opcional. Un número = se pone o se cambia (tiene que ser menor al precio); <b>"quitar"</b> = se saca el que tenga. <b>Si la columna queda vacía, por defecto se quita</b> el precio promocional que tenga la variante (pedido de Gerencia, 04/12; igual que los escalones mayoristas de ML). En el preview se ve en rojo <b>"Se quita"</b>. Para cambiar solo el precio <b>conservando</b> los promocionales, elegí <b>"No tocarlo"</b> en "Promocional vacío", abajo de la tabla. Con "No tocarlo", si una variante tiene precio promocional y le bajás el precio por debajo de ese promocional, la app no la aplica y te pide cargarle uno menor o quitarlo.</p>
     <p><b>Cómo se usa:</b> 1) <b>Previsualizar</b>: lee el catálogo completo de la tienda en ese momento y te muestra cada variante con el precio antes → después, el % de cambio y el precio promocional. No toca nada. Las tarjetas de arriba (A actualizar, Sin cambios, No están en TN, Con problema, Cambio ≥ 40 %, Cambia el promocional) filtran la tabla; cada una tiene su "?". <b>Filas con problema (desde el 15/12):</b> un precio en 0, vacío o con error de Excel (#N/A) ya no frena al resto. Si el SKU no está en la tienda, se ignora ("No están en TN"); si <b>sí está</b>, queda en "Con problema" para que lo corrijas, y no se cambia. 2) <b>Aplicar en Tienda Nube</b>: confirmás escribiendo "APLICAR TN". Se aplica de a 12 variantes; antes de cambiar cada una se vuelve a leer en vivo y se controla de nuevo, y después se verifica con lo que devolvió la tienda. Los cambios se ven en la tienda <b>al instante</b>. 3) Al terminar, "🕘 Ver en el historial" muestra lo que acabás de hacer.</p>
     <p><b>📂 Árbol de categorías (desde el 11/12):</b> a la izquierda de la tabla (en el celular, en el botón "📂 Categoría") están las categorías de la tienda con sus subcategorías (la rama <b>Marcas</b> no se muestra). <b>▸</b> abre una rama; tocando el nombre la elegís (incluye <b>todas sus subcategorías</b>). Con "Buscar categoría" la encontrás por nombre. El número al lado de cada una = SKU distintos que tiene (con sus subcategorías). Las marcadas <b>"oculta"</b> no se ven en la tienda. Al elegir una aparecen dos botones: <b>"📋 Pasar a la tabla"</b> suma a la tabla sus SKU con el <b>precio y promocional actuales</b> (los SKU que ya estaban no se tocan): cambiás solo los que quieras y previsualizás; los que quedan igual salen "Sin cambios". <b>"⬇️ CSV de la categoría"</b> baja sus variantes con precio actual. Debajo de cada SKU de la tabla se ve el producto de la tienda, o <b>"No está en la tienda"</b> si el SKU no existe. Las categorías y precios se leen en vivo al entrar a la pestaña; 🔄 los vuelve a leer.</p>
     <p><b>"⬇️ Precios actuales (CSV)"</b> baja el SKU, precio, precio promocional y si está publicado, de todas las variantes de la tienda. Sirve para armar la lista en Excel y pegarla de vuelta (las tres primeras columnas van tal cual). <b>"🕘 Historial de cambios"</b> es la misma pantalla que la de Mercado Libre, pero solo con lo de Tienda Nube.</p>
     <p><b>Conexión y permisos:</b> la app usa la misma conexión con Tienda Nube que trae los pedidos a Rotación (el permiso queda guardado en el servidor, nunca en el navegador). Arriba de la pestaña se ve si está conectada y si puede cambiar precios. Si dice que <b>falta permiso</b>: en el Portal de Partners de Tienda Nube, en la app de Gráfica Límite, hay que sumar el permiso de <b>Productos (leer y escribir)</b>, volver a instalar la app en la tienda para aceptar el permiso nuevo y tocar "🔄 Revisar conexión".</p>
-    <h3>📦 Pestañas "Stock ML" y "Stock Tienda Nube" (desde el 04/12)</h3>
-    <p>Sirven para ver y cambiar el <b>stock</b> en formato planilla. Son dos pestañas separadas: cambiar el stock en Mercado Libre <b>no toca</b> la tienda online ni al revés.</p>
-    <p><b>De dónde salen los datos:</b> en <b>Stock ML</b>, la planilla arranca con el catálogo de publicaciones con SKU (el mismo que usa "Actualizar precios", se sincroniza solo todas las mañanas) y, cuando buscás, <b>lee en vivo</b> de Mercado Libre el stock de lo que ves (si son hasta 300 publicaciones; si son más, tocás "🔄 Leer en vivo"). El puntito verde = leído en vivo hace menos de 2 minutos; naranja = dato de la base. En <b>Stock Tienda Nube</b> se lee en vivo todo el catálogo de la tienda al abrir la pestaña (o con "🔄 Recargar").</p>
+    <h3>📦 Stock: en Mercado Libre y en Tienda online (desde el 04/12)</h3>
+    <p>Sirven para ver y cambiar el <b>stock</b> en formato planilla. Cada canal tiene la suya, en su apartado: cambiar el stock en Mercado Libre <b>no toca</b> la tienda online ni al revés.</p>
+    <p><b>De dónde salen los datos:</b> en <b>Mercado Libre → Stock</b>, la planilla arranca con el catálogo de publicaciones con SKU (el mismo que usa la solapa Precios, se sincroniza solo todas las mañanas) y, cuando buscás, <b>lee en vivo</b> de Mercado Libre el stock y el precio de lo que ves (si son hasta 300 publicaciones; si son más, tocás "🔄 Leer en vivo"). El puntito verde = leído en vivo hace menos de 2 minutos; naranja = dato de la base. En <b>Tienda online → Stock</b> se lee en vivo todo el catálogo de la tienda al abrir la solapa (o con "🔄 Recargar").</p>
     <p><b>Buscar:</b> escribí el SKU (o una parte) en "Buscar SKU"; podés poner varios separados por coma. "SKU exacto" busca el SKU completo. "Buscar también en…" suma el título, el MLA y la variación. Tocando el <b>MLA</b> (↗) se abre en otra pestaña la <b>edición de esa publicación</b> en Mercado Libre. Los filtros de Estado, Logística / Tipo de stock y Mostrar achican la lista. Las tarjetas de arriba también filtran al tocarlas; cada número tiene su "?".</p>
-    <p><b>Ordenar y columnas:</b> clic en el título de una columna ordena por ella (primero de menor a mayor, otro clic de mayor a menor, otro clic la saca). Con <b>Shift + clic</b> sumás otro nivel (ej. SKU y después Stock actual). Desde el celular, o para armar varios niveles, usá <b>"⇅ Orden"</b>. Con <b>"☰ Columnas"</b> elegís qué columnas ver (Comparte stock, Precio y Dato vienen ocultas). Tu orden y tus columnas quedan guardados en este navegador.</p>
+    <p><b>↑ Al buscar, siempre de menor a mayor precio (desde el 18/12):</b> cada vez que buscás un SKU, en cualquiera de los dos canales, las filas se acomodan solas del precio más bajo al más alto (en la tienda, también al elegir una categoría). En <b>Mercado Libre</b> es el <b>precio de lista</b> de la publicación, sin el descuento de las promociones. En la <b>tienda online</b> es lo que paga el comprador: el precio promocional si tiene (el normal se ve tachado al lado). Si para esa búsqueda te sirve otro orden, tocá el título de otra columna: vale solo para esa búsqueda y la siguiente vuelve a arrancar por precio. Sin búsqueda, la planilla usa el orden que hayas elegido.</p>
+    <p><b>Ordenar y columnas:</b> clic en el título de una columna ordena por ella (primero de menor a mayor, otro clic de mayor a menor, otro clic la saca). Con <b>Shift + clic</b> sumás otro nivel (ej. SKU y después Stock actual). Desde el celular, o para armar varios niveles, usá <b>"⇅ Orden"</b>. Con <b>"☰ Columnas"</b> elegís qué columnas ver (Comparte stock y Dato vienen ocultas). Tus columnas y el orden que uses sin búsqueda quedan guardados en este navegador.</p>
     <p><b>Cambiar el stock:</b> escribís el número en <b>"Stock nuevo"</b> (Enter o ↓ pasa a la fila de abajo; podés pegar una columna de Excel y se reparte hacia abajo). Con <b>"cargarlo en todas las publicaciones del mismo SKU"</b> prendido (viene prendido), el número se copia a <b>todas</b> las publicaciones y variaciones de ese SKU. Si en alguna <b>no</b> lo querés, tocá la <b>✕</b> de esa fila. Apagado, solo cambia la fila donde escribís. También podés seleccionar filas (casilla de la izquierda) y usar la barra: <b>Poner</b> un número, <b>Sumar</b> (o restar con signo -) al stock actual, <b>Agotar (0)</b>, <b>Reponer (9.999)</b> y, en Tienda Nube, <b>∞ Infinito</b>. Nada se aplica todavía: las filas cargadas quedan en naranja.</p>
     <p><b>Revisar y confirmar:</b> con <b>"🔍 Revisar cambios"</b> la app lee <b>en vivo</b> cada fila y te muestra stock actual → nuevo, qué no se puede cambiar y los avisos. Recién con <b>"✅ Confirmar y aplicar"</b> se cambia (en tandas de 10 en ML y 12 en la tienda). Después de cada cambio la app <b>vuelve a leer</b> el stock y lo compara: <b>Aplicado</b> = verificado; <b>Sin confirmar</b> = lo aceptaron pero todavía se ve el anterior (revisalo en unos minutos); <b>Con error</b> = no se pudo, el motivo está en la fila y el número queda cargado para reintentar. A partir de 50 cambios se pide una confirmación extra.</p>
     <p><b>Lo que Mercado Libre no deja (y la app te avisa):</b> las publicaciones en <b>Full</b> no se pueden cambiar (el stock lo maneja ML; se repone mandando mercadería a Full): aparecen con el casillero gris y no se tocan aunque cargues el SKU. Las finalizadas o en revisión tampoco. Si una publicación activa queda con <b>stock 0, ML la pausa</b> sola. Algunas publicaciones <b>comparten el stock</b> en ML (mismo producto, por ejemplo la de catálogo y la tradicional; se ven con 🔗): si cambiás una, ML cambia la otra. Por eso, si cargás números distintos en dos que comparten stock, la revisión las marca con problema.</p>
-    <p><b>▶️ Cargar stock reactiva la publicación (Stock ML, desde el 17/12):</b> cuando le cargás stock (escribiendo el número, pegando, o con Poner, Sumar o Reponer) a una publicación <b>pausada</b>, la app además la <b>reactiva</b> en Mercado Libre, esté pausada por falta de stock o a mano. Si ya tenía ese stock, solo la reactiva. En la revisión cada una lleva el cartelito <b>"▶️ Se reactiva"</b> y la tarjeta "Se reactivan" las cuenta: si alguna tiene que seguir pausada, cancelá y sacala con la <b>✕</b> de su fila en la planilla. Después de aplicar, la app la lee de nuevo: <b>Reactivada</b> = quedó activa; <b>Sigue pausada</b> = el stock se cargó pero Mercado Libre no la reactivó, y el motivo está en la fila. Con stock 0 no se reactiva nada.</p>
-    <p><b>⏸️ Pausar y ▶️ Reactivar publicaciones (solo Stock ML, desde el 09/12):</b> tildá las filas con la casilla de la izquierda y tocá <b>"⏸️ Pausar"</b> o <b>"▶️ Reactivar"</b> en la barra de selección. Igual que con el stock, primero se abre la revisión: la app lee <b>en vivo</b> cada publicación y te muestra estado actual → nuevo, cuáles ya estaban así, cuáles no se pueden y los avisos. Recién con <b>"✅ Confirmar"</b> se cambia en Mercado Libre, y se verifica leyendo de nuevo. Para tener en cuenta:</p>
+    <p><b>▶️ Cargar stock reactiva la publicación (solo Mercado Libre, desde el 17/12):</b> cuando le cargás stock (escribiendo el número, pegando, o con Poner, Sumar o Reponer) a una publicación <b>pausada</b>, la app además la <b>reactiva</b> en Mercado Libre, esté pausada por falta de stock o a mano. Si ya tenía ese stock, solo la reactiva. En la revisión cada una lleva el cartelito <b>"▶️ Se reactiva"</b> y la tarjeta "Se reactivan" las cuenta: si alguna tiene que seguir pausada, cancelá y sacala con la <b>✕</b> de su fila en la planilla. Después de aplicar, la app la lee de nuevo: <b>Reactivada</b> = quedó activa; <b>Sigue pausada</b> = el stock se cargó pero Mercado Libre no la reactivó, y el motivo está en la fila. Con stock 0 no se reactiva nada.</p>
+    <p><b>⏸️ Pausar y ▶️ Reactivar publicaciones (solo Mercado Libre, desde el 09/12):</b> tildá las filas con la casilla de la izquierda y tocá <b>"⏸️ Pausar"</b> o <b>"▶️ Reactivar"</b> en la barra de selección. Igual que con el stock, primero se abre la revisión: la app lee <b>en vivo</b> cada publicación y te muestra estado actual → nuevo, cuáles ya estaban así, cuáles no se pueden y los avisos. Recién con <b>"✅ Confirmar"</b> se cambia en Mercado Libre, y se verifica leyendo de nuevo. Para tener en cuenta:</p>
     <ul>
       <li>El estado es de la <b>publicación entera</b>: si tiene variaciones, se pausan (o reactivan) todas juntas. Si tildás dos variaciones de la misma publicación, cuenta como una.</li>
       <li>Si pausás una publicación, queda pausada hasta que la reactives <b>o le cargues stock desde esta app</b> (eso también la reactiva).</li>
@@ -1802,9 +1824,9 @@
       <li>Las finalizadas, en revisión de ML o inactivas no se pueden pausar ni reactivar.</li>
       <li>Cada pausa y reactivación queda en el <b>"🕘 Historial de stock"</b> con quién, cuándo y estado antes → después.</li>
     </ul>
-    <p><b>📂 Categorías en Stock Tienda Nube (desde el 11/12):</b> a la izquierda de la planilla está el <b>árbol de categorías</b> de la tienda (en el celular, en el botón "📂 Categoría" arriba de los filtros). <b>▸</b> abre una rama para ver sus subcategorías; tocando el nombre de una categoría la planilla muestra solo las variantes de <b>esa categoría y todas sus subcategorías</b> (se combina con la búsqueda y los demás filtros). "Todas" vuelve a mostrar todo; también la ✕ del cartelito naranja que aparece junto a los filtros. "Buscar categoría" la encuentra por nombre; ⊞ / ⊟ abren o cierran todas las ramas; ‹ pliega el panel para ganar espacio (📂 lo vuelve a abrir). El número de cada categoría = variantes que tiene contando sus subcategorías. Las marcadas <b>"oculta"</b> no se ven en la tienda. <b>"Sin categoría"</b> junta los productos que no están en ninguna (aparece solo si hay). La rama <b>Marcas</b> no se muestra (decisión de Gerencia). El mismo árbol está en "🛍️ Precios Tienda Nube".</p>
+    <p><b>📂 Categorías en Tienda online → Stock (desde el 11/12):</b> a la izquierda de la planilla está el <b>árbol de categorías</b> de la tienda (en el celular, en el botón "📂 Categoría" arriba de los filtros). <b>▸</b> abre una rama para ver sus subcategorías; tocando el nombre de una categoría la planilla muestra solo las variantes de <b>esa categoría y todas sus subcategorías</b> (se combina con la búsqueda y los demás filtros). "Todas" vuelve a mostrar todo; también la ✕ del cartelito naranja que aparece junto a los filtros. "Buscar categoría" la encuentra por nombre; ⊞ / ⊟ abren o cierran todas las ramas; ‹ pliega el panel para ganar espacio (📂 lo vuelve a abrir). El número de cada categoría = variantes que tiene contando sus subcategorías. Las marcadas <b>"oculta"</b> no se ven en la tienda. <b>"Sin categoría"</b> junta los productos que no están en ninguna (aparece solo si hay). La rama <b>Marcas</b> no se muestra (decisión de Gerencia). El mismo árbol está en Tienda online → Precios.</p>
     <p><b>Tienda Nube:</b> el stock puede ser un número o <b>∞</b> (infinito: la tienda no controla stock y siempre se puede comprar). Escribí "∞" o "inf" en la celda. Con stock 0 la variante se muestra sin stock.</p>
-    <p><b>Quién puede:</b> todos los usuarios de la app <b>ven</b> el stock y el historial. <b>Cambiarlo</b> pueden Gerencia y el usuario del sector <b>Stock</b> (permiso "editar_stock"; lo controla el servidor, no esta página). Hoy el usuario Stock tiene acceso completo a la app, igual que Gerencia (salvo gestionar tickets). Si más adelante se suma un usuario que no sea de Gerencia, entra directo a "📦 Stock ML" y no ve las pestañas de promociones y precios.</p>
+    <p><b>Quién puede:</b> todos los usuarios de la app <b>ven</b> el stock y el historial. <b>Cambiarlo</b> pueden Gerencia y el usuario del sector <b>Stock</b> (permiso "editar_stock"; lo controla el servidor, no esta página). Hoy el usuario Stock tiene acceso completo a la app, igual que Gerencia (salvo gestionar tickets). Si más adelante se suma un usuario que no sea de Gerencia, entra directo a Mercado Libre → Stock y no ve las solapas de promociones y precios.</p>
     <p><b>"🕘 Historial de stock":</b> cada cambio aplicado queda guardado con fecha, quién, SKU, publicación, stock <b>antes → pedido → lo que quedó</b> (o, en las pausas y reactivaciones, el estado antes → después), resultado y avisos. Se busca por SKU, MLA o título, por fechas y por quién; se baja a CSV. No se puede editar ni borrar desde la app. Arranca el 04/12/2026. <b>"⬇️ CSV de la vista"</b> baja la planilla filtrada con las columnas que estás viendo.</p>
     <h3>Pestaña "🎫 Tickets"</h3>
     <p>Es el buzón para reportar <b>errores, mejoras o consultas</b> de esta app. Completás tipo, prioridad, asunto y detalle, y lo enviás. Si dejás tildado "Adjuntar contexto técnico", el ticket se guarda con la app, la versión, el navegador, la pestaña en la que estabas y los últimos errores que aparecieron en la consola, así se puede reproducir el problema sin preguntarte nada. Todos los tickets de <b>todas las apps del negocio</b> (promociones, stock, dashboard, etc.) se guardan en un <b>único lugar</b> del backend (tabla <code>tickets</code> de Supabase), cada uno marcado con la app de origen. Abajo está el <b>embudo</b>: por defecto ves los abiertos de esta app, ordenados por prioridad y después por antigüedad; con "Alcance" podés ver los de todas las apps, y las tarjetas de arriba filtran por estado. Al abrir un ticket ves su <b>historial completo</b> (quién lo creó, cada cambio de estado o prioridad, comentarios y cierre): ese historial lo escribe la base de datos sola y no se puede editar ni borrar. Solo los usuarios con permiso de gestión pueden cambiar estado, prioridad y cerrar tickets (al resolver o rechazar hay que escribir la resolución); el resto puede crear y comentar. "Exportar lote para Claude" arma un markdown con todos los abiertos para resolverlos en tanda en una conversación.</p>
@@ -1819,7 +1841,7 @@
     <p>Cuando apretás "Subir a todas" en una campaña con precio (Deal, Campaña propia, Oferta del día), la app te pide un <b>% base</b> para esa tanda puntual, y te deja agregar <b>excepciones por SKU</b> (tantas como quieras) que usan su propio % en vez del base. No es una configuración fija guardada — la definís de nuevo cada vez, campaña por campaña.</p>
     <h3>¿Por qué a veces una publicación queda en "REVISAR"?</h3>
     <p>Mercado Libre calcula, para cada publicación, un rango de precio que considera un descuento "creíble" — ni tan chico que parezca falso, ni tan grande que no se sostenga. Ese rango tiene un piso (<code>min_discounted_price</code>, el descuento más profundo permitido) y un techo (<code>max_discounted_price</code>, el descuento más chico que todavía cuenta como oferta real). Si el % que pediste da un precio fuera de ese rango, la app <b>no aplica nada solo</b> — la deja en estado "REVISAR" y te muestra el % mínimo y máximo que sí entran, más el precio que ML sugiere como alternativa. Vos decidís: ajustás el % (general o solo para ese SKU) y reintentás, o usás el botón "Usar precio sugerido de ML" para resolverlas rápido.</p>
-    <p><b>La regla de los ~7 días:</b> ML arma ese rango comparando contra el <b>precio más bajo de los últimos ~7 días</b> (lo confirmó un consultor de ML). Por eso, si subiste el precio de lista hace poco (algo habitual con inflación), un descuento chico no le parece "creíble" y muchas publicaciones caen en REVISAR hasta que pasa esa semana. Cuando actualizás precios desde la pestaña "Actualizar precios", la app lo recuerda (solo en este navegador) y te avisa al volver a subir promos durante esos días. Opciones: esperar, usar un % mayor o aceptar el precio sugerido de ML.</p>
+    <p><b>La regla de los ~7 días:</b> ML arma ese rango comparando contra el <b>precio más bajo de los últimos ~7 días</b> (lo confirmó un consultor de ML). Por eso, si subiste el precio de lista hace poco (algo habitual con inflación), un descuento chico no le parece "creíble" y muchas publicaciones caen en REVISAR hasta que pasa esa semana. Cuando actualizás precios desde Mercado Libre → Precios, la app lo recuerda (solo en este navegador) y te avisa al volver a subir promos durante esos días. Opciones: esperar, usar un % mayor o aceptar el precio sugerido de ML.</p>
     <p><b>El % siempre se calcula contra el precio de lista ACTUAL:</b> cuando subís o editás un %, el servidor lee en ese momento el precio de lista de cada publicación en Mercado Libre y calcula el precio de promo sobre ese valor. Después de aplicarlo, <b>vuelve a leer de ML</b> el precio que quedó en la campaña y lo compara: si no coincide con lo pedido, la fila queda en <b>ERROR</b> explicando qué precio (y qué %) quedó realmente. "% aplicados" muestra de cuándo son los datos y los relee solo si tienen más de 3 minutos (o con "🔄 Actualizar desde ML"). Ojo: el precio de promo en ML es un monto fijo en pesos; si subís el precio de lista con promos activas, el precio de promo no sube y el descuento visible se agranda (por eso el flujo recomendado es Bajar TODAS → actualizar precios → Subir TODAS).</p>
     <p><b>Una publicación en dos campañas:</b> ML deja que una publicación esté en varias campañas a la vez, pero al comprador le muestra <b>el precio más bajo</b>. Si la subís a una campaña con un descuento menor que el de otra en la que ya está, queda cargada pero "tapada", y en el panel de ML la vas a ver en la otra campaña. No es un error de la app.</p>
     <div class="modal-cerrar"><button id="btnCerrarFuncionamiento">Cerrar</button></div>
@@ -2066,7 +2088,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-12-17.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-18.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -4295,7 +4317,7 @@
     var errores = (c.error || 0) + (c.parcial || 0);
     var noBajablesTotal = (p.no_bajables || []).reduce(function (a, n) { return a + (Number(n.items) || 0); }, 0);
     var ayudaProcesadas = esResubir
-      ? "Promos ya trabajadas sobre el total que se sacaron al actualizar precios (una publicación en dos promos cuenta dos veces). La lista la arma la pestaña Precios a medida que saca cada publicación de su promo, antes de cambiarle el precio."
+      ? "Promos ya trabajadas sobre el total que se sacaron al actualizar precios (una publicación en dos promos cuenta dos veces). La lista la arma la solapa Precios a medida que saca cada publicación de su promo, antes de cambiarle el precio."
       : p.tipo === "campana"
       ? "Publicaciones ya trabajadas sobre el total. La lista la arma el servidor leyendo la campaña EN VIVO cuando le toca el turno: " + (par.accion === "subir" ? "las candidatas" + (par.cantidad_items ? " que elegiste" : "") : "las activas" + (par.cantidad_items ? " que elegiste" : "")) + "."
       : p.tipo === "regenerar"
@@ -4350,7 +4372,7 @@
         p.no_bajables.map(function (n) { return escapeHtml(n.nombre || n.id) + (n.items ? " (" + n.items + ")" : ""); }).join(", ") + ".</div>";
     }
     if (p.estado === "terminado" && p.tipo === "bajar_todo") {
-      html += '<div class="proceso-nota ok">Siguiente paso: actualizá los precios (pestaña 💲) y después tocá "⬆️ Subir TODAS (con los % guardados)". Las promos que ML fija (co-financiadas, con aporte de ML, etc.) se vuelven a sumar a mano desde su card.</div>';
+      html += '<div class="proceso-nota ok">Siguiente paso: actualizá los precios (Mercado Libre → 💲 Precios) y después tocá "⬆️ Subir TODAS (con los % guardados)". Las promos que ML fija (co-financiadas, con aporte de ML, etc.) se vuelven a sumar a mano desde su card.</div>';
     }
     if (p.estado === "terminado" && p.tipo === "subir_todo" && (c.revisar || 0) > 0) {
       html += '<div class="proceso-nota">Quedaron ' + c.revisar + " en revisión: podés esperar unos días (la regla de 7 días se va corriendo) o usar \"💡 Subir las que quedaron con el precio sugerido de ML\". " + escapeHtml(TEXTO_REGLA_7D) + "</div>";
@@ -4689,35 +4711,67 @@
   var previewInvalidado = false;              // true si cambiaron los escalones después de previsualizar
   var filasResultadoPrecios = null;           // último aplicar (si ya se aplicó)
 
-  // --- pestañas ---
-  // Registro de vistas: para sumar una pestaña nueva, agregala acá (id de la vista + id del botón).
-  var VISTAS = {
-    promos:  { vista: "vistaPromos",  tab: "tabPromos" },
-    precios: { vista: "vistaPrecios", tab: "tabPrecios" },
-    tn:      { vista: "vistaTN",      tab: "tabTiendaNube" }, // v2026-12-03.1
-    stockml: { vista: "vistaStockML", tab: "tabStockML" },    // v2026-12-04.4
-    stocktn: { vista: "vistaStockTN", tab: "tabStockTN" },    // v2026-12-04.4
-    tickets: { vista: "vistaTickets", tab: "tabTickets" },
-    notif:   { vista: "vistaNotif",   tab: "tabNotif" },     // v2026-10-26.2
+  // --- navegación: apartados y solapas (v2026-12-18.1) ---
+  // Cada apartado (canal de venta) tiene su botón arriba y su barra de solapas. "ultima" = la solapa que estabas usando ahí:
+  // al volver al apartado se abre esa (se recuerda en este navegador).
+  var APARTADOS = {
+    ml: { tab: "apML", sub: "subML", ultima: null },
+    tn: { tab: "apTN", sub: "subTN", ultima: null },
   };
+  // Registro de vistas: para sumar una solapa, agregala acá (id de la vista + id del botón + apartado).
+  var VISTAS = {
+    promos:  { vista: "vistaPromos",  tab: "tabPromos",     ap: "ml" },
+    precios: { vista: "vistaPrecios", tab: "tabPrecios",    ap: "ml" },
+    stockml: { vista: "vistaStockML", tab: "tabStockML",    ap: "ml" }, // v2026-12-04.4
+    tn:      { vista: "vistaTN",      tab: "tabTiendaNube", ap: "tn" }, // v2026-12-03.1
+    stocktn: { vista: "vistaStockTN", tab: "tabStockTN",    ap: "tn" }, // v2026-12-04.4
+    tickets: { vista: "vistaTickets", tab: "tabTickets",    ap: null },
+    notif:   { vista: "vistaNotif",   tab: "tabNotif",      ap: null }, // v2026-10-26.2
+  };
+  var LS_APARTADOS = TICKETS_APP_ID + ":apartados";
+  try {
+    var apGuardado = JSON.parse(localStorage.getItem(LS_APARTADOS) || "null") || {};
+    Object.keys(APARTADOS).forEach(function (a) { if (VISTAS[apGuardado[a]] && VISTAS[apGuardado[a]].ap === a) APARTADOS[a].ultima = apGuardado[a]; });
+  } catch (e) { /* navegador sin almacenamiento: abre la primera solapa */ }
   var vistaActual = "promos";
   function mostrarVista(cual) {
     if (!VISTAS[cual]) return;
     vistaActual = cual;
+    var ap = VISTAS[cual].ap;
     Object.keys(VISTAS).forEach(function (k) {
       document.getElementById(VISTAS[k].vista).classList.toggle("oculto", k !== cual);
       document.getElementById(VISTAS[k].tab).classList.toggle("activa", k === cual);
     });
+    Object.keys(APARTADOS).forEach(function (a) {
+      document.getElementById(APARTADOS[a].tab).classList.toggle("activa", a === ap);
+      document.getElementById(APARTADOS[a].sub).classList.toggle("oculto", a !== ap);
+    });
+    if (ap) {
+      APARTADOS[ap].ultima = cual;
+      try { localStorage.setItem(LS_APARTADOS, JSON.stringify({ ml: APARTADOS.ml.ultima, tn: APARTADOS.tn.ultima })); } catch (e) { /* sin almacenamiento */ }
+    }
     if (cual === "tickets") ticketsAlEntrar();
     if (cual === "notif") notifAlEntrar();
     if (cual === "precios") { catalogoAlEntrar(); escalonesAlEntrar(); }
     if (cual === "tn") tnAlEntrar();
-    els.app.classList.toggle("app-ancho", cual === "stockml" || cual === "stocktn"); // v2026-12-04.4: la planilla de stock usa todo el ancho
     if (cual === "stockml") stockAlEntrar("ml");
     if (cual === "stocktn") stockAlEntrar("tn");
   }
+  /** Solapas del apartado que este usuario puede ver (a quien no es de Gerencia se le ocultan las de promos y precios). */
+  function vistasDeApartado(a) {
+    return Object.keys(VISTAS).filter(function (k) { return VISTAS[k].ap === a && !document.getElementById(VISTAS[k].tab).classList.contains("oculto"); });
+  }
+  function mostrarApartado(a) {
+    if (VISTAS[vistaActual].ap === a) return;   // ya estás ahí: no se recarga nada
+    var posibles = vistasDeApartado(a);
+    if (!posibles.length) return;
+    mostrarVista(posibles.indexOf(APARTADOS[a].ultima) >= 0 ? APARTADOS[a].ultima : posibles[0]);
+  }
   Object.keys(VISTAS).forEach(function (k) {
     document.getElementById(VISTAS[k].tab).addEventListener("click", function () { mostrarVista(k); });
+  });
+  Object.keys(APARTADOS).forEach(function (a) {
+    document.getElementById(APARTADOS[a].tab).addEventListener("click", function () { mostrarApartado(a); });
   });
 
   /* ============================================================
@@ -6504,9 +6558,9 @@
   // Canales: la misma pantalla muestra Mercado Libre o Tienda Nube (columna "canal" de ml_precios_historial).
   var HP_CANALES = {
     ml: { titulo: "🕘 Historial de cambios de precios · Mercado Libre", colPromos: "Promos", desde: "03/12/2026",
-          intro: "Todo lo que se aplicó desde \"Actualizar precios\" y desde la cola automática: qué publicación, cuándo, quién, la lista antes → después, el precio mayorista y qué pasó con las promos. Registra desde el " },
+          intro: "Todo lo que se aplicó desde Mercado Libre → Precios y desde la cola automática: qué publicación, cuándo, quién, la lista antes → después, el precio mayorista y qué pasó con las promos. Registra desde el " },
     tn: { titulo: "🕘 Historial de cambios de precios · Tienda Nube", colPromos: "Precio promocional", desde: "03/12/2026",
-          intro: "Todo lo que se aplicó desde la pestaña \"Precios Tienda Nube\": qué producto, cuándo, quién, el precio antes → después y el precio promocional. Registra desde el " },
+          intro: "Todo lo que se aplicó desde Tienda online → Precios: qué producto, cuándo, quién, el precio antes → después y el precio promocional. Registra desde el " },
   };
   var HP_MODOS_PROMO = { resubir: "Se sacó y vuelve sola al mismo %", quitar: "Se sacó y quedó sin promo", mantener: "No se tocaron" };
 
@@ -7229,6 +7283,10 @@
       });
       tn.trabajando = false; tn.filtro = null;
       tnRender();
+      if (aplicados) {   // v2026-12-18.1: cambiaron precios -> se relee el catálogo (lo usan "Pasar a la tabla" y el orden por precio de Stock)
+        stk.tn.releer = true;
+        ctCargar().catch(function () { /* el panel de categorías muestra el error */ });
+      }
       var el = document.getElementById("tnEstadoAplicar");
       el.className = "estado " + (errores || corte ? "err" : "ok");
       el.innerHTML = escapeHtml((corte ? "Se cortó: " + corte + " " : "Listo — ") + aplicados + " aplicada(s), " + errores + " con error.") +
@@ -7889,6 +7947,8 @@
     if (n == null) return '<span class="st-stock" style="color:var(--text-dim);font-weight:400;">—</span>';
     return '<span class="st-stock' + (Number(n) === 0 ? " cero" : "") + '">' + stFmtNum(n) + "</span>";
   }
+  /** Tienda Nube: lo que paga el comprador (el precio promocional, si tiene uno). */
+  function stPrecioTn(r) { return r.promo != null ? r.promo : r.precio; }
   function stDelta(r) {
     if (!r.nuevo || r.nuevo.inf || r.infinito || r.stock == null) return null;
     return r.nuevo.n - r.stock;
@@ -7922,7 +7982,7 @@
         h: function (r) { return r.es_full ? '<span class="st-chip full" title="Full: el stock lo maneja Mercado Libre">Full</span>' : '<span class="st-chip" title="Depósito propio (' + escapeHtml(r.logistica || "") + ')">Propio</span>'; }, c: function (r) { return r.es_full ? "Full" : "Propio"; } },
       { k: "comparte", t: "Comparte stock", oculta: true, num: true, v: function (r) { return r.comparte || null; },
         h: function (r) { return r.comparte ? '<span class="st-chip info" title="Comparte el stock en ML con: ' + escapeHtml((r.comparteCon || []).join(", ")) + '">con ' + r.comparte + "</span>" : ""; }, c: function (r) { return (r.comparteCon || []).join(" "); } },
-      { k: "precio", t: "Precio", oculta: true, num: true, v: function (r) { return r.precio; }, h: function (r) { return r.precio == null ? "—" : "$" + stFmtNum(r.precio); }, c: function (r) { return r.precio; } },
+      { k: "precio", t: "Precio", num: true, v: function (r) { return r.precio; }, h: function (r) { return r.precio == null ? "—" : "$" + stFmtNum(r.precio); }, c: function (r) { return r.precio; } },   // precio de lista, sin promos
       { k: "stock", t: "Stock actual", num: true, v: function (r) { return r.stock; }, h: function (r) { return stStockHtml(r.stock, false); }, c: function (r) { return r.stock; } },
       { k: "nuevo", t: "Stock nuevo", fija: true, v: function (r) { return r.nuevo ? r.nuevo.n : null; }, c: function (r) { return r.nuevo ? r.nuevo.n : ""; } },
       { k: "delta", t: "Diferencia", num: true, v: function (r) { return stDelta(r); }, h: function (r) { return stDeltaHtml(stDelta(r)); }, c: function (r) { var d = stDelta(r); return d == null ? "" : d; } },
@@ -7937,23 +7997,31 @@
       { k: "producto", t: "Producto", v: function (r) { return r.producto; }, h: function (r) { return '<div class="st-tit">' + escapeHtml(r.producto || "—") + "</div>"; }, c: function (r) { return r.producto; } },
       { k: "variante", t: "Variante", v: function (r) { return r.variante || null; }, h: function (r) { return r.variante ? escapeHtml(r.variante) : '<span style="color:var(--text-dim);">—</span>'; }, c: function (r) { return r.variante; } },
       { k: "publicado", t: "Publicado", v: function (r) { return r.publicado ? "Sí" : "No"; }, h: function (r) { return r.publicado ? '<span class="st-chip ok">Sí</span>' : '<span class="st-chip alerta">No</span>'; }, c: function (r) { return r.publicado ? "si" : "no"; } },
-      { k: "precio", t: "Precio", oculta: true, num: true, v: function (r) { return r.precio; }, h: function (r) { return r.precio == null ? "—" : "$" + stFmtNum(r.precio); }, c: function (r) { return r.precio; } },
+      { k: "precio", t: "Precio", num: true, v: stPrecioTn, c: function (r) { return r.precio; },   // se ordena por lo que paga el comprador (promocional si tiene)
+        h: function (r) { return stPrecioTn(r) == null ? "—" : (r.promo != null && r.precio != null ? '<s class="st-precio-antes" title="Precio normal">$' + stFmtNum(r.precio) + "</s> " : "") + "$" + stFmtNum(stPrecioTn(r)); } },
       { k: "stock", t: "Stock actual", num: true, v: function (r) { return r.infinito ? Infinity : r.stock; }, h: function (r) { return stStockHtml(r.stock, r.infinito); }, c: function (r) { return r.infinito ? "infinito" : r.stock; } },
       { k: "nuevo", t: "Stock nuevo", fija: true, v: function (r) { return r.nuevo ? (r.nuevo.inf ? Infinity : r.nuevo.n) : null; }, c: function (r) { return r.nuevo ? (r.nuevo.inf ? "infinito" : r.nuevo.n) : ""; } },
       { k: "delta", t: "Diferencia", num: true, v: function (r) { return stDelta(r); }, h: function (r) { return stDeltaHtml(stDelta(r)); }, c: function (r) { var d = stDelta(r); return d == null ? "" : d; } },
       { k: "resultado", t: "Último resultado", v: function (r) { return r.resultado ? r.resultado.estado : null; }, h: stResultadoHtml, c: function (r) { return r.resultado ? r.resultado.estado + (r.resultado.detalle ? " - " + r.resultado.detalle : "") : ""; } },
     ],
   };
+  // v2026-12-18.1 (Gerencia, 18/12): al buscar (por SKU, o por categoría en la tienda) la planilla SIEMPRE arranca de menor a
+  // mayor precio. Ese orden vale para la búsqueda: lo que se cambie ahí no se guarda y la búsqueda siguiente vuelve a precio.
+  var STOCK_ORDEN_BUSQUEDA = [{ k: "precio", d: 1 }];
   var STOCK_ORDEN_DEFAULT = { ml: [{ k: "sku", d: 1 }, { k: "item", d: 1 }], tn: [{ k: "sku", d: 1 }, { k: "variante", d: 1 }] };
 
   // ---------- ESTADO ----------
+  function stCopiaOrden(o) { return o.map(function (x) { return { k: x.k, d: x.d }; }); }
   function stNuevoEstado(canal) {
     return {
       canal: canal, filas: [], porClave: {}, porItem: {}, cargado: false, cargando: false, info: null, puedeEditar: false, esAdmin: null,
       filtro: { q: "", exacto: false, enTitulo: false, estado: "todas", logistica: "todas", mostrar: "todas", kpi: null, cat: null },  // cat: v2026-12-11.1 (solo TN)
       catSet: null,   // v2026-12-11.1: { product_id: true } de la categoría elegida (null = todas)
-      orden: STOCK_ORDEN_DEFAULT[canal].slice(), ocultas: null, pagina: 0, porPagina: STOCK_CFG.porPagina, propagar: true,
+      orden: stCopiaOrden(STOCK_ORDEN_DEFAULT[canal]),      // sin búsqueda (se guarda en el navegador)
+      ordenBusqueda: stCopiaOrden(STOCK_ORDEN_BUSQUEDA),   // mientras hay una búsqueda (no se guarda)
+      ocultas: null, pagina: 0, porPagina: STOCK_CFG.porPagina, propagar: true,
       sel: {}, vistaCache: null, vivoEnCurso: false, timerFiltro: null, panel: null, ultimaCarga: null,
+      releer: false,   // true = cambiaron datos desde otra solapa: al entrar se vuelve a leer
     };
   }
   var stk = { ml: stNuevoEstado("ml"), tn: stNuevoEstado("tn"), rev: null, hist: null, iniciado: false };
@@ -8075,21 +8143,30 @@
       if (!p) return;
       r.nuevo = p.nuevo; r.origen = p.origen; r.resultado = p.resultado;
       if (s.canal === "ml" && p.vivo_at && Date.now() - new Date(p.vivo_at).getTime() < STOCK_CFG.vivoFrescoMs) {
-        ["stock", "status", "sub_status", "logistica", "es_full", "up", "variacion", "vivo_at", "titulo"].forEach(function (k) { r[k] = p[k]; });
+        ["stock", "precio", "status", "sub_status", "logistica", "es_full", "up", "variacion", "vivo_at", "titulo"].forEach(function (k) { r[k] = p[k]; });
       }
     });
     var sel = {};
     Object.keys(s.sel).forEach(function (k) { if (nuevas.some(function (r) { return r.clave === k; })) sel[k] = true; });
     s.sel = sel;
   }
-  function stCargar(canal) {
+  /** Catálogo del canal. Tienda Nube: si la solapa Precios lo está leyendo o lo acaba de leer, se usa ese (no se pide dos veces). */
+  function stPedirCatalogo(canal, forzar) {
+    function pedir() { return stockPedir(canal, { accion: "catalogo" }, STOCK_CFG.timeout.catalogo); }
+    if (canal !== "tn" || forzar) return pedir();
+    if (ctCargando) return ctCargando.then(function () { return ctDatos.crudo; }, pedir);
+    if (ctDatos && Date.now() - ctDatos.recibido < STOCK_CFG.vivoFrescoMs) return Promise.resolve(ctDatos.crudo);
+    return pedir();
+  }
+  /** forzar = botón Recargar: siempre vuelve a leer. */
+  function stCargar(canal, forzar) {
     var s = stk[canal];
     if (s.cargando) return Promise.resolve();
-    s.cargando = true;
+    s.cargando = true; s.releer = false;
     if (canal === "tn") ctEstadoCarga("stocktn", true, null);
     stSetInfo(canal, canal === "ml" ? "Cargando el catálogo de publicaciones…" : "Leyendo el catálogo de la tienda…");
     var pEstado = stockPedir(canal, { accion: "estado" }, STOCK_CFG.timeout.estado);
-    var pCat = stockPedir(canal, { accion: "catalogo" }, STOCK_CFG.timeout.catalogo);
+    var pCat = stPedirCatalogo(canal, forzar === true);
     return Promise.all([pEstado, pCat]).then(function (par) {
       var est = par[0], cat = par[1];
       s.info = est;
@@ -8101,7 +8178,7 @@
       stIndexar(s);
       if (canal === "tn") ctActualizar(cat);   // v2026-12-11.1: árbol de categorías (compartido con Precios TN)
       s.cargado = true;
-      s.ultimaCarga = new Date().toISOString();
+      s.ultimaCarga = canal === "tn" && cat.leido_at ? cat.leido_at : new Date().toISOString();
       s.vistaCache = null;
       stInfoCargado(canal);
       stRender(canal);
@@ -8130,7 +8207,8 @@
       return {
         canal: "tn", clave: v.product_id + "/" + v.variant_id, product_id: v.product_id, variant_id: v.variant_id, sku: v.sku || "",
         producto: v.producto || "", variante: v.variante || "", titulo: (v.producto || "") + (v.variante ? " · " + v.variante : ""),
-        publicado: v.publicado !== false, stock: v.stock == null ? null : Number(v.stock), infinito: v.infinito === true, precio: v.precio,
+        publicado: v.publicado !== false, stock: v.stock == null ? null : Number(v.stock), infinito: v.infinito === true,
+        precio: v.precio == null ? null : Number(v.precio), promo: v.promo == null ? null : Number(v.promo),   // promo: tn-stock v2
         vivo_at: cat.leido_at || null, nuevo: null, origen: null, resultado: null,
       };
     });
@@ -8141,7 +8219,7 @@
     if (canal === "ml") {
       var c = i.catalogo || {};
       stSetInfo(canal, '<span class="st-dato"><span class="st-punto base"></span>Catálogo: ' + stFmtNum(s.filas.length) + " filas (publicaciones y variaciones con SKU), sincronizado " + stFechaHora(c.ultima_sync) +
-        '</span> <span class="st-dato">Al buscar, el stock se lee <b>en vivo</b> de ML.</span>' + permiso, s.puedeEditar ? "ok" : "alerta");
+        '</span> <span class="st-dato">Al buscar, el stock y el precio se leen <b>en vivo</b> de ML.</span>' + permiso, s.puedeEditar ? "ok" : "alerta");
     } else {
       if (!i.conectada) { stSetInfo(canal, "Tienda Nube no está conectada: hay que instalar la app de Gráfica Límite en la tienda.", "err"); return; }
       var falta = !i.puede_escribir ? ' · <b>La app de Tienda Nube no tiene permiso para cambiar productos</b> (ver "Funcionamiento de la app").' : "";
@@ -8210,10 +8288,15 @@
         if (r.variation_id == null) {
           r.tieneVarsSinElegir = vars.length > 0;
           r.stock = v.stock; r.up = v.up || null;
+          if (v.precio != null) r.precio = v.precio;   // v2026-12-18.1: ml-stock v4 manda el precio en vivo (el del catálogo es de la mañana)
         } else {
           var x = vars.filter(function (y) { return y.variation_id === r.variation_id; })[0];
           r.no_existe_var = !x;
-          if (x) { r.stock = x.stock; r.up = x.up || v.up || null; r.variacion = x.nombre || null; }
+          if (x) {
+            r.stock = x.stock; r.up = x.up || v.up || null; r.variacion = x.nombre || null;
+            var pv = x.precio != null ? x.precio : v.precio;
+            if (pv != null) r.precio = pv;
+          }
         }
         if (!stEditable(r)) { r.nuevo = null; r.origen = null; }
       });
@@ -8254,13 +8337,24 @@
       ayuda: "Árbol de categorías de la tienda online (sin la rama Marcas). Tocá una categoría y la planilla muestra solo sus variantes y las de todas sus subcategorías; ▸ abre la rama. " +
         "El número de cada categoría = variantes que hay en ella y en sus subcategorías (todas, sin contar los otros filtros). Datos: catálogo de Tienda Nube leído en vivo (🔄 o Recargar lo vuelve a leer). Las marcadas \"oculta\" no se ven en la tienda.",
       filas: function () { return s.filas; },
-      alElegir: function (sel) { s.filtro.cat = sel; s.catSet = ctProductos(sel); s.filtro.kpi = null; stCambioFiltro("tn", true); },
+      alElegir: function (sel) { s.filtro.cat = sel; s.catSet = ctProductos(sel); s.filtro.kpi = null; stOrdenAlBuscar("tn"); stCambioFiltro("tn", true); },
       alActualizar: function () { var v = ctVistas.stocktn; s.filtro.cat = v ? v.sel : null; s.catSet = ctProductos(s.filtro.cat); s.vistaCache = null; },
-      recargar: function () { stCargar("tn"); },
+      recargar: function () { stCargar("tn", true); },
     });
   }
 
   // ---------- FILTROS / ORDEN ----------
+  /** ¿Hay una búsqueda activa? (texto en "Buscar SKU" o, en la tienda, una categoría elegida) */
+  function stBuscando(canal) { var f = stk[canal].filtro; return !!stNorm(f.q).replace(/[,;]/g, "").trim() || (canal === "tn" && f.cat != null); }
+  /** Orden vigente: el de la búsqueda si hay una; si no, el que eligió el usuario. */
+  function stOrden(canal) { var s = stk[canal]; return stBuscando(canal) ? s.ordenBusqueda : s.orden; }
+  function stPonerOrden(canal, orden) {
+    var s = stk[canal];
+    if (stBuscando(canal)) s.ordenBusqueda = orden; else { s.orden = orden; stPrefs(canal, true); }
+    s.vistaCache = null;
+  }
+  /** Cada búsqueda nueva arranca de menor a mayor precio. */
+  function stOrdenAlBuscar(canal) { stk[canal].ordenBusqueda = stCopiaOrden(STOCK_ORDEN_BUSQUEDA); }
   function stCoincide(r, terminos, f) {
     if (!terminos.length) return true;
     var sku = stNorm(r.sku);
@@ -8311,7 +8405,7 @@
     return out;
   }
   function stComparador(canal) {
-    var niveles = stk[canal].orden.map(function (o) { return { col: stCol(canal, o.k), d: o.d }; }).filter(function (o) { return o.col && o.col.v; });
+    var niveles = stOrden(canal).map(function (o) { return { col: stCol(canal, o.k), d: o.d }; }).filter(function (o) { return o.col && o.col.v; });
     return function (a, b) {
       for (var i = 0; i < niveles.length; i++) {
         var va = niveles[i].col.v(a), vb = niveles[i].col.v(b);
@@ -8335,20 +8429,18 @@
   }
   /** Click en un encabezado: sin Shift ordena solo por esa columna (asc → desc → sin orden); con Shift suma un nivel. */
   function stOrdenarPor(canal, k, sumar) {
-    var s = stk[canal];
+    var orden = stCopiaOrden(stOrden(canal));
     var i = -1;
-    s.orden.forEach(function (o, j) { if (o.k === k) i = j; });
+    orden.forEach(function (o, j) { if (o.k === k) i = j; });
     if (sumar) {
-      if (i < 0) s.orden.push({ k: k, d: 1 });
-      else if (s.orden[i].d === 1) s.orden[i].d = -1;
-      else s.orden.splice(i, 1);
+      if (i < 0) orden.push({ k: k, d: 1 });
+      else if (orden[i].d === 1) orden[i].d = -1;
+      else orden.splice(i, 1);
     } else {
-      var actual = i === 0 && s.orden.length === 1 ? s.orden[0].d : (i >= 0 ? s.orden[i].d : 0);
-      s.orden = actual === 1 ? [{ k: k, d: -1 }] : actual === -1 ? [] : [{ k: k, d: 1 }];
+      var actual = i === 0 && orden.length === 1 ? orden[0].d : (i >= 0 ? orden[i].d : 0);
+      orden = actual === 1 ? [{ k: k, d: -1 }] : actual === -1 ? [] : [{ k: k, d: 1 }];
     }
-    s.orden = s.orden.slice(0, 5);
-    stPrefs(canal, true);
-    s.vistaCache = null;
+    stPonerOrden(canal, orden.slice(0, 5));
     stRender(canal);
   }
 
@@ -8461,9 +8553,10 @@
     stEl(canal, "SelFiltradas").textContent = "Seleccionar las " + stFmtNum(stVista(canal).length) + " filtradas";
   }
   function stRenderHerr(canal) {
-    var s = stk[canal];
     var txt = stEl(canal, "OrdenTxt");
-    if (txt) txt.textContent = s.orden.length ? "Ordenado por " + s.orden.map(function (o) { var c = stCol(canal, o.k); return (c ? c.t : o.k) + (o.d === 1 ? " ↑" : " ↓"); }).join(", luego ") : "Sin orden";
+    var orden = stOrden(canal);
+    if (txt) txt.textContent = (orden.length ? "Ordenado por " + orden.map(function (o) { var c = stCol(canal, o.k); return (c ? c.t : o.k) + (o.d === 1 ? " ↑" : " ↓"); }).join(", luego ") : "Sin orden") +
+      (stBuscando(canal) && orden.length === 1 && orden[0].k === "precio" && orden[0].d === 1 ? " (de menor a mayor, siempre al buscar)" : "");
     stRenderPanel(canal);
   }
   function stRenderPanel(canal) {
@@ -8473,18 +8566,20 @@
     po.classList.toggle("oculto", s.panel !== "orden");
     pc.classList.toggle("oculto", s.panel !== "cols");
     if (s.panel === "orden") {
+      var orden = stOrden(canal);
       var cols = STOCK_COLUMNAS[canal].filter(function (c) { return c.v; });
       po.innerHTML = "<h4>Ordenar la planilla</h4>" +
-        (s.orden.length ? "" : '<p style="margin:0 0 8px;color:var(--text-dim);font-size:0.78rem;">Sin orden: agregá un nivel.</p>') +
-        s.orden.map(function (o, i) {
+        (orden.length ? "" : '<p style="margin:0 0 8px;color:var(--text-dim);font-size:0.78rem;">Sin orden: agregá un nivel.</p>') +
+        orden.map(function (o, i) {
           return '<div class="st-orden-fila"><b>' + (i + 1) + "</b>" +
             '<select data-st-orden-col="' + i + '" aria-label="Columna">' + cols.map(function (c) { return '<option value="' + c.k + '"' + (c.k === o.k ? " selected" : "") + ">" + escapeHtml(c.t) + "</option>"; }).join("") + "</select>" +
             '<select data-st-orden-dir="' + i + '" aria-label="Sentido"><option value="1"' + (o.d === 1 ? " selected" : "") + '>Menor a mayor (A→Z)</option><option value="-1"' + (o.d === -1 ? " selected" : "") + ">Mayor a menor (Z→A)</option></select>" +
             '<button class="secondary" type="button" data-st-orden-quitar="' + i + '" title="Quitar este nivel">✕</button></div>';
         }).join("") +
-        '<div class="st-panel-pie"><button class="chico secondary" type="button" data-st="orden-agregar"' + (s.orden.length >= 5 ? " disabled" : "") + '>+ Agregar nivel</button>' +
+        '<div class="st-panel-pie"><button class="chico secondary" type="button" data-st="orden-agregar"' + (orden.length >= 5 ? " disabled" : "") + '>+ Agregar nivel</button>' +
         '<span><button class="chico secondary" type="button" data-st="orden-reset">Restablecer</button> <button class="chico" type="button" data-st="panel-cerrar">Listo</button></span></div>' +
-        '<p style="margin:8px 0 0;font-size:0.72rem;color:var(--text-dim);">Tip: en la computadora, clic en el título de una columna ordena por ella; con <b>Shift</b> + clic suma otro nivel.</p>';
+        '<p style="margin:8px 0 0;font-size:0.72rem;color:var(--text-dim);">Tip: en la computadora, clic en el título de una columna ordena por ella; con <b>Shift</b> + clic suma otro nivel.' +
+          (stBuscando(canal) ? " Este orden vale para la búsqueda actual: la próxima arranca de nuevo de menor a mayor precio." : "") + "</p>";
     }
     if (s.panel === "cols") {
       pc.innerHTML = "<h4>Columnas visibles</h4>" + STOCK_COLUMNAS[canal].filter(function (c) { return c.k !== "sel"; }).map(function (c) {
@@ -8531,7 +8626,7 @@
   function stRenderTabla(canal) {
     var s = stk[canal], tabla = stEl(canal, "Tabla");
     if (!tabla) return;
-    var v = stVista(canal), cols = stColumnasVisibles(canal);
+    var v = stVista(canal), cols = stColumnasVisibles(canal), orden = stOrden(canal);
     var paginas = Math.max(1, Math.ceil(v.length / s.porPagina));
     if (s.pagina >= paginas) s.pagina = paginas - 1;
     var desde = s.pagina * s.porPagina, pag = v.slice(desde, desde + s.porPagina);
@@ -8539,8 +8634,8 @@
     var thead = "<thead><tr>" + cols.map(function (c) {
       if (c.k === "sel") return '<th class="st-c-sel"><input type="checkbox" data-st="sel-todas"' + (todasSel ? " checked" : "") + ' title="Seleccionar todas las filas filtradas (' + v.length + ')" aria-label="Seleccionar todas las filas filtradas"></th>';
       var i = -1;
-      s.orden.forEach(function (o, j) { if (o.k === c.k) i = j; });
-      var flecha = i >= 0 ? '<span class="st-flecha">' + (s.orden[i].d === 1 ? "▲" : "▼") + (s.orden.length > 1 ? "<sup>" + (i + 1) + "</sup>" : "") + "</span>" : "";
+      orden.forEach(function (o, j) { if (o.k === c.k) i = j; });
+      var flecha = i >= 0 ? '<span class="st-flecha">' + (orden[i].d === 1 ? "▲" : "▼") + (orden.length > 1 ? "<sup>" + (i + 1) + "</sup>" : "") + "</span>" : "";
       return '<th class="' + (c.v ? "ordenable" : "") + (i >= 0 ? " ordenada" : "") + (c.num ? " num" : "") + '"' + (c.v ? ' data-st-orden="' + c.k + '" title="Ordenar por ' + escapeHtml(c.t) + ' (Shift + clic: sumar nivel)"' : "") + ">" + escapeHtml(c.t) + flecha + "</th>";
     }).join("") + "</tr></thead>";
     var cuerpo;
@@ -8754,9 +8849,9 @@
       var kp = t.closest ? t.closest("[data-st-kpi]") : null;
       if (kp && !(t.closest && t.closest(".kpi-help"))) { var kk = kp.getAttribute("data-st-kpi"); s.filtro.kpi = s.filtro.kpi === kk ? null : kk; stCambioFiltro(canal, true); return; }
       var oq = t.closest ? t.closest("[data-st-orden-quitar]") : null;
-      if (oq) { s.orden.splice(Number(oq.getAttribute("data-st-orden-quitar")), 1); stPrefs(canal, true); s.vistaCache = null; stRender(canal); return; }
+      if (oq) { var sinNivel = stCopiaOrden(stOrden(canal)); sinNivel.splice(Number(oq.getAttribute("data-st-orden-quitar")), 1); stPonerOrden(canal, sinNivel); stRender(canal); return; }
       if (!accion) return;
-      if (accion === "recargar") stCargar(canal);
+      if (accion === "recargar") stCargar(canal, true);
       else if (accion === "csv") stCsvVista(canal);
       else if (accion === "historial") shAbrir(canal);
       else if (accion === "vivo") stLeerVivo(canal, stItemsViejos(canal, stItemsVista(canal)), false);
@@ -8768,12 +8863,12 @@
       else if (accion === "panel-cols") { s.panel = s.panel === "cols" ? null : "cols"; stRenderPanel(canal); }
       else if (accion === "panel-cerrar") { s.panel = null; stRenderPanel(canal); }
       else if (accion === "orden-agregar") {
-        var usadas = s.orden.map(function (o) { return o.k; });
+        var masNivel = stCopiaOrden(stOrden(canal)), usadas = masNivel.map(function (o) { return o.k; });
         var libre = STOCK_COLUMNAS[canal].filter(function (c) { return c.v && usadas.indexOf(c.k) < 0; })[0];
-        if (libre && s.orden.length < 5) s.orden.push({ k: libre.k, d: 1 });
-        stPrefs(canal, true); s.vistaCache = null; stRender(canal);
+        if (libre && masNivel.length < 5) masNivel.push({ k: libre.k, d: 1 });
+        stPonerOrden(canal, masNivel); stRender(canal);
       }
-      else if (accion === "orden-reset") { s.orden = STOCK_ORDEN_DEFAULT[canal].slice(); stPrefs(canal, true); s.vistaCache = null; stRender(canal); }
+      else if (accion === "orden-reset") { stPonerOrden(canal, stCopiaOrden(stBuscando(canal) ? STOCK_ORDEN_BUSQUEDA : STOCK_ORDEN_DEFAULT[canal])); stRender(canal); }
       else if (accion === "cols-reset") { s.ocultas = null; stPrefs(canal, true); stRender(canal); }
       else if (accion === "sel-ninguna") { s.sel = {}; s.vistaCache = null; stRender(canal, true); }
       else if (accion === "sel-filtradas") { stVista(canal).forEach(function (r) { s.sel[r.clave] = true; }); stRender(canal, true); }
@@ -8804,8 +8899,8 @@
         stRenderTabla(canal);
         return;
       }
-      if (t.matches("[data-st-orden-col]")) { var i = Number(t.getAttribute("data-st-orden-col")); s.orden[i].k = t.value; stPrefs(canal, true); s.vistaCache = null; stRender(canal); return; }
-      if (t.matches("[data-st-orden-dir]")) { var j = Number(t.getAttribute("data-st-orden-dir")); s.orden[j].d = Number(t.value) === -1 ? -1 : 1; stPrefs(canal, true); s.vistaCache = null; stRender(canal); return; }
+      if (t.matches("[data-st-orden-col]")) { var o1 = stCopiaOrden(stOrden(canal)); o1[Number(t.getAttribute("data-st-orden-col"))].k = t.value; stPonerOrden(canal, o1); stRender(canal); return; }
+      if (t.matches("[data-st-orden-dir]")) { var o2 = stCopiaOrden(stOrden(canal)); o2[Number(t.getAttribute("data-st-orden-dir"))].d = Number(t.value) === -1 ? -1 : 1; stPonerOrden(canal, o2); stRender(canal); return; }
       var f = t.getAttribute("data-st-f");
       if (!f) return;
       if (f === "propagar") { s.propagar = t.checked; stPrefs(canal, true); return; }
@@ -8815,7 +8910,7 @@
     });
     raiz.addEventListener("input", function (e) {
       var t = e.target;
-      if (t.getAttribute("data-st-f") === "q") { s.filtro.q = t.value; stCambioFiltro(canal, false); }
+      if (t.getAttribute("data-st-f") === "q") { s.filtro.q = t.value; stOrdenAlBuscar(canal); stCambioFiltro(canal, false); }
       else if (t.matches("input.st-nuevo")) t.classList.remove("invalido");
     });
     raiz.addEventListener("keydown", function (e) {
@@ -8842,9 +8937,9 @@
     if (!v.length) { mostrarAviso("No hay filas para exportar con estos filtros."); return; }
     var cols = stColumnasVisibles(canal).filter(function (c) { return c.k !== "sel"; });
     var cab = cols.map(function (c) { return c.t.toLowerCase().replace(/\s+/g, "_"); });
-    if (canal === "ml") cab = cab.concat(["item_id", "variation_id"]); else cab = cab.concat(["product_id", "variant_id"]);
+    if (canal === "ml") cab = cab.concat(["item_id", "variation_id"]); else cab = cab.concat(["precio_promocional", "product_id", "variant_id"]);
     stCsv("stock_" + canal + "_" + new Date().toISOString().slice(0, 10) + ".csv", cab, v.map(function (r) {
-      return cols.map(function (c) { return c.c ? c.c(r) : ""; }).concat(canal === "ml" ? [r.item_id, r.variation_id == null ? "" : r.variation_id] : [r.product_id, r.variant_id]);
+      return cols.map(function (c) { return c.c ? c.c(r) : ""; }).concat(canal === "ml" ? [r.item_id, r.variation_id == null ? "" : r.variation_id] : [r.promo == null ? "" : r.promo, r.product_id, r.variant_id]);
     }));
   }
 
@@ -9337,7 +9432,7 @@
   function shAbrir(canal) {
     stk.hist = { canal: canal, filas: [], total: 0, datos: null, estado: null, pedido: 0, cargando: false, timer: null };
     document.getElementById("shTitulo").textContent = "🕘 Historial de stock — " + STOCK_NOMBRE[canal];
-    document.getElementById("shIntro").textContent = "Cada cambio de stock aplicado desde esta pestaña: cuándo, quién, la publicación, el stock antes → pedido → lo que quedó y el resultado. Registra desde que se publicó esta versión (04/12/2026).";
+    document.getElementById("shIntro").textContent = "Cada cambio de stock aplicado desde esta solapa: cuándo, quién, la publicación, el stock antes → pedido → lo que quedó y el resultado. Registra desde que se publicó esta versión (04/12/2026).";
     document.getElementById("shBuscar").value = "";
     document.getElementById("shUsuario").innerHTML = '<option value="">Todos</option>';
     shRango(30);
@@ -9464,7 +9559,7 @@
   }, true);
 
   // ---------- ARRANQUE ----------
-  // Pestañas que solo ve Gerencia: un usuario que no es admin (ej. el del sector Stock) entra directo a "📦 Stock ML".
+  // Pestañas que solo ve Gerencia: un usuario que no es admin (ej. el del sector Stock) entra directo a Mercado Libre → Stock.
   var VISTAS_SOLO_GERENCIA = ["promos", "precios", "tn"];
   function stockIniciar() {
     if (stk.iniciado) return;
@@ -9482,7 +9577,7 @@
   function stockAlEntrar(canal) {
     stockIniciar();
     var s = stk[canal];
-    if (!s.cargado && !s.cargando) { stRender(canal); stCargar(canal); }
+    if ((!s.cargado || s.releer) && !s.cargando) { stRender(canal); stCargar(canal); }
     else if (canal === "ml") stVivoAutomatico(canal);
   }
 
@@ -9541,11 +9636,13 @@
       });
       prodCats[pid] = Object.keys(set).map(Number);
     });
-    return { nodos: nodos, raices: raices, prodCats: prodCats, error: cat.categorias_error || null, total: Object.keys(nodos).length };
+    return { nodos: nodos, raices: raices, prodCats: prodCats, total: Object.keys(nodos).length,
+      // v2026-12-18.1: una tn-stock vieja (v1) no manda categorías. Antes se leía como "la tienda no tiene categorías" y no se notaba.
+      error: cat.categorias_error || (Array.isArray(cat.categorias) ? null : "el servidor no mandó las categorías (falta publicar la función tn-stock v2)") };
   }
   /** Guarda el catálogo compartido y redibuja los árboles. Lo llama Stock TN al cargar y Precios TN al pedirlo. */
   function ctActualizar(cat) {
-    ctDatos = { leido_at: cat.leido_at || new Date().toISOString(), filas: cat.filas || [], arbol: ctArmarArbol(cat) };
+    ctDatos = { crudo: cat, recibido: cat === (ctDatos && ctDatos.crudo) ? ctDatos.recibido : Date.now(), leido_at: cat.leido_at || new Date().toISOString(), filas: cat.filas || [], arbol: ctArmarArbol(cat) };
     Object.keys(ctVistas).forEach(function (k) {
       var v = ctVistas[k];
       if (v.sel != null && v.sel !== CT_CFG.idSin && !ctDatos.arbol.nodos[v.sel]) v.sel = null;   // la categoría ya no existe
@@ -9759,7 +9856,7 @@
     var cuerpo = a.raices.map(function (id) { return fila(id, 0); }).join("");
     if (q && !cuerpo) cuerpo = '<div class="ct-msg">Ninguna categoría coincide con "' + escapeHtml(v.q) + '".</div>';
     html += cuerpo;
-    if (!q && (cuentas[CT_CFG.idSin] || v.sel === CT_CFG.idSin)) html += '<div class="ct-fila ct-sin' + (v.sel === CT_CFG.idSin ? " activo" : "") + '" role="treeitem" aria-level="1" aria-selected="' + (v.sel === CT_CFG.idSin) + '" style="--nivel:0"><span class="ct-flecha-vacia"></span><button type="button" class="ct-nombre" data-ct-sel="' + CT_CFG.idSin + '" title="Productos que no están en ninguna categoría (o solo en Marcas)">Sin categoría</button><span class="ct-n">' + stFmtNum(cuentas[CT_CFG.idSin] || 0) + "</span></div>";
+    if (!q && !a.error && (cuentas[CT_CFG.idSin] || v.sel === CT_CFG.idSin)) html += '<div class="ct-fila ct-sin' + (v.sel === CT_CFG.idSin ? " activo" : "") + '" role="treeitem" aria-level="1" aria-selected="' + (v.sel === CT_CFG.idSin) + '" style="--nivel:0"><span class="ct-flecha-vacia"></span><button type="button" class="ct-nombre" data-ct-sel="' + CT_CFG.idSin + '" title="Productos que no están en ninguna categoría (o solo en Marcas)">Sin categoría</button><span class="ct-n">' + stFmtNum(cuentas[CT_CFG.idSin] || 0) + "</span></div>";
     el.innerHTML = html;
   }
   /** Chip "📂 Insumos › Papeles ✕" para mostrar la categoría elegida junto a los filtros. */
