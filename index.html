@@ -2088,7 +2088,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-12-18.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-18.2";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -9617,7 +9617,9 @@
       while (n && vueltas++ < CT_CFG.maxProfundidad) { if (ocultas[n.id]) return true; n = n.parent != null ? nodos[n.parent] : null; }
       return false;
     }
-    Object.keys(nodos).forEach(function (k) { if (enRamaOculta(Number(k))) delete nodos[k]; });
+    // v2026-12-18.2: primero se buscan TODAS y después se borran. Borrando de a una, al irse "Marcas" sus hijas quedaban huérfanas y
+    // aparecían sueltas en la raíz (ART-JET, Colacril…).
+    Object.keys(nodos).filter(function (k) { return enRamaOculta(Number(k)); }).forEach(function (k) { delete nodos[k]; });
     Object.keys(nodos).forEach(function (k) {
       var n = nodos[k], padre = n.parent != null ? nodos[n.parent] : null;
       if (padre && padre !== n) padre.hijos.push(n.id); else raices.push(n.id);   // huérfana -> raíz (no se pierde)
