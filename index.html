@@ -1830,7 +1830,7 @@
     <p><b>De dónde sale la relación:</b> de las hojas BASE GENERAL y MATERIA PRIMA del <b>"ver. octubre"</b>. Si en esta PC están abiertos ese Excel y <b>agente-grafica-limite.exe</b>, se lee <b>en vivo</b> (se relee al usar el buscador si pasó más de 1 minuto, o con "↻ Releer Excel"). En otra PC, en el celular o con el agente cerrado se usa la <b>copia guardada</b> y la app dice de qué fecha es y por qué no pudo leer en vivo. Esa copia la actualiza Stock desde <b>BASE DE VENTAS → Materia prima</b>. Esta app nunca escribe en el Excel. Si Chrome pregunta por el acceso a la red local, tocá <b>Permitir</b>.</p>
     <p><b>↑ Al buscar, siempre de menor a mayor precio (desde el 18/12):</b> cada vez que buscás un SKU, en cualquiera de los dos canales, las filas se acomodan solas del precio más bajo al más alto (en la tienda, también al elegir una categoría). En <b>Mercado Libre</b> es el <b>precio de lista</b> de la publicación, sin el descuento de las promociones. En la <b>tienda online</b> es lo que paga el comprador: el precio promocional si tiene (el normal se ve tachado al lado). Si para esa búsqueda te sirve otro orden, tocá el título de otra columna: vale solo para esa búsqueda y la siguiente vuelve a arrancar por precio. Sin búsqueda, la planilla usa el orden que hayas elegido.</p>
     <p><b>Ordenar y columnas:</b> clic en el título de una columna ordena por ella (primero de menor a mayor, otro clic de mayor a menor, otro clic la saca). Con <b>Shift + clic</b> sumás otro nivel (ej. SKU y después Stock actual). Desde el celular, o para armar varios niveles, usá <b>"⇅ Orden"</b>. Con <b>"☰ Columnas"</b> elegís qué columnas ver (Comparte stock y Dato vienen ocultas). Tus columnas y el orden que uses sin búsqueda quedan guardados en este navegador.</p>
-    <p><b>Cambiar el stock:</b> escribís el número en <b>"Stock nuevo"</b> (Enter o ↓ pasa a la fila de abajo; podés pegar una columna de Excel y se reparte hacia abajo). Con <b>"cargarlo en todas las publicaciones del mismo SKU"</b> prendido (viene prendido), el número se copia a <b>todas</b> las publicaciones y variaciones de ese SKU. Si en alguna <b>no</b> lo querés, tocá la <b>✕</b> de esa fila. Apagado, solo cambia la fila donde escribís. También podés seleccionar filas (casilla de la izquierda) y usar la barra: <b>Poner</b> un número, <b>Sumar</b> (o restar con signo -) al stock actual, <b>Agotar (0)</b>, <b>Reponer (9.999)</b> y, en Tienda Nube, <b>∞ Infinito</b>. Nada se aplica todavía: las filas cargadas quedan en naranja.</p>
+    <p><b>Cambiar el stock:</b> escribís el número en <b>"Stock nuevo"</b> (Enter o ↓ pasa a la fila de abajo; podés pegar una columna de Excel y se reparte hacia abajo). Con <b>"cargarlo en todas las publicaciones del mismo SKU"</b> prendido (viene prendido), el número se copia a <b>todas</b> las publicaciones y variaciones de ese SKU. Si en alguna <b>no</b> lo querés, tocá la <b>✕</b> de esa fila. Apagado, solo cambia la fila donde escribís. También podés seleccionar filas (casilla de la izquierda) y usar la barra. <b>Desde el 21/12:</b> tocá una casilla y después, con <b>Shift</b> apretado, otra: se marcan (o desmarcan) todas las filas del medio, en el orden y con los filtros que se ven. En la barra: <b>Poner</b> un número, <b>Sumar</b> (o restar con signo -) al stock actual, <b>Agotar (0)</b>, <b>Reponer (9.999)</b> y, en Tienda Nube, <b>∞ Infinito</b>. Nada se aplica todavía: las filas cargadas quedan en naranja.</p>
     <p><b>Revisar y confirmar:</b> con <b>"🔍 Revisar cambios"</b> la app lee <b>en vivo</b> cada fila y te muestra stock actual → nuevo, qué no se puede cambiar y los avisos. Recién con <b>"✅ Confirmar y aplicar"</b> se cambia (en tandas de 10 en ML y 12 en la tienda). Después de cada cambio la app <b>vuelve a leer</b> el stock y lo compara: <b>Aplicado</b> = verificado; <b>Sin confirmar</b> = lo aceptaron pero todavía se ve el anterior (revisalo en unos minutos); <b>Con error</b> = no se pudo, el motivo está en la fila y el número queda cargado para reintentar. A partir de 50 cambios se pide una confirmación extra.</p>
     <p><b>Lo que Mercado Libre no deja (y la app te avisa):</b> las publicaciones en <b>Full</b> no se pueden cambiar (el stock lo maneja ML; se repone mandando mercadería a Full): aparecen con el casillero gris y no se tocan aunque cargues el SKU. Las finalizadas o en revisión tampoco. Si una publicación activa queda con <b>stock 0, ML la pausa</b> sola. Algunas publicaciones <b>comparten el stock</b> en ML (mismo producto, por ejemplo la de catálogo y la tradicional; se ven con 🔗): si cambiás una, ML cambia la otra. Por eso, si cargás números distintos en dos que comparten stock, la revisión las marca con problema.</p>
     <p><b>▶️ Cargar stock reactiva la publicación (solo Mercado Libre, desde el 17/12):</b> cuando le cargás stock (escribiendo el número, pegando, o con Poner, Sumar o Reponer) a una publicación <b>pausada</b>, la app además la <b>reactiva</b> en Mercado Libre, esté pausada por falta de stock o a mano. Si ya tenía ese stock, solo la reactiva. En la revisión cada una lleva el cartelito <b>"▶️ Se reactiva"</b> y la tarjeta "Se reactivan" las cuenta: si alguna tiene que seguir pausada, cancelá y sacala con la <b>✕</b> de su fila en la planilla. Después de aplicar, la app la lee de nuevo: <b>Reactivada</b> = quedó activa; <b>Sigue pausada</b> = el stock se cargó pero Mercado Libre no la reactivó, y el motivo está en la fila. Con stock 0 no se reactiva nada.</p>
@@ -2107,7 +2107,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-12-21.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-21.2";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -9140,6 +9140,7 @@
     if (canal === "tn") stRegistrarCategorias();
     raiz.addEventListener("click", function (e) {
       var t = e.target;
+      if (t.matches && t.matches("[data-st-sel]")) s.selShift = !!e.shiftKey;   // v2026-12-21.2: el change usa este dato para el rango
       var b = t.closest ? t.closest("[data-st]") : null;
       var accion = b ? b.getAttribute("data-st") : null;
       if (t.closest && !t.closest(".st-desplegable") && s.panel) { s.panel = null; stRenderPanel(canal); }
@@ -9194,8 +9195,27 @@
       var t = e.target;
       if (t.matches("input.st-nuevo")) { stEscribir(canal, t.getAttribute("data-clave"), t.value, t); return; }
       if (t.matches("[data-st-sel]")) {
-        var k = t.getAttribute("data-st-sel");
-        if (t.checked) s.sel[k] = true; else delete s.sel[k];
+        var k = t.getAttribute("data-st-sel"), marcar = t.checked, conShift = s.selShift;
+        s.selShift = false;
+        // v2026-12-21.2: Shift + clic marca (o desmarca) todas las filas entre la última casilla tocada y esta,
+        // en el orden y con los filtros que se ven (todas las páginas). Toman el mismo estado que la que se tocó.
+        if (conShift && s.selAncla && s.selAncla !== k) {
+          var vr = stVista(canal), iA = -1, iB = -1;
+          for (var ir = 0; ir < vr.length; ir++) {
+            if (vr[ir].clave === s.selAncla) iA = ir;
+            if (vr[ir].clave === k) iB = ir;
+          }
+          if (iA >= 0 && iB >= 0) {
+            for (var jr = Math.min(iA, iB); jr <= Math.max(iA, iB); jr++) {
+              if (marcar) s.sel[vr[jr].clave] = true; else delete s.sel[vr[jr].clave];
+            }
+            s.selAncla = k;
+            stRender(canal, true);
+            return;
+          }
+        }
+        if (marcar) s.sel[k] = true; else delete s.sel[k];
+        s.selAncla = k;
         var r = s.porClave[k]; if (r) stPintarFila(canal, r);
         stRenderMasivo(canal);
         return;
