@@ -757,6 +757,23 @@
     .st-f-checks{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:0.76rem;color:var(--text-dim);margin-top:6px;}
     .st-f-checks label{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:0.76rem;cursor:pointer;}
     .st-f-checks input{margin:0;}
+    /* Materia prima en el buscador (v2026-12-21.1) */
+    .st-mp{margin-top:10px;padding:9px 11px;border:1px solid var(--panel-border);border-left:3px solid var(--amber);border-radius:8px;background:#FFFBF7;font-size:0.78rem;color:var(--text-dim);display:grid;gap:8px;}
+    .st-mp-elegidas,.st-mp-sug,.st-mp-linea{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-width:0;}
+    .st-mp-linea{gap:6px 12px;}
+    .st-mp-linea.err{color:var(--err);}
+    .st-mp-linea b{color:var(--text);}
+    .st-mp-tit{font-weight:600;color:var(--text);}
+    .st-mp-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 11px;border-radius:999px;background:var(--amber-soft);color:#7A3A00;font-weight:700;overflow-wrap:anywhere;}
+    .st-mp-chip button{background:transparent;border:none;color:inherit;padding:3px 7px;font-size:0.8rem;line-height:1;border-radius:999px;}
+    .st-mp-chip button:hover{background:var(--err-soft);color:var(--err);}
+    button.st-mp-op{background:#FFFFFF;border:1px solid var(--panel-border);color:var(--text);border-radius:999px;padding:5px 11px;font-size:0.76rem;font-weight:600;text-align:left;overflow-wrap:anywhere;}
+    button.st-mp-op:hover,button.st-mp-op:focus-visible{border-color:var(--amber);background:var(--amber-soft);}
+    button.st-mp-op small{color:var(--text-dim);font-weight:400;}
+    .st-mp-detalle{max-height:260px;overflow:auto;border:1px solid var(--panel-border);border-radius:8px;background:#FFFFFF;}
+    .st-mp-detalle table{width:100%;border-collapse:collapse;font-size:0.76rem;color:var(--text);}
+    .st-mp-detalle th,.st-mp-detalle td{padding:5px 9px;text-align:left;border-bottom:1px solid var(--panel-border);}
+    .st-mp-detalle .num{text-align:right;}
     /* KPIs */
     .st-kpis{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px;}
     .st-kpis .kpi{background:var(--panel-2);border:1px solid var(--panel-border);border-radius:8px;padding:7px 11px;font-size:0.76rem;color:var(--text-dim);min-width:112px;}
@@ -1808,7 +1825,9 @@
     <h3>📦 Stock: en Mercado Libre y en Tienda online (desde el 04/12)</h3>
     <p>Sirven para ver y cambiar el <b>stock</b> en formato planilla. Cada canal tiene la suya, en su apartado: cambiar el stock en Mercado Libre <b>no toca</b> la tienda online ni al revés.</p>
     <p><b>De dónde salen los datos:</b> en <b>Mercado Libre → Stock</b>, la planilla arranca con el catálogo de publicaciones con SKU (el mismo que usa la solapa Precios, se sincroniza solo todas las mañanas) y, cuando buscás, <b>lee en vivo</b> de Mercado Libre el stock y el precio de lo que ves (si son hasta 300 publicaciones; si son más, tocás "🔄 Leer en vivo"). El puntito verde = leído en vivo hace menos de 2 minutos; naranja = dato de la base. En <b>Tienda online → Stock</b> se lee en vivo todo el catálogo de la tienda al abrir la solapa (o con "🔄 Recargar").</p>
-    <p><b>Buscar:</b> escribí el SKU (o una parte) en "Buscar SKU"; podés poner varios separados por coma. "SKU exacto" busca el SKU completo. "Buscar también en…" suma el título, el MLA y la variación. Tocando el <b>MLA</b> (↗) se abre en otra pestaña la <b>edición de esa publicación</b> en Mercado Libre. Los filtros de Estado, Logística / Tipo de stock y Mostrar achican la lista. Las tarjetas de arriba también filtran al tocarlas; cada número tiene su "?".</p>
+    <p><b>Buscar:</b> escribí el SKU (o una parte) en "Buscar SKU o materia prima"; podés poner varios separados por coma. "SKU exacto" busca el SKU completo. "Buscar también en…" suma el título, el MLA y la variación. Tocando el <b>MLA</b> (↗) se abre en otra pestaña la <b>edición de esa publicación</b> en Mercado Libre. Los filtros de Estado, Logística / Tipo de stock y Mostrar achican la lista. Las tarjetas de arriba también filtran al tocarlas; cada número tiene su "?".</p>
+    <p><b>🧱 Buscar por materia prima (desde el 21/12, en los dos canales):</b> en el mismo buscador escribí el <b>código</b> de la materia prima (ej. 339) o parte de su <b>nombre</b> del Excel (ej. "k 120x85"), en cualquier orden. Debajo aparecen las materias primas que coinciden: tocá una y la planilla muestra las publicaciones de <b>todos sus SKU derivados</b>, los directos y los que salen por la cadena (por ejemplo pliego → corte → SKU). Podés sumar varias. Si pegás el nombre completo tal cual está en el Excel, se elige sola. Mientras hay una elegida, lo que escribas en el buscador filtra adentro de ella. <b>"Ver los SKU"</b> los lista con su vía y marca los que <b>no están</b> en este canal. Con la <b>✕</b> volvés a ver todo. Sirve, por ejemplo, cuando se corta un papel: buscás la materia prima, "Seleccionar las filtradas" y <b>Agotar (0)</b>. Ojo: mostrar los derivados no quiere decir que haya que tocarlos a todos; revisá antes de confirmar.</p>
+    <p><b>De dónde sale la relación:</b> de las hojas BASE GENERAL y MATERIA PRIMA del <b>"ver. octubre"</b>. Si en esta PC están abiertos ese Excel y <b>agente-grafica-limite.exe</b>, se lee <b>en vivo</b> (se relee al usar el buscador si pasó más de 1 minuto, o con "↻ Releer Excel"). En otra PC, en el celular o con el agente cerrado se usa la <b>copia guardada</b> y la app dice de qué fecha es y por qué no pudo leer en vivo. Esa copia la actualiza Stock desde <b>BASE DE VENTAS → Materia prima</b>. Esta app nunca escribe en el Excel. Si Chrome pregunta por el acceso a la red local, tocá <b>Permitir</b>.</p>
     <p><b>↑ Al buscar, siempre de menor a mayor precio (desde el 18/12):</b> cada vez que buscás un SKU, en cualquiera de los dos canales, las filas se acomodan solas del precio más bajo al más alto (en la tienda, también al elegir una categoría). En <b>Mercado Libre</b> es el <b>precio de lista</b> de la publicación, sin el descuento de las promociones. En la <b>tienda online</b> es lo que paga el comprador: el precio promocional si tiene (el normal se ve tachado al lado). Si para esa búsqueda te sirve otro orden, tocá el título de otra columna: vale solo para esa búsqueda y la siguiente vuelve a arrancar por precio. Sin búsqueda, la planilla usa el orden que hayas elegido.</p>
     <p><b>Ordenar y columnas:</b> clic en el título de una columna ordena por ella (primero de menor a mayor, otro clic de mayor a menor, otro clic la saca). Con <b>Shift + clic</b> sumás otro nivel (ej. SKU y después Stock actual). Desde el celular, o para armar varios niveles, usá <b>"⇅ Orden"</b>. Con <b>"☰ Columnas"</b> elegís qué columnas ver (Comparte stock y Dato vienen ocultas). Tus columnas y el orden que uses sin búsqueda quedan guardados en este navegador.</p>
     <p><b>Cambiar el stock:</b> escribís el número en <b>"Stock nuevo"</b> (Enter o ↓ pasa a la fila de abajo; podés pegar una columna de Excel y se reparte hacia abajo). Con <b>"cargarlo en todas las publicaciones del mismo SKU"</b> prendido (viene prendido), el número se copia a <b>todas</b> las publicaciones y variaciones de ese SKU. Si en alguna <b>no</b> lo querés, tocá la <b>✕</b> de esa fila. Apagado, solo cambia la fila donde escribís. También podés seleccionar filas (casilla de la izquierda) y usar la barra: <b>Poner</b> un número, <b>Sumar</b> (o restar con signo -) al stock actual, <b>Agotar (0)</b>, <b>Reponer (9.999)</b> y, en Tienda Nube, <b>∞ Infinito</b>. Nada se aplica todavía: las filas cargadas quedan en naranja.</p>
@@ -2088,7 +2107,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-12-18.2";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-21.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -7878,6 +7897,188 @@
   });
 
   /* ============================================================
+     MÓDULO: Materia prima → SKU derivados (v2026-12-21.1)
+     Pedido de Gerencia (21/12): en el buscador de 📦 Stock (los dos canales), buscar una materia prima y ver las publicaciones
+     de todos los SKU que salen de ella (directos y por la cadena: pliego → corte → SKU).
+     Fuente: 1) el "ver. octubre" abierto en ESTA PC, por el agente local (agente-grafica-limite.exe, solo lectura);
+             2) si no se puede (otra PC, celular, agente o Excel cerrados), la copia que guarda BASE DE VENTAS (rot_mp_mapeo).
+     Acá NO se escribe nada: la copia la actualiza Stock desde BASE DE VENTAS → Materia prima.
+     Misma regla de cadena que rot_mp_arbol_base() en Supabase y MP.arbol() en BASE DE VENTAS: si cambia una, cambian las tres.
+     Este módulo no sabe nada de stock: avisa con mpAlCambiar[]. PARA CRECER (ej. usarlo en 💲 Precios): sumar una función a
+     mpAlCambiar, buscar con mpBuscar(texto) y traer los SKU con mpSkusDe([códigos]).
+     ============================================================ */
+  var MP_CFG = {
+    agenteUrl: "http://localhost:8787",
+    libro: "ver. octubre 2022 - tabla precios productos  - .xlsx",
+    libroParcial: "ver. octubre",          // si el nombre exacto no está abierto, se busca un libro que contenga esto
+    timeoutSaludMs: 8000, timeoutLecturaMs: 40000, timeoutCopiaMs: 30000,
+    frescuraMs: 60 * 1000,                 // al usar el buscador, si la lectura del Excel es más vieja, se relee
+    reintentoMs: 5 * 60 * 1000,            // si no se pudo leer, no insiste solo antes de esto (el botón lo fuerza)
+    minProductos: 50,                      // menos filas = hoja equivocada: no se usa
+    minLetras: 2, sugerencias: 6, sugerenciasMax: 60,
+    maxNivel: 6,                           // saltos de la cadena
+    ignorarSku: /^0 - /,                   // filas de control del Excel
+    // columnas por el TEXTO del título (no por letra): si insertan una columna, sigue andando
+    productos: { hoja: "BASE GENERAL", fila: 2, cols: { codigo_mp: ["codigo mat prima"], sku: ["sku"] } },
+    materias: { hoja: "MATERIA PRIMA", fila: 2, cols: { codigo: ["codigo"], sku: ["sku"], padre1: ["codigo 1"], padre2: ["codigo 2"],
+      padre_corte: ["cod materia prima solo para pepeles cortados", "cod materia prima solo para papeles cortados"] } },
+  };
+  var mpEst = { idx: null, fuente: null, leidoAt: null, equipo: null, copiaAt: null, copia: null, leyendo: false, motivo: null, intentoAt: 0, copiaIntentoAt: 0, errorCopia: null, excelOk: false };
+  var mpAlCambiar = [];
+  function mpAvisar() { mpAlCambiar.forEach(function (f) { try { f(); } catch (e) { console.error("materia prima", e); } }); }
+
+  // ---------- lógica pura ----------
+  function mpNormTxt(x) { return String(x == null ? "" : x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function mpNormSku(x) { return String(x == null ? "" : x).trim().replace(/\s+/g, " ").toUpperCase(); }
+  /** Para buscar por nombre: "P-F-B-230g" y "P F B 230g" son lo mismo. */
+  function mpNormBusca(x) { return mpNormTxt(x).replace(/[-_\/]+/g, " ").replace(/\s+/g, " ").trim(); }
+  function mpCodigo(x) { var s = mpNormSku(x); return s && s.charAt(0) !== "#" ? s : null; }   // #N/A y vacío = sin código
+  function mpArmarIndice(productos, materias) {
+    var mats = {}, orden = [], padres = {}, porCodigo = {}, vistos = {};
+    materias.forEach(function (m) {
+      var c = mpCodigo(m.codigo);
+      if (!c || mats["k" + c]) return;                         // repetidos: vale la primera fila
+      mats["k" + c] = { codigo: c, nombre: String(m.sku || "").replace(/\s+/g, " ").trim() }; orden.push(c);
+      var p1 = mpCodigo(m.padre1), p2 = mpCodigo(m.padre2), pc = mpCodigo(m.padre_corte);
+      padres["k" + c] = [p1, p2, p1 ? null : pc].filter(function (p) { return p && p !== c; });
+    });
+    var nProd = 0;
+    productos.forEach(function (p) {
+      var sku = String(p.sku || "").replace(/\s+/g, " ").trim(), n = mpNormSku(sku), c = mpCodigo(p.codigo_mp);
+      if (!n || vistos["k" + n]) return;
+      vistos["k" + n] = true; nProd++;
+      if (!c) return;
+      var cola = [[c]];                                         // a lo ancho: la primera vía que llega es la más corta
+      while (cola.length) {
+        var camino = cola.shift(), cod = camino[camino.length - 1];
+        var g = porCodigo["k" + cod] = porCodigo["k" + cod] || {};
+        if (!g["k" + n]) g["k" + n] = { sku: sku, norm: n, codigo: cod, nivel: camino.length, via: camino.join(" → ") };
+        if (camino.length >= MP_CFG.maxNivel) continue;
+        (padres["k" + cod] || []).forEach(function (pa) { if (camino.indexOf(pa) < 0) cola.push(camino.concat(pa)); });
+      }
+    });
+    Object.keys(porCodigo).forEach(function (k) { if (!mats[k]) { mats[k] = { codigo: k.slice(1), nombre: "" }; orden.push(k.slice(1)); } });
+    var lista = orden.filter(function (c) { return porCodigo["k" + c]; }).map(function (c) {
+      var m = mats["k" + c], txt = mpNormBusca(m.nombre), cod = mpNormBusca(c);
+      if (txt.split(" ")[0] !== cod) txt = (cod + " " + txt).trim();
+      return { codigo: c, nombre: m.nombre, n: Object.keys(porCodigo["k" + c]).length, txt: txt, palabras: txt.split(" ") };
+    });
+    return { lista: lista, porCodigo: porCodigo, nProductos: nProd };
+  }
+  /** Coincidencia de un término con una materia prima: 0 exacta · 1 empieza el código · 2 todas las palabras · null = no. */
+  function mpPuntaje(m, t, cruda) {
+    var cod = mpNormBusca(m.codigo);
+    if (cod === t || (m.nombre && mpNormTxt(m.nombre) === cruda)) return 0;
+    if (cod.indexOf(t) === 0) return 1;
+    return t.split(" ").every(function (p) {
+      return m.palabras.some(function (w) { return w.indexOf(p) === 0 || (p.length >= 3 && w.indexOf(p) > 0); });
+    }) ? 2 : null;
+  }
+  function mpBuscar(texto) {
+    if (!mpEst.idx) return [];
+    var terminos = String(texto || "").split(/[,;\n\t]+/).filter(function (t) { return mpNormBusca(t).length >= MP_CFG.minLetras; });
+    var out = [];
+    mpEst.idx.lista.forEach(function (m) {
+      var mejor = null;
+      terminos.forEach(function (t) { var p = mpPuntaje(m, mpNormBusca(t), mpNormTxt(t)); if (p != null && (mejor == null || p < mejor)) mejor = p; });
+      if (mejor != null) out.push({ codigo: m.codigo, nombre: m.nombre, n: m.n, p: mejor });
+    });
+    return out.sort(function (a, b) { return a.p - b.p || a.codigo.localeCompare(b.codigo, "es", { numeric: true }); });
+  }
+  function mpNombre(codigo) {
+    var m = mpEst.idx && mpEst.idx.lista.filter(function (x) { return x.codigo === codigo; })[0];
+    return !m || !m.nombre ? codigo : mpNormSku(m.nombre).indexOf(codigo + " ") === 0 ? m.nombre : codigo + " · " + m.nombre;
+  }
+  /** SKU derivados de una o varias materias primas: { "k"+SKU normalizado: { sku, norm, codigo, nivel, via } } */
+  function mpSkusDe(codigos) {
+    var out = {};
+    codigos.forEach(function (c) {
+      var g = (mpEst.idx && mpEst.idx.porCodigo["k" + c]) || {};
+      Object.keys(g).forEach(function (k) { if (!out[k] || g[k].nivel < out[k].nivel) out[k] = g[k]; });
+    });
+    return out;
+  }
+
+  // ---------- lectura ----------
+  function mpError(codigo, msg) { var e = new Error(msg); e.codigo = codigo; return e; }
+  function mpAgente(ruta, params, timeoutMs) {
+    var url = new URL(ruta, MP_CFG.agenteUrl), ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, timeoutMs);
+    Object.keys(params || {}).forEach(function (k) { url.searchParams.set(k, params[k]); });
+    return fetch(url.toString(), { signal: ctl.signal, cache: "no-store" }).then(function (r) {
+      return r.json().catch(function (e) { if (e.name === "AbortError") throw e; return null; }).then(function (j) {
+        if (!r.ok || !j || j.ok === false) throw mpError("agente", (j && j.mensaje) || "El agente respondió " + r.status + ".");
+        return j;
+      });
+    }).catch(function (e) {
+      if (e.name === "AbortError") throw mpError("timeout", "Excel tardó demasiado en responder (¿hay una celda en edición o un cuadro abierto?).");
+      if (e instanceof TypeError) throw mpError("sin_agente", "No encuentro el agente de Excel en esta PC: abrí agente-grafica-limite.exe y el \"" + MP_CFG.libroParcial + "\". Si Chrome pregunta por el acceso a la red local, tocá Permitir.");
+      throw e;
+    }).finally(function () { clearTimeout(t); });
+  }
+  function mpLeerHoja(libro, def) {
+    return mpAgente("/api/encabezados", { libro: libro, hoja: def.hoja, fila: def.fila }, MP_CFG.timeoutLecturaMs).then(function (enc) {
+      var letras = {};
+      Object.keys(def.cols).forEach(function (campo) {
+        var e = (enc.encabezados || []).filter(function (x) { return x && def.cols[campo].indexOf(mpNormTxt(x.texto)) >= 0; })[0];
+        if (!e) throw mpError("columnas", "En la hoja " + def.hoja + " no encuentro la columna \"" + def.cols[campo][0] + "\" (¿le cambiaron el nombre?).");
+        letras[campo] = e.letra;
+      });
+      var cols = Object.keys(letras).map(function (k) { return letras[k]; });
+      return mpAgente("/api/leer", { libro: libro, hoja: def.hoja, fila: def.fila, cols: cols.join(",") }, MP_CFG.timeoutLecturaMs).then(function (d) {
+        return (Array.isArray(d.filas) ? d.filas : []).map(function (f) {
+          var o = {};
+          Object.keys(letras).forEach(function (k) { var v = f && f.v ? f.v[letras[k]] : null; o[k] = v == null ? "" : String(v).trim(); });
+          return o;
+        });
+      });
+    });
+  }
+  function mpLeerExcel() {
+    if (mpEst.leyendo) return Promise.resolve();
+    mpEst.leyendo = true; mpEst.intentoAt = Date.now(); mpAvisar();
+    var equipo = null, libro = MP_CFG.libro, productos;
+    return mpAgente("/api/salud", {}, MP_CFG.timeoutSaludMs).then(function (s) {
+      equipo = s.equipo || null;
+      return mpAgente("/api/estado", { libro: libro }, MP_CFG.timeoutLecturaMs);
+    }).then(function (est) {
+      if (est.libro_encontrado) return;
+      var cand = (est.libros_abiertos || []).filter(function (n) { return mpNormTxt(n).indexOf(MP_CFG.libroParcial) >= 0; });
+      if (cand.length !== 1) throw mpError("sin_libro", cand.length ? "Hay más de un \"" + MP_CFG.libroParcial + "\" abierto: dejá uno solo." : "El \"" + MP_CFG.libroParcial + "\" no está abierto en Excel de escritorio en esta PC.");
+      libro = cand[0];
+    }).then(function () { return mpLeerHoja(libro, MP_CFG.productos); }).then(function (filas) {
+      productos = filas.filter(function (p) { return / - \S/.test(p.sku) && !MP_CFG.ignorarSku.test(p.sku); });
+      if (productos.length < MP_CFG.minProductos) throw mpError("pocas_filas", "Leí solo " + productos.length + " SKU en " + MP_CFG.productos.hoja + ": parece la hoja equivocada.");
+      return mpLeerHoja(libro, MP_CFG.materias);
+    }).then(function (materias) {
+      mpEst.idx = mpArmarIndice(productos, materias);
+      mpEst.fuente = "excel"; mpEst.leidoAt = new Date().toISOString(); mpEst.equipo = equipo; mpEst.motivo = null; mpEst.excelOk = true;
+    }).catch(function (e) { mpEst.excelOk = false; mpEst.motivo = e.message || String(e); })
+      .then(function () { mpEst.leyendo = false; mpAvisar(); });
+  }
+  function mpLeerCopia() {
+    if (mpEst.copia || (mpEst.errorCopia && Date.now() - mpEst.copiaIntentoAt < 15000)) return mpEst.copia || Promise.resolve();
+    mpEst.copiaIntentoAt = Date.now(); mpEst.errorCopia = null;
+    mpEst.copia = fetchConTimeout(SUPABASE_URL + "/rest/v1/rpc/rot_mp_mapeo", { method: "POST", headers: { apikey: SUPABASE_ANON_KEY, Authorization: AUTH, "Content-Type": "application/json" }, body: "{}" }, MP_CFG.timeoutCopiaMs).then(function (res) {
+      var d = res.data;
+      if (d && d.code === "42501") throw new Error("tu usuario no tiene permiso para ver las materias primas (pedile a Gerencia \"ver_rotacion\")");
+      if (res.status >= 400 || !d || !Array.isArray(d.productos) || !Array.isArray(d.materias)) throw new Error("el servidor respondió " + res.status);
+      if (!d.productos.length) throw new Error("todavía no hay una copia guardada");
+      mpEst.copiaAt = (d.sync && d.sync.ultimo_sync_at) || null;
+      if (mpEst.fuente !== "excel") { mpEst.idx = mpArmarIndice(d.productos, d.materias); mpEst.fuente = "copia"; }
+    }).catch(function (e) { mpEst.copia = null; mpEst.errorCopia = e.message === "timeout" ? "el servidor tardó demasiado" : e.message; })
+      .then(mpAvisar);
+    return mpEst.copia;
+  }
+  function mpEsMovil() { return /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent); }
+  /** Se llama al usar el buscador: la copia da respuesta enseguida y el Excel en vivo la reemplaza cuando termina de leer. */
+  function mpAsegurar(forzar) {
+    if (!mpEst.idx || mpEst.fuente === "copia") mpLeerCopia();
+    if (mpEsMovil()) { mpEst.motivo = "en el celular no se lee el Excel"; return; }
+    var edad = Date.now() - mpEst.intentoAt;
+    if (forzar || edad >= (mpEst.excelOk ? MP_CFG.frescuraMs : MP_CFG.reintentoMs)) mpLeerExcel();
+  }
+
+  /* ============================================================
      MÓDULO: 📦 Stock ML y 📦 Stock Tienda Nube (v2026-12-04.4)
      Pedido de Gerencia (04/12): un apartado para el stock de Mercado Libre y otro para el de Tienda Nube, en formato
      planilla: buscar por SKU, ordenar por cualquier columna (de menor a mayor o al revés, uno o varios niveles), elegir
@@ -8015,7 +8216,7 @@
   function stNuevoEstado(canal) {
     return {
       canal: canal, filas: [], porClave: {}, porItem: {}, cargado: false, cargando: false, info: null, puedeEditar: false, esAdmin: null,
-      filtro: { q: "", exacto: false, enTitulo: false, estado: "todas", logistica: "todas", mostrar: "todas", kpi: null, cat: null },  // cat: v2026-12-11.1 (solo TN)
+      filtro: { q: "", exacto: false, enTitulo: false, estado: "todas", logistica: "todas", mostrar: "todas", kpi: null, cat: null, mp: [] },  // mp: códigos de materia prima elegidos (v2026-12-21.1) · cat: v2026-12-11.1 (solo TN)
       catSet: null,   // v2026-12-11.1: { product_id: true } de la categoría elegida (null = todas)
       orden: stCopiaOrden(STOCK_ORDEN_DEFAULT[canal]),      // sin búsqueda (se guarda en el navegador)
       ordenBusqueda: stCopiaOrden(STOCK_ORDEN_BUSQUEDA),   // mientras hay una búsqueda (no se guarda)
@@ -8246,7 +8447,7 @@
     if (!s.cargado || s.vivoEnCurso) { stRenderVivo(canal); return; }
     var items = stItemsVista(canal);
     var viejos = stItemsViejos(canal, items);
-    if (viejos.length && items.length <= STOCK_CFG.vivoAuto && (s.filtro.q || s.filtro.kpi || s.filtro.mostrar !== "todas")) stLeerVivo(canal, viejos, true);
+    if (viejos.length && items.length <= STOCK_CFG.vivoAuto && (s.filtro.q || s.filtro.mp.length || s.filtro.kpi || s.filtro.mostrar !== "todas")) stLeerVivo(canal, viejos, true);
     else stRenderVivo(canal);
   }
   function stLeerVivo(canal, items, silencioso) {
@@ -8343,9 +8544,105 @@
     });
   }
 
+  // ---------- MATERIA PRIMA en el buscador (v2026-12-21.1) ----------
+  // Los datos los trae el módulo "Materia prima" (mp*). Acá: sugerencias, materias elegidas y filtro de la planilla.
+  function stMpSet(canal) {
+    var s = stk[canal];
+    if (!s.filtro.mp.length) return null;
+    if (s.mpCache && s.mpCache.idx === mpEst.idx && s.mpCache.clave === s.filtro.mp.join("|")) return s.mpCache.set;
+    s.mpCache = { idx: mpEst.idx, clave: s.filtro.mp.join("|"), set: mpSkusDe(s.filtro.mp) };
+    return s.mpCache.set;
+  }
+  /** Filas (publicaciones, variaciones o variantes) de cada SKU en este canal. */
+  function stMpFilasPorSku(canal) {
+    var s = stk[canal];
+    if (s.mpConteo && s.mpConteo.filas === s.filas) return s.mpConteo.n;
+    var n = {};
+    s.filas.forEach(function (r) { var k = "k" + mpNormSku(r.sku); n[k] = (n[k] || 0) + 1; });
+    s.mpConteo = { filas: s.filas, n: n };
+    return n;
+  }
+  function stMpElegir(canal, codigo) {
+    var s = stk[canal];
+    if (s.filtro.mp.indexOf(codigo) < 0) s.filtro.mp.push(codigo);
+    s.filtro.q = ""; s.filtro.kpi = null; s.mpTodas = false;
+    var inp = stEl(canal, "Buscar"); if (inp) inp.value = "";
+    s.mpFirma = null;
+    stOrdenAlBuscar(canal); stCambioFiltro(canal, true);
+  }
+  function stMpQuitar(canal, codigo) {
+    var s = stk[canal];
+    s.filtro.mp = codigo == null ? [] : s.filtro.mp.filter(function (c) { return c !== codigo; });
+    if (!s.filtro.mp.length) s.mpDetalle = false;
+    stOrdenAlBuscar(canal); stCambioFiltro(canal, true);
+  }
+  /** Si lo escrito es el nombre exacto de una materia prima (pegado del Excel) y no es SKU de nada, se elige sola. */
+  function stMpAuto(canal) {
+    var s = stk[canal];
+    if (!s.cargado || !s.filtro.q || !mpEst.idx) return false;
+    var t = mpNormTxt(s.filtro.q), m = t.length > 6 && mpEst.idx.lista.filter(function (x) { return x.nombre && mpNormTxt(x.nombre) === t; })[0];
+    if (!m || s.filas.some(function (r) { return stNorm(r.sku).indexOf(stNorm(s.filtro.q)) >= 0; })) return false;
+    stMpElegir(canal, m.codigo);
+    return true;
+  }
+  function stMpFuenteHtml() {
+    var leer = mpEsMovil() ? "" : ' <button class="chico secondary" type="button" data-st="mp-leer"' + (mpEst.leyendo ? " disabled" : "") + ">" + (mpEst.leyendo ? "Leyendo el Excel…" : mpEst.fuente === "excel" ? "↻ Releer Excel" : "↻ Leer Excel") + "</button>";
+    if (mpEst.fuente === "excel") return '<span class="st-dato"><span class="st-punto ' + (mpEst.excelOk || mpEst.leyendo ? "vivo" : "base") + '"></span>Excel en vivo, leído a las ' + stHora(mpEst.leidoAt) +
+      (mpEst.motivo && !mpEst.leyendo ? ". No se pudo releer: " + escapeHtml(mpEst.motivo) : "") + "</span>" + leer;
+    return '<span class="st-dato"><span class="st-punto base"></span>Copia guardada del Excel' + (mpEst.copiaAt ? " del " + stFechaHora(mpEst.copiaAt) : "") +
+      (mpEst.motivo && !mpEst.leyendo ? " (no es en vivo: " + escapeHtml(mpEst.motivo.replace(/\.$/, "")) + ")" : "") + "</span>" + leer;
+  }
+  function stRenderMp(canal) {
+    var s = stk[canal], el = stEl(canal, "Mp");
+    if (!el) return;
+    var q = mpNormBusca(s.filtro.q), buscando = q.length >= MP_CFG.minLetras, html = "", esML = canal === "ml", nFilas = stMpFilasPorSku(canal);
+    if (s.filtro.mp.length) {
+      var set = stMpSet(canal), lista = Object.keys(set).map(function (k) { return set[k]; });
+      lista.sort(function (a, b) { return a.nivel - b.nivel || a.sku.localeCompare(b.sku, "es", { numeric: true }); });
+      var directos = lista.filter(function (x) { return x.nivel === 1; }).length;
+      var sin = s.cargado ? lista.filter(function (x) { return !nFilas["k" + x.norm]; }).length : 0;
+      html += '<div class="st-mp-elegidas">' + s.filtro.mp.map(function (c) {
+        return '<span class="st-mp-chip">🧱 ' + escapeHtml(mpNombre(c)) + ' <button type="button" data-st-mp-quitar="' + escapeHtml(c) + '" title="Quitar" aria-label="Quitar materia prima ' + escapeHtml(c) + '">✕</button></span>';
+      }).join("") + (s.filtro.mp.length > 1 ? '<button class="chico secondary" type="button" data-st="mp-limpiar">Quitar todas</button>' : "") + "</div>" +
+        '<div class="st-mp-linea"><span><b>' + stFmtNum(lista.length) + "</b> SKU derivados" + (lista.length ? ": " + stFmtNum(directos) + (directos === 1 ? " directo" : " directos") + (lista.length > directos ? " y " + stFmtNum(lista.length - directos) + " por la cadena" : "") : " (ya no figura en el Excel)") +
+          (sin ? " · <b>" + stFmtNum(sin) + "</b> sin " + (esML ? "publicación en Mercado Libre" : "producto en la tienda") : "") + " " +
+          kpiHelp("SKU de BASE GENERAL que usan la materia prima elegida. Directos: la tienen en \"codigo mat prima\". Por la cadena: salen de un corte u otra materia prima que sale de ella (columnas CODIGO 1, CODIGO 2 y papeles cortados de la hoja MATERIA PRIMA). \"Sin " + (esML ? "publicación" : "producto") + "\": el SKU está en el Excel pero no en este canal.") + "</span>" +
+          (lista.length ? '<button class="chico secondary" type="button" data-st="mp-detalle" aria-expanded="' + !!s.mpDetalle + '">' + (s.mpDetalle ? "Ocultar los SKU" : "Ver los SKU") + "</button>" : "") + stMpFuenteHtml() + "</div>";
+      if (s.mpDetalle && lista.length) html += '<div class="st-mp-detalle"><table><thead><tr><th>SKU derivado</th><th>Vía</th><th class="num">' + (esML ? "Publicaciones" : "Variantes") + "</th></tr></thead><tbody>" + lista.map(function (x) {
+        var n = nFilas["k" + x.norm] || 0;
+        return "<tr><td>" + escapeHtml(x.sku) + "</td><td>" + (x.nivel === 1 ? "Directa" + (s.filtro.mp.length > 1 ? " (" + escapeHtml(x.codigo) + ")" : "") : escapeHtml(x.via)) + '</td><td class="num">' + (n ? stFmtNum(n) : '<span class="st-chip alerta">no está</span>') + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+    }
+    if (buscando) {
+      var sug = mpBuscar(s.filtro.q).filter(function (m) { return s.filtro.mp.indexOf(m.codigo) < 0; });
+      if (sug.length) {
+        var max = s.mpTodas ? MP_CFG.sugerenciasMax : MP_CFG.sugerencias;
+        html += '<div class="st-mp-sug"><span class="st-mp-tit">🧱 ' + (s.filtro.mp.length ? "Sumar materia prima:" : "¿Buscás por materia prima?") + "</span>" + sug.slice(0, max).map(function (m) {
+          return '<button type="button" class="st-mp-op" data-st-mp="' + escapeHtml(m.codigo) + '" title="Ver las ' + (esML ? "publicaciones" : "variantes") + ' de sus SKU derivados">' + escapeHtml(mpNombre(m.codigo)) + " <small>" + stFmtNum(m.n) + " SKU</small></button>";
+        }).join("") + (sug.length > max && !s.mpTodas ? '<button type="button" class="chico secondary" data-st="mp-todas">+ ' + stFmtNum(sug.length - max) + " más</button>" : "") +
+          (sug.length > max && s.mpTodas ? "<small>y " + stFmtNum(sug.length - max) + " más: escribí algo más del nombre</small>" : "") + "</div>" + (s.filtro.mp.length ? "" : '<div class="st-mp-linea">' + stMpFuenteHtml() + "</div>");
+      } else if (!mpEst.idx && mpEst.errorCopia && !mpEst.leyendo) {
+        html += '<div class="st-mp-linea err"><span>No se pueden buscar materias primas: ' + escapeHtml(mpEst.errorCopia) + (mpEst.motivo ? ". " + escapeHtml(mpEst.motivo) : "") + '</span><button class="chico secondary" type="button" data-st="mp-leer">Reintentar</button></div>';
+      } else if (!mpEst.idx) html += '<div class="st-mp-linea">Buscando materias primas…</div>';
+    }
+    el.innerHTML = html;
+    el.classList.toggle("oculto", !html);
+  }
+  /** Llegaron datos nuevos del Excel o de la copia. La planilla se redibuja solo si cambian los SKU de lo elegido. */
+  mpAlCambiar.push(function () {
+    ["ml", "tn"].forEach(function (canal) {
+      var s = stk[canal];
+      if (!stEl(canal, "Mp")) return;
+      if (stMpAuto(canal)) return;
+      var firma = s.filtro.mp.length ? Object.keys(stMpSet(canal)).sort().join("|") : "";
+      if (s.filtro.mp.length && s.mpFirma !== firma) { s.mpFirma = firma; s.vistaCache = null; stRender(canal); stVivoAutomatico(canal); }
+      else stRenderMp(canal);
+    });
+  });
+
   // ---------- FILTROS / ORDEN ----------
-  /** ¿Hay una búsqueda activa? (texto en "Buscar SKU" o, en la tienda, una categoría elegida) */
-  function stBuscando(canal) { var f = stk[canal].filtro; return !!stNorm(f.q).replace(/[,;]/g, "").trim() || (canal === "tn" && f.cat != null); }
+  /** ¿Hay una búsqueda activa? (texto en el buscador, una materia prima elegida o, en la tienda, una categoría elegida) */
+  function stBuscando(canal) { var f = stk[canal].filtro; return !!stNorm(f.q).replace(/[,;]/g, "").trim() || f.mp.length > 0 || (canal === "tn" && f.cat != null); }
   /** Orden vigente: el de la búsqueda si hay una; si no, el que eligió el usuario. */
   function stOrden(canal) { var s = stk[canal]; return stBuscando(canal) ? s.ordenBusqueda : s.orden; }
   function stPonerOrden(canal, orden) {
@@ -8380,7 +8677,9 @@
     if (s.vistaCache) return s.vistaCache;
     var f = s.filtro;
     var terminos = String(f.q || "").split(/[,;\n\t]+/).map(stNorm).filter(Boolean);
+    var mpSet = stMpSet(canal);   // v2026-12-21.1: SKU derivados de las materias primas elegidas
     var out = s.filas.filter(function (r) {
+      if (mpSet && !mpSet["k" + mpNormSku(r.sku)]) return false;
       if (!stCoincide(r, terminos, f)) return false;
       if (canal === "ml") {
         if (f.estado === "active" && r.status !== "active") return false;
@@ -8455,8 +8754,8 @@
       : '<label for="' + p + 'Log">Tipo de stock</label><select id="' + p + 'Log" data-st-f="logistica"><option value="todas">Todos</option><option value="num">Con número</option><option value="inf">Infinito (∞)</option></select>';
     return '<div class="panel" style="border-color:var(--amber-dim);">' +
       '<div class="st-head"><div><h2>' + (esML ? "📦 Stock de Mercado Libre" : "📦 Stock de Tienda Nube") + "</h2>" +
-        '<div class="st-sub">' + (esML ? "Buscá un SKU y vas a ver todas sus publicaciones y variaciones, con título y MLA. Cambiás el stock en todas o solo en las que elijas."
-          : "Una fila por variante de la tienda online. El stock puede ser un número o ∞ (sin límite).") + "</div></div>" +
+        '<div class="st-sub">' + (esML ? "Buscá un SKU, o una materia prima para ver sus SKU derivados, y vas a ver todas las publicaciones y variaciones, con título y MLA. Cambiás el stock en todas o solo en las que elijas."
+          : "Buscá un SKU, o una materia prima para ver sus SKU derivados. Una fila por variante de la tienda online. El stock puede ser un número o ∞ (sin límite).") + "</div></div>" +
         '<span class="st-acciones-sup">' +
           '<button class="chico secondary" type="button" data-st="recargar" title="' + (esML ? "Vuelve a leer el catálogo de publicaciones" : "Vuelve a leer el catálogo de la tienda") + '">🔄 Recargar</button>' +
           '<button class="chico secondary" type="button" data-st="csv" title="Baja a CSV todas las filas filtradas, con las columnas visibles">⬇️ CSV de la vista</button>' +
@@ -8465,7 +8764,7 @@
       '<div class="st-info" id="' + p + 'Info">Cargando…</div>' +
       (esML ? "" : '<div class="ct-layout"><aside class="ct-panel" id="sttnCat"></aside><div class="ct-main">') +   // v2026-12-11.1: árbol de categorías
       '<div class="st-filtros">' +
-        '<div class="st-f st-f-buscar"><label for="' + p + 'Buscar">Buscar SKU</label><input type="search" id="' + p + 'Buscar" data-st-f="q" autocomplete="off" placeholder="Ej. 128 - I A 0.35mm (varios: separalos con coma)"></div>' +
+        '<div class="st-f st-f-buscar"><label for="' + p + 'Buscar">Buscar SKU o materia prima</label><input type="search" id="' + p + 'Buscar" data-st-f="q" autocomplete="off" placeholder="Ej. 128 - I A 0.35mm · o una materia prima: 339, kraft 120x85"></div>' +
         '<div class="st-f"><label for="' + p + 'Estado">' + (esML ? "Estado" : "Publicación") + '</label><select id="' + p + 'Estado" data-st-f="estado">' + selEstado + "</select></div>" +
         '<div class="st-f">' + selLog + "</div>" +
         '<div class="st-f"><label for="' + p + 'Mostrar">Mostrar</label><select id="' + p + 'Mostrar" data-st-f="mostrar"><option value="todas">Todas las filas</option><option value="pend">Solo con stock nuevo cargado</option><option value="sel">Solo las seleccionadas</option><option value="editables">Solo las que se pueden cambiar</option></select></div>' +
@@ -8475,6 +8774,7 @@
         '<label><input type="checkbox" id="' + p + 'EnTitulo" data-st-f="enTitulo"> Buscar también en ' + (esML ? "título, MLA y variación" : "producto y variante") + "</label>" +
         (esML ? "" : '<span class="ct-chip-lugar" id="sttnCatChip"></span>') +
       "</div>" +
+      '<div class="st-mp oculto" id="' + p + 'Mp"></div>' +   // v2026-12-21.1: materia prima (sugerencias y elegidas)
       '<div class="st-kpis" id="' + p + 'Kpis"></div>' +
       '<div id="' + p + 'Edicion">' +
         '<div class="st-propagar"><label><input type="checkbox" id="' + p + 'Propagar" data-st-f="propagar"> Al escribir un stock, cargarlo en <b>todas las ' + (esML ? "publicaciones" : "variantes") + " del mismo SKU</b></label>" +
@@ -8640,7 +8940,7 @@
     }).join("") + "</tr></thead>";
     var cuerpo;
     if (!s.cargado) cuerpo = '<tr><td class="st-vacio" colspan="' + cols.length + '">Cargando…</td></tr>';
-    else if (!pag.length) cuerpo = '<tr><td class="st-vacio" colspan="' + cols.length + '">' + (s.filtro.q ? "Ningún " + (canal === "ml" ? "SKU del catálogo" : "SKU de la tienda") + ' coincide con "' + escapeHtml(s.filtro.q) + '". Probá sin "SKU exacto" o buscando también en ' + (canal === "ml" ? "el título." : "el producto.") : "No hay filas con estos filtros.") + "</td></tr>";
+    else if (!pag.length) cuerpo = '<tr><td class="st-vacio" colspan="' + cols.length + '">' + (s.filtro.mp.length ? "Ninguna fila con los SKU derivados de " + escapeHtml(s.filtro.mp.map(mpNombre).join(" + ")) + (s.filtro.q ? ' y "' + escapeHtml(s.filtro.q) + '"' : "") + ". Revisá los otros filtros, o tocá \"Ver los SKU\"." : s.filtro.q ? "Ningún " + (canal === "ml" ? "SKU del catálogo" : "SKU de la tienda") + ' coincide con "' + escapeHtml(s.filtro.q) + '". Probá sin "SKU exacto" o buscando también en ' + (canal === "ml" ? "el título." : "el producto.") : "No hay filas con estos filtros.") + "</td></tr>";
     else cuerpo = pag.map(function (r) { return stFilaHtml(canal, r, cols); }).join("");
     tabla.innerHTML = thead + "<tbody>" + cuerpo + "</tbody>";
     var cont = stEl(canal, "Contador");
@@ -8676,6 +8976,7 @@
     }
     s.vistaCache = soloDatos ? null : s.vistaCache;
     if (canal === "tn") { var chip = stEl("tn", "CatChip"); if (chip) chip.innerHTML = ctChip("stocktn"); }
+    stRenderMp(canal);
     stRenderKpis(canal);
     stRenderMasivo(canal);
     stRenderHerr(canal);
@@ -8850,8 +9151,16 @@
       if (kp && !(t.closest && t.closest(".kpi-help"))) { var kk = kp.getAttribute("data-st-kpi"); s.filtro.kpi = s.filtro.kpi === kk ? null : kk; stCambioFiltro(canal, true); return; }
       var oq = t.closest ? t.closest("[data-st-orden-quitar]") : null;
       if (oq) { var sinNivel = stCopiaOrden(stOrden(canal)); sinNivel.splice(Number(oq.getAttribute("data-st-orden-quitar")), 1); stPonerOrden(canal, sinNivel); stRender(canal); return; }
+      var mpOp = t.closest ? t.closest("[data-st-mp]") : null;
+      if (mpOp) { stMpElegir(canal, mpOp.getAttribute("data-st-mp")); mpAsegurar(false); return; }
+      var mpQ = t.closest ? t.closest("[data-st-mp-quitar]") : null;
+      if (mpQ) { stMpQuitar(canal, mpQ.getAttribute("data-st-mp-quitar")); return; }
       if (!accion) return;
       if (accion === "recargar") stCargar(canal, true);
+      else if (accion === "mp-leer") mpAsegurar(true);
+      else if (accion === "mp-limpiar") stMpQuitar(canal, null);
+      else if (accion === "mp-detalle") { s.mpDetalle = !s.mpDetalle; stRenderMp(canal); }
+      else if (accion === "mp-todas") { s.mpTodas = true; stRenderMp(canal); }
       else if (accion === "csv") stCsvVista(canal);
       else if (accion === "historial") shAbrir(canal);
       else if (accion === "vivo") stLeerVivo(canal, stItemsViejos(canal, stItemsVista(canal)), false);
@@ -8910,11 +9219,22 @@
     });
     raiz.addEventListener("input", function (e) {
       var t = e.target;
-      if (t.getAttribute("data-st-f") === "q") { s.filtro.q = t.value; stOrdenAlBuscar(canal); stCambioFiltro(canal, false); }
+      if (t.getAttribute("data-st-f") === "q") {
+        s.filtro.q = t.value; s.mpTodas = false;
+        if (stMpAuto(canal)) return;
+        stOrdenAlBuscar(canal); stCambioFiltro(canal, false);
+        if (mpNormBusca(t.value).length >= MP_CFG.minLetras) mpAsegurar(false);
+      }
       else if (t.matches("input.st-nuevo")) t.classList.remove("invalido");
     });
+    raiz.addEventListener("focusin", function (e) { if (e.target.getAttribute("data-st-f") === "q") mpAsegurar(false); });   // se adelanta la lectura del Excel
     raiz.addEventListener("keydown", function (e) {
       var t = e.target;
+      if (e.key === "Enter" && t.getAttribute("data-st-f") === "q") {   // Enter: si no hay SKU que coincida, toma la primera materia prima
+        var op = stVista(canal).length ? null : mpBuscar(s.filtro.q).filter(function (m) { return s.filtro.mp.indexOf(m.codigo) < 0; })[0];
+        if (op) { e.preventDefault(); stMpElegir(canal, op.codigo); }
+        return;
+      }
       if (t.matches("[data-st-kpi]") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); return; }
       if (!t.matches("input.st-nuevo")) return;
       var clave = t.getAttribute("data-clave");
