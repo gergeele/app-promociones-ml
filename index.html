@@ -37,6 +37,20 @@
     line-height: 1.5;
   }
   .oculto { display: none !important; }
+
+  /* v2026-12-31.1: cartel "Mercado Libre mandó la lista incompleta" */
+  .aviso-lista { background: var(--err-soft); border: 1px solid var(--err); border-left-width: 6px; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; font-size: 0.86rem; }
+  .aviso-lista h3 { margin: 0 0 6px; font-size: 1rem; color: #A32E27; }
+  .aviso-lista p { margin: 0 0 8px; }
+  .aviso-lista ul { list-style: none; margin: 0 0 10px; padding: 0; }
+  .aviso-lista li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; border-top: 1px solid rgba(214, 71, 63, 0.25); }
+  .aviso-lista li b { overflow-wrap: anywhere; }
+  .aviso-lista li .al-dato { color: var(--text-dim); font-size: 0.78rem; }
+  .aviso-lista li .al-ok { color: #A32E27; font-size: 0.78rem; font-weight: 600; }
+  .aviso-lista li .estado-badge { background: #FFFFFF !important; color: var(--teal) !important; border: 1px solid var(--panel-border); border-radius: 6px; padding: 2px 8px; font-size: 0.76rem; }
+  .aviso-lista .al-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .aviso-lista .al-panel { display: inline-block; background: var(--amber); color: #202524; font-weight: 600; font-size: 0.82rem; text-decoration: none; padding: 8px 14px; border-radius: 8px; }
+  .aviso-lista .al-panel:hover, .aviso-lista .al-panel:focus-visible { background: var(--amber-dim); color: #FFFFFF; }
   #cdnFail {
     display: none; background: var(--err-soft); border: 1px solid var(--err); border-radius: 8px;
     padding: 12px 16px; margin: 16px; font-size: 0.85rem;
@@ -1037,6 +1051,8 @@
   </nav>
 
   <div id="vistaPromos">
+  <!-- v2026-12-31.1: cartel de lista incompleta (lo maneja el módulo AVISO LISTA INCOMPLETA) -->
+  <div id="avisoLista" class="aviso-lista oculto" role="alert"></div>
   <!-- Acciones globales: Bajar/Subir TODAS. Corren EN EL SERVIDOR (función ml-procesos): la app solo las lanza y muestra el avance. -->
   <div class="panel" style="border-color:var(--amber-dim);" id="panelAccionesGlobales">
     <label style="margin:0; color:var(--amber); font-weight:600;">⚠️ Acciones globales</label>
@@ -1747,6 +1763,9 @@
     <p>Al volver a un apartado se abre la última solapa que usaste ahí (queda guardado en este navegador). <b>🎫 Tickets</b> y <b>🔔 Notificaciones</b> están a la derecha y sirven para toda la app.</p>
     <h3>De dónde salen los datos</h3>
     <p>Se consulta en vivo la API de Mercado Libre (recurso <code>seller-promotions</code>) usando el token de la app de Mercado Libre de Gráfica Límite (guardado en el backend, nunca en esta página). No hay copia local de las promociones — lo que ves es el estado real en ML en el momento de cargar la página.</p>
+    <h3>⚠️ Cartel "Mercado Libre mandó la lista de campañas incompleta" (desde el 31/12)</h3>
+    <p>A veces Mercado Libre contesta bien pero manda solo algunas campañas. La app compara lo que llega con las campañas vigentes que ya conoce (las que se vieron antes en este navegador y las de regeneración automática). Si falta alguna, muestra un cartel rojo arriba de Promociones con cuáles faltan, y las consulta una por una para decirte si siguen corriendo.</p>
+    <p><b>Qué hacer:</b> no uses "Bajar TODAS las promociones", porque podría dejar campañas activas sin bajar. Manejá las promos desde <b>Abrir el panel oficial de Mercado Libre ↗</b> y probá más tarde con <b>🔄 Volver a consultar</b>. El cartel se va solo cuando la lista vuelve completa. Es un aviso: no cambia nada en Mercado Libre.</p>
     <h3>Los 12 tipos de promoción</h3>
     <p>Cada card muestra un tipo. Los que tienen borde naranja y botones los controlás vos: podés subir todas las publicaciones candidatas de una campaña con un clic. "Bajar de todas" (por card) está disponible en <b>todos</b> los tipos de promoción: saca las publicaciones solo de ESA campaña, sin tocar las demás promos. En Oferta del día y Relámpago, ML suele rechazar la baja una vez activas: la app lo intenta igual y te muestra el rechazo publicación por publicación. El resto son invitaciones de ML — se muestran para que sepas qué tenés corriendo. Las cards traen sus candidatos/activos <b>solas una única vez al abrir la app</b>; después no se recargan solas — cada una se actualiza a mano con su botón "🔄 Ver candidatos/activos" (o todas juntas con "Actualizar candidatos/activos de todas"). Así la app no dispara consultas a ML todo el tiempo. Excepción: cuando termina un proceso del servidor, se refresca sola la card que tocó (o todas, si fue un "Bajar TODAS" / "Subir TODAS"), para que veas los números ya actualizados.</p>
     <h3>¿Por qué el nombre de una campaña no coincide con lo que ves en Mercado Libre?</h3>
@@ -2107,7 +2126,7 @@
 
   // --- Tickets (módulo transversal: mismo backend para todas las apps) ---
   var TICKETS_APP_ID = "grafica-promociones"; // identifica a ESTA app en el embudo común (cambiar al clonar/replicar)
-  var APP_VERSION = "2026-12-21.2";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
+  var APP_VERSION = "2026-12-31.1";          // se adjunta a cada ticket; actualizar al deployar una versión nueva
 
   // Captura de errores recientes (se adjuntan como contexto técnico a los tickets). Buffer de 5.
   var ERRORES_RECIENTES = [];
@@ -2186,6 +2205,7 @@
     modalFuncionamiento: document.getElementById("modalFuncionamiento"),
     btnCerrarFuncionamiento: document.getElementById("btnCerrarFuncionamiento"),
     estadoCarga: document.getElementById("estadoCarga"),
+    avisoLista: document.getElementById("avisoLista"),
     gridTipos: document.getElementById("gridTipos"),
     toggleMetricas: document.getElementById("toggleMetricas"),
     toggleMetricasIcono: document.getElementById("toggleMetricasIcono"),
@@ -2487,12 +2507,158 @@
         var resultados = (res.data.data && res.data.data.results) || [];
         els.estadoCarga.textContent = "";
         renderGrid(resultados);
+        avisoListaRevisar(resultados, res.data.data && res.data.data.paging, null);
       })
       .catch(function (err) {
         els.estadoCarga.textContent = "No se pudieron cargar las promociones: " + err.message;
         els.estadoCarga.className = "estado err";
         renderGrid([]);
+        avisoListaRevisar([], null, err.message);
       });
+  }
+
+  /* ============================================================
+     AVISO LISTA INCOMPLETA (v2026-12-31.1)
+     El 31/12 ML empezó a contestar "OK" con 1 o 2 campañas en vez de 11, y la app mostraba "Sin campañas activas".
+     Se compara lo que manda ML contra las campañas vigentes que la app ya conoce:
+       1) las vistas antes en este navegador (LS_CAMPANAS_VISTAS), 2) las de regeneración automática (servidor),
+       3) CAMPANAS_SEMILLA. Una campaña deja de contar sola cuando pasa su fecha de fin.
+     Las que faltan se consultan una por una: si ML responde que no existe más (404), no se avisa.
+     Es solo un aviso: no cambia ninguna campaña ni frena ningún botón.
+     ============================================================ */
+  var LS_CAMPANAS_VISTAS = TICKETS_APP_ID + ":campanas_vistas";
+  var AVISO_VERIF_PARALELO = 2;
+  var AVISO_DESCARTE_MS = 7 * 86400000; // una campaña que ML dijo que no existe no se vuelve a reclamar por 7 días
+  // Vigentes al 31/12/2026, para que el cartel sirva desde el primer uso en cualquier PC. Vencen solas; se puede vaciar.
+  var CAMPANAS_SEMILLA = [
+    { id: "P-MLA18429008", type: "DEAL", name: "REYES MAGOS", finish: "2027-01-07T00:00:00-03:00" },
+    { id: "P-MLA18431008", type: "DEAL", name: "VERANO 2027", finish: "2027-01-18T00:00:00-03:00" },
+    { id: "P-MLA18449008", type: "DEAL", name: "MK T3 AO BELLEZA Q1 2027", finish: "2027-04-15T00:00:00-03:00" },
+  ];
+  var avisoListaCorrida = 0; // si se recarga mientras verifica, los resultados viejos se ignoran
+
+  function avisoListaLeer() {
+    try {
+      var m = JSON.parse(localStorage.getItem(LS_CAMPANAS_VISTAS) || "null");
+      if (m && m.vistas && m.descartadas) return m;
+    } catch (e) { /* sin storage o dato roto: se arranca de cero */ }
+    return { vistas: {}, descartadas: {} };
+  }
+  function avisoListaGuardar(m) {
+    try { localStorage.setItem(LS_CAMPANAS_VISTAS, JSON.stringify(m)); } catch (e) { /* sin storage: quedan las otras dos fuentes */ }
+  }
+
+  // recibidas: lo que mandó ML. paging: total informado por ML. errorLectura: texto si la lista no se pudo leer.
+  function avisoListaRevisar(recibidas, paging, errorLectura) {
+    var corrida = ++avisoListaCorrida;
+    var ahora = Date.now();
+    var mem = avisoListaLeer();
+    var llegaron = {};
+    var vigente = function (c) { var f = new Date(c.finish).getTime(); return !isNaN(f) && f > ahora; };
+
+    recibidas.forEach(function (p) {
+      if (!p || !p.id) return;
+      llegaron[p.id] = true;
+      delete mem.descartadas[p.id];
+      if (p.finish_date) mem.vistas[p.id] = { id: p.id, type: p.type, name: p.name || p.id, finish: p.finish_date };
+    });
+    Object.keys(mem.vistas).forEach(function (id) { if (!vigente(mem.vistas[id])) delete mem.vistas[id]; });
+    Object.keys(mem.descartadas).forEach(function (id) { if (ahora - mem.descartadas[id] > AVISO_DESCARTE_MS) delete mem.descartadas[id]; });
+    avisoListaGuardar(mem);
+
+    var conocidas = {};
+    CAMPANAS_SEMILLA.forEach(function (c) { conocidas[c.id] = c; });
+    Object.keys(regenPorCampana).forEach(function (id) {
+      var f = regenPorCampana[id];
+      if (f && f.activa) conocidas[id] = { id: id, type: "SELLER_CAMPAIGN", name: f.nombre || id, finish: f.finish_date };
+    });
+    Object.keys(mem.vistas).forEach(function (id) { conocidas[id] = mem.vistas[id]; });
+
+    var estado = {
+      error: errorLectura,
+      recibidas: Object.keys(llegaron).length,
+      totalML: paging && Number(paging.total) > recibidas.length ? Number(paging.total) : null,
+      faltan: Object.keys(conocidas).map(function (id) { return conocidas[id]; })
+        .filter(function (c) { return !llegaron[c.id] && !mem.descartadas[c.id] && vigente(c); })
+        .map(function (c) { return { id: c.id, type: c.type, name: c.name, finish: c.finish, verif: errorLectura ? "sin_dato" : "consultando" }; }),
+    };
+    avisoListaRender(estado);
+    if (errorLectura) return; // si ni la lista responde, no se le suman más consultas a ML
+
+    var cola = estado.faltan.slice();
+    var siguiente = function () {
+      var c = cola.shift();
+      if (!c || corrida !== avisoListaCorrida) return Promise.resolve();
+      return avisoListaVerificar(c).then(function (r) {
+        if (corrida !== avisoListaCorrida) return;
+        c.verif = r.estado; c.activos = r.activos;
+        if (r.estado === "no_existe") {
+          var m = avisoListaLeer();
+          delete m.vistas[c.id];
+          m.descartadas[c.id] = Date.now();
+          avisoListaGuardar(m);
+        }
+        avisoListaRender(estado);
+        return siguiente();
+      });
+    };
+    for (var i = 0; i < AVISO_VERIF_PARALELO; i++) siguiente();
+  }
+
+  // Pregunta por UNA campaña (solo lectura, misma consulta que usan las cards).
+  function avisoListaVerificar(c) {
+    var url = URL_BULK + "?promotion_id=" + encodeURIComponent(c.id) + "&promotion_type=" + encodeURIComponent(c.type);
+    return fetchConTimeout(url, { headers: { Authorization: AUTH } }, TIMEOUT_TANDA_MS)
+      .then(function (res) {
+        var d = res.data;
+        if (d && d.ok) {
+          var act = Number(d.activos) || 0;
+          return { estado: act > 0 ? "corriendo" : (Number(d.candidatos) > 0 ? "sin_activas" : "vacia"), activos: act };
+        }
+        return { estado: d && Number(d.http_ml) === 404 ? "no_existe" : "sin_dato" };
+      })
+      .catch(function () { return { estado: "sin_dato" }; });
+  }
+
+  function avisoListaRender(e) {
+    var faltan = e.faltan.filter(function (c) { return c.verif !== "no_existe" && c.verif !== "vacia"; });
+    if (!e.error && !e.totalML && faltan.length === 0) {
+      els.avisoLista.classList.add("oculto");
+      els.avisoLista.innerHTML = "";
+      return;
+    }
+    var ayuda = "Campañas que faltan: las que la app conoce y todavía no vencieron, pero no vinieron en la lista de Mercado Libre. La app las conoce por haberlas visto antes en este navegador o por la regeneración automática. Puede faltar alguna más que este navegador nunca vio.";
+    var textoVerif = function (c) {
+      if (c.verif === "corriendo") return '<span class="al-ok">Sigue corriendo en ML · ' + c.activos + (c.activos === 1 ? " publicación activa" : " publicaciones activas") + "</span>";
+      if (c.verif === "sin_activas") return '<span class="al-dato">Sigue en ML, sin publicaciones activas</span>';
+      if (c.verif === "consultando") return '<span class="al-dato">Consultando en ML…</span>';
+      return '<span class="al-dato">No se pudo confirmar: miralo en el panel</span>';
+    };
+    var intro = e.error
+      ? "No se pudo leer la lista de campañas. <b>Que abajo diga \"Sin campañas activas\" no significa que no haya.</b>"
+      : "Mandó <b>" + (e.recibidas === 1 ? "1 campaña" : e.recibidas + " campañas") + "</b>" + (e.totalML ? ", pero informa un total de <b>" + e.totalML + "</b>" : "") +
+        ". <b>Donde abajo diga \"Sin campañas activas\", puede no ser cierto.</b>";
+    els.avisoLista.innerHTML =
+      "<h3>⚠️ " + (e.error ? "Mercado Libre no devolvió las campañas" : "Mercado Libre mandó la lista de campañas incompleta") + "</h3>" +
+      "<p>" + intro + "</p>" +
+      (faltan.length
+        ? "<p style='margin-bottom:4px;'>" + kpiHelp(ayuda) + " " + (e.error ? "Campañas que la app conoce" : "Faltan") + " (" + faltan.length + "):</p><ul>" + faltan.map(function (c) {
+            return '<li data-falta="' + escapeHtml(c.id) + '"><b>' + escapeHtml(aliasNombresPublicos[c.id] || c.name) + "</b>" +
+              '<span class="al-dato">hasta el ' + escapeHtml(fechaCorta(c.finish)) + "</span>" + textoVerif(c) + htmlLinkML(c.type, c.id) + "</li>";
+          }).join("") + "</ul>"
+        : "") +
+      "<p>Mientras esté este cartel, <b>no uses \"Bajar TODAS las promociones\"</b>: podría dejar campañas activas sin bajar. Para ver y manejar las promos, usá el panel oficial.</p>" +
+      '<div class="al-botones">' +
+        '<a class="al-panel" target="_blank" rel="noopener" href="' + escapeHtml(URL_PANEL_ML_PROMOS + "?page=1&tab=promotions") + '">Abrir el panel oficial de Mercado Libre ↗</a>' +
+        '<button type="button" class="chico secondary" data-aviso-reintentar>🔄 Volver a consultar</button>' +
+      "</div>";
+    els.avisoLista.classList.remove("oculto");
+    els.avisoLista.querySelector("[data-aviso-reintentar]").addEventListener("click", function () {
+      this.disabled = true;
+      this.textContent = "Consultando...";
+      refrescarTrasRender = "todas";
+      arrancarApp();
+    });
   }
 
   var gridYaAutoActualizado = false; // el PRIMER render auto-actualiza todas las cards una vez; después, manual
